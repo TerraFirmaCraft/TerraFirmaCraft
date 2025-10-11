@@ -152,13 +152,18 @@ public class LogPileBlock extends DeviceBlock implements IForgeBlockExtension, E
                         {
                             if (Helpers.insertOne(firepitStarter, logStack))
                             {
-                                logStack.shrink(1);
+                                if (!player.isCreative())
+                                {
+                                    logStack.shrink(1);
+                                }
                             }
                             if (Helpers.insertOne(firepitStarter, stack))
                             {
-                                stack.shrink(1);
+                                if (!player.isCreative())
+                                {
+                                    stack.shrink(1);
+                                }
                             }
-                            firepitStarter.setAndUpdateSlots(-1);
                         }
                         Helpers.playPlaceSound(null, level, pos, newState);
 
@@ -280,6 +285,10 @@ public class LogPileBlock extends DeviceBlock implements IForgeBlockExtension, E
 
     public static VoxelShape getShapeByDirByCount(Direction.Axis axis, int count)
     {
+        if (count == 1)
+        {
+            return SHAPE_1;
+        }
         count--;
         if (axis == Direction.Axis.X)
         {
@@ -291,10 +300,6 @@ public class LogPileBlock extends DeviceBlock implements IForgeBlockExtension, E
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context)
     {
-        if (state.getValue(COUNT) == 1)
-        {
-            return SHAPE_1;
-        }
         return getShapeByDirByCount(state.getValue(AXIS), state.getValue(COUNT));
     }
 

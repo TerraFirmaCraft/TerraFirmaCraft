@@ -6,7 +6,8 @@
         "axis": "x"
       },
       "apply": {
-        "model": "tfc:block/firepit_log_1_cold"
+        "model": "tfc:block/log_pile/log_pile_1",
+        "y": 90
       }
     },
     {
@@ -14,7 +15,7 @@
         "axis": "z"
       },
       "apply": {
-        "model": "tfc:block/firepit_log_1_cold"
+        "model": "tfc:block/log_pile/log_pile_1"
       }
     },
     {

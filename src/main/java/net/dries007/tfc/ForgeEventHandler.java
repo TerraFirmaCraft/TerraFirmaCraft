@@ -69,6 +69,7 @@ import net.minecraft.world.level.block.TntBlock;
 import net.minecraft.world.level.block.entity.BaseContainerBlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -125,6 +126,7 @@ import net.dries007.tfc.common.blockentities.BowlBlockEntity;
 import net.dries007.tfc.common.blockentities.CharcoalForgeBlockEntity;
 import net.dries007.tfc.common.blockentities.CrucibleBlockEntity;
 import net.dries007.tfc.common.blockentities.FireboxBlockEntity;
+import net.dries007.tfc.common.blockentities.FirepitStarterBlockEntity;
 import net.dries007.tfc.common.blockentities.LampBlockEntity;
 import net.dries007.tfc.common.blockentities.PitKilnBlockEntity;
 import net.dries007.tfc.common.blockentities.PowderkegBlockEntity;
@@ -181,6 +183,7 @@ import net.dries007.tfc.util.Helpers;
 import net.dries007.tfc.util.InteractionManager;
 import net.dries007.tfc.util.PhysicalDamageType;
 import net.dries007.tfc.util.SelfTests;
+import net.dries007.tfc.util.advancements.TFCAdvancements;
 import net.dries007.tfc.util.climate.Climate;
 import net.dries007.tfc.util.climate.ClimateModel;
 import net.dries007.tfc.util.climate.OverworldClimateModel;
@@ -636,6 +639,45 @@ public final class ForgeEventHandler
                     Helpers.removeStack(bowl.getInventory(), 0); // Clear the inventory to prevent drops; see TerraFirmaCraft#2856
                     level.explode(null, pos.getX() + 0.5D, pos.getY() + 0.5D, pos.getZ() + 0.5D, stack.getCount() / 6f + 2f, Level.ExplosionInteraction.BLOCK);
                     event.setCanceled(true);
+                }
+            }
+        }
+
+        if ((block == TFCBlocks.FIREPIT_STARTER.get()) && event.isStrong())
+        {
+            final BlockEntity entity = level.getBlockEntity(pos);
+            if (entity instanceof AbstractFirepitBlockEntity<?> firepit && firepit.light(state))
+            {
+                event.setCanceled(true);
+            }
+            if (state.is(TFCBlocks.FIREPIT_STARTER.get()))
+            {
+                if (level.getBlockEntity(pos) instanceof FirepitStarterBlockEntity fireStarter)
+                {
+                    final float kindlingModifier = Math.min(0.1F * (float) 3, 0.5F);
+                    if (level.random.nextFloat() < 0.7f + kindlingModifier)
+                    {
+                        ItemStack initialLog = fireStarter.getInventory().extractItem(0, 1, false);
+                        fireStarter.getInventory().extractItem(1,1,false);
+                        fireStarter.getInventory().extractItem(2,1,false);
+                        fireStarter.getInventory().extractItem(3,1,false);
+                        initialLog.setCount(1);
+
+                        final BlockState firepitState = Helpers.copyProperties(TFCBlocks.FIREPIT.get().defaultBlockState(), state);
+
+                        level.setBlock(pos, firepitState, 3);
+                        level.getBlockEntity(pos, TFCBlockEntities.FIREPIT.get()).ifPresent(firepit -> {
+                            firepit.getInventory().setStackInSlot(AbstractFirepitBlockEntity.SLOT_FUEL_CONSUME, initialLog);
+                            firepit.light(firepitState);
+                        });
+
+                        if (event.getPlayer() instanceof ServerPlayer serverPlayer)
+                        {
+                            TFCAdvancements.FIREPIT_CREATED.trigger(serverPlayer, firepitState);
+                        }
+
+                        event.setCanceled(true);
+                    }
                 }
             }
         }

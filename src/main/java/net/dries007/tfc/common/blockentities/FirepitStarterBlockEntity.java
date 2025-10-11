@@ -26,6 +26,9 @@ public class FirepitStarterBlockEntity extends InventoryBlockEntity<ItemStackHan
     public void setAndUpdateSlots(int slot)
     {
         super.setAndUpdateSlots(slot);
+        if (stickCount() == 0){
+            return;
+        }
         if (level != null && !level.isClientSide())
         {
             level.setBlockAndUpdate(worldPosition, this.getBlockState().setValue(TFCBlockStateProperties.COUNT_1_3, stickCount()));

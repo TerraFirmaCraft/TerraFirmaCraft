@@ -99,7 +99,7 @@ public class FirepitStarterBlock extends DeviceBlock implements IForgeBlockExten
                 }
                 if (firepitStarter.stickCount() == 0 && !level.isClientSide)
                 {
-                    ItemStack logStack = firepitStarter.getInventory().getStackInSlot(0);
+                    ItemStack logStack = firepitStarter.getInventory().getStackInSlot(0).copyAndClear();
                     final BlockState newState = Helpers.copyProperties(TFCBlocks.LOG_PILE.get().defaultBlockState(), state);
                     level.setBlock(pos, newState, 3);
                     final BlockEntity newEntity = level.getBlockEntity(pos);
