@@ -600,6 +600,14 @@ def generate(rm: ResourceManager):
         block.with_lang(lang('%s bell', bell)).with_block_loot('tfc:%s' % bell_name)
         rm.item_model('tfc:%s' % bell_name, 'tfc:item/%s' % bell_name)
 
+    rm.blockstate_multipart('firepit_starter',
+        ({'axis': 'x'}, {'model': 'tfc:block/firepit_log_1_cold'}),
+        ({'axis': 'z'}, {'model': 'tfc:block/firepit_log_1_cold'}),
+        ({'axis': 'x'}, {'model': 'tfc:block/firepit_unlit'}),
+        ({'axis': 'z'}, {'model': 'tfc:block/firepit_unlit', 'y': 90})
+    ).with_lang(lang('Firepit Starter')).with_block_loot('minecraft:air')
+    rm.item_model('firepit_starter', 'tfc:item/firepit')
+
     rm.blockstate('firepit', variants={
         'lit=true,axis=x': {'model': 'tfc:block/firepit_lit'},
         'lit=true,axis=z': {'model': 'tfc:block/firepit_lit', 'y': 90},

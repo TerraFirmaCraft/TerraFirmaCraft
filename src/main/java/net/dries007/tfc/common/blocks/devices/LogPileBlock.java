@@ -24,6 +24,7 @@ import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
@@ -36,10 +37,12 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
 
 import net.dries007.tfc.common.TFCTags;
+import net.dries007.tfc.common.blockentities.FirepitStarterBlockEntity;
 import net.dries007.tfc.common.blockentities.LogPileBlockEntity;
 import net.dries007.tfc.common.blockentities.TFCBlockEntities;
 import net.dries007.tfc.common.blocks.EntityBlockExtension;
 import net.dries007.tfc.common.blocks.ExtendedProperties;
+import net.dries007.tfc.common.blocks.FirepitStarterBlock;
 import net.dries007.tfc.common.blocks.IForgeBlockExtension;
 import net.dries007.tfc.common.blocks.TFCBlockStateProperties;
 import net.dries007.tfc.common.blocks.TFCBlocks;
@@ -52,7 +55,7 @@ public class LogPileBlock extends DeviceBlock implements IForgeBlockExtension, E
     public static final EnumProperty<Direction.Axis> AXIS = HORIZONTAL_AXIS;
 
     public static final IntegerProperty COUNT = TFCBlockStateProperties.COUNT_1_16;
-
+    private static final VoxelShape SHAPE_1 = box(1, 0, 1, 15, 4, 15);
     private static final VoxelShape[][] SHAPES_BY_DIR_BY_COUNT = Util.make(new VoxelShape[2][16], shapes -> {
         double[][] box2ByCount = new double[16][6];
         double[][] box1ByCount = new double[16][6];
@@ -132,6 +135,37 @@ public class LogPileBlock extends DeviceBlock implements IForgeBlockExtension, E
             if (Helpers.isItem(stack.getItem(), TFCTags.Items.LOG_PILE_LOGS))
             {
                 insertAndPushUp(stack, state, level, pos, logPile, false);
+            }
+            else if (Helpers.isItem(stack.getItem(), TFCTags.Items.FIREPIT_STICKS))
+            {
+                if (!level.isClientSide)
+                {
+                    if (logPile.logCount() == 1)
+                    {
+                        ItemStack logStack = logPile.getInventory().extractItem(0, 1, false);
+
+                        final BlockState newState = Helpers.copyProperties(TFCBlocks.FIREPIT_STARTER.get().defaultBlockState(), state).setValue(TFCBlockStateProperties.COUNT_1_3, 1);
+                        level.setBlock(pos, newState, 3);
+                        final BlockEntity newEntity = level.getBlockEntity(pos);
+
+                        if (newEntity instanceof FirepitStarterBlockEntity firepitStarter)
+                        {
+                            if (Helpers.insertOne(firepitStarter, logStack))
+                            {
+                                logStack.shrink(1);
+                            }
+                            if (Helpers.insertOne(firepitStarter, stack))
+                            {
+                                stack.shrink(1);
+                            }
+                            firepitStarter.setAndUpdateSlots(-1);
+                        }
+                        Helpers.playPlaceSound(null, level, pos, newState);
+
+                    }
+                }
+                return ItemInteractionResult.sidedSuccess(level.isClientSide);
+
             }
             else if (stack.isEmpty())
             {
@@ -255,8 +289,12 @@ public class LogPileBlock extends DeviceBlock implements IForgeBlockExtension, E
     }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter levle, BlockPos pos, CollisionContext context)
+    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context)
     {
+        if (state.getValue(COUNT) == 1)
+        {
+            return SHAPE_1;
+        }
         return getShapeByDirByCount(state.getValue(AXIS), state.getValue(COUNT));
     }
 
