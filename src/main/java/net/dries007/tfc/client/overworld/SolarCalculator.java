@@ -138,19 +138,25 @@ public final class SolarCalculator
         //   L := Latitude (angle -90° south, 0° at the equator, and 90° north)
         //   d := Declination of the Sun
         //   h := Hour Angle, in the local Solar Time
-        final double solarZenithAngle = Math.acos(Mth.clamp(sinL * sinD + cosL * cosD * Math.cos(hourAngle), -1,1));
-
-        final double sinZ = Math.sin(solarZenithAngle);
-        final double cosZ = cosFromSin(solarZenithAngle, sinZ);
+        final double cosH = Math.cos(hourAngle);
+        final double solarZenithAngle = Math.acos(Mth.clamp(sinL * sinD + cosL * cosD * cosH, -1,1));
 
         // Solar Azimuth Angle
-        //   cos(a) = (sin(d) - cos(z)sin(L)) / sin(z)cos(L)
+        //   a = atan2(-E, N)
+        // where (E, N) are the east and north components of the sun direction:
+        //   E = cos(d) sin(h)
+        //   N = sin(d) cos(L) - cos(d) sin(L) cos(h)
         //
-        // with the assumption that this indicates an angle between [0, 180°] in morning, and [180°, 360°] in afternoon
-        final double absSolarAzimuthAngle = Math.acos(Mth.clamp((sinD - cosZ * sinL) / (sinZ * cosL), -1, 1));
-        final double solarAzimuthAngle = hourAngle < 0
-            ? absSolarAzimuthAngle
-            : Mth.TWO_PI - absSolarAzimuthAngle;
+        // This is equivalent to the acos form, cos(a) = (sin(d) - cos(z) sin(L)) / (sin(z) cos(L)) with the sign of the
+        // angle determined by the hour angle, but avoids dividing by sin(z) cos(L). That division is singular when the
+        // sun is at the zenith or nadir (sin(z) = 0), where it produced NaN / clamped flips of the azimuth instead of a
+        // finite value, causing the rendered sun to snap when passing directly underneath it.
+        double solarAzimuthAngle = Math.atan2(-cosD * Math.sin(hourAngle), sinD * cosL - cosD * sinL * cosH);
+        if (solarAzimuthAngle < 0)
+        {
+            // Normalize atan2's [-pi, pi] range into [0, 2pi], matching the previous convention
+            solarAzimuthAngle += Mth.TWO_PI;
+        }
 
         return SkyPos.of(solarZenithAngle, solarAzimuthAngle);
     }
