@@ -136,7 +136,7 @@ public class LogPileBlock extends DeviceBlock implements IForgeBlockExtension, E
             {
                 insertAndPushUp(stack, state, level, pos, logPile, false);
             }
-            else if (Helpers.isItem(stack.getItem(), TFCTags.Items.FIREPIT_STICKS))
+            else if (Helpers.isItem(stack.getItem(), TFCTags.Items.STONES_LOOSE))
             {
                 if (!level.isClientSide)
                 {
@@ -144,7 +144,7 @@ public class LogPileBlock extends DeviceBlock implements IForgeBlockExtension, E
                     {
                         ItemStack logStack = logPile.getInventory().extractItem(0, 1, false);
 
-                        final BlockState newState = Helpers.copyProperties(TFCBlocks.FIREPIT_STARTER.get().defaultBlockState(), state).setValue(TFCBlockStateProperties.COUNT_1_3, 1);
+                        final BlockState newState = Helpers.copyProperties(TFCBlocks.FIREPIT_STARTER.get().defaultBlockState(), state).setValue(TFCBlockStateProperties.COUNT_1_6, 1);
                         level.setBlock(pos, newState, 3);
                         final BlockEntity newEntity = level.getBlockEntity(pos);
 

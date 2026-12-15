@@ -20,6 +20,7 @@ import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.client.model.data.ModelData;
 
@@ -68,6 +69,22 @@ public class FirepitBlockEntityRenderer<T extends AbstractFirepitBlockEntity<?>>
                 mc.getBlockRenderer().getModelRenderer().tesselateWithAO(firepit.getLevel(), baked, firepit.getBlockState(), firepit.getBlockPos(), poseStack, buffer, true, random, combinedLight, combinedOverlay, ModelData.EMPTY, RenderType.solid());
                 poseStack.popPose();
             }
+        }
+        ItemStack item = firepit.getInventory().getStackInSlot(4);
+        if (!item.isEmpty())
+        {
+            poseStack.pushPose();
+            poseStack.scale(0.5f, 0.5f, 0.5f);
+            poseStack.mulPose(Axis.YP.rotationDegrees(90));
+
+            poseStack.mulPose(Axis.XP.rotationDegrees(-22.5F));
+
+            poseStack.mulPose(Axis.ZP.rotationDegrees(0));
+
+            poseStack.translate(-1, 1.8f, 1.9);
+
+            Minecraft.getInstance().getItemRenderer().renderStatic(item, ItemDisplayContext.FIXED, combinedLight, combinedOverlay, poseStack, bufferSource, firepit.getLevel(), 0);
+            poseStack.popPose();
         }
     }
 }

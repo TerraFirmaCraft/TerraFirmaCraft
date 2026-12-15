@@ -1,6 +1,5 @@
 package net.dries007.tfc.common.blocks;
 
-import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
@@ -12,7 +11,6 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -24,7 +22,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
 
 import net.dries007.tfc.common.TFCTags;
-import net.dries007.tfc.common.blockentities.AbstractFirepitBlockEntity;
 import net.dries007.tfc.common.blockentities.FirepitStarterBlockEntity;
 import net.dries007.tfc.common.blockentities.LogPileBlockEntity;
 import net.dries007.tfc.common.blocks.devices.DeviceBlock;
@@ -36,7 +33,7 @@ import static net.minecraft.world.level.block.state.properties.BlockStatePropert
 public class FirepitStarterBlock extends DeviceBlock implements IForgeBlockExtension, EntityBlockExtension
 {
     public static final EnumProperty<Direction.Axis> AXIS = HORIZONTAL_AXIS;
-    public static final IntegerProperty COUNT = TFCBlockStateProperties.COUNT_1_3;
+    public static final IntegerProperty COUNT = TFCBlockStateProperties.COUNT_1_6;
     private static final VoxelShape SHAPE = box(1, 0, 1, 15, 4, 15);
 
     public FirepitStarterBlock(ExtendedProperties properties)
@@ -74,7 +71,16 @@ public class FirepitStarterBlock extends DeviceBlock implements IForgeBlockExten
     {
         if (level.getBlockEntity(pos) instanceof FirepitStarterBlockEntity firepitStarter)
         {
-            if (Helpers.isItem(stack.getItem(), TFCTags.Items.FIREPIT_STICKS) && state.getValue(COUNT) < 3)
+            if (Helpers.isItem(stack.getItem(), TFCTags.Items.STONES_LOOSE) && state.getValue(COUNT) < 3)
+            {
+                if (Helpers.insertOne(firepitStarter, stack))
+                {
+                    Helpers.playPlaceSound(null, level, pos, state);
+                    stack.shrink(1);
+                    firepitStarter.setAndUpdateSlots(-1);
+                }
+            }
+            else if (Helpers.isItem(stack.getItem(), TFCTags.Items.FIREPIT_STICKS) && state.getValue(COUNT) < 6)
             {
                 if (Helpers.insertOne(firepitStarter, stack))
                 {
@@ -97,7 +103,7 @@ public class FirepitStarterBlock extends DeviceBlock implements IForgeBlockExten
                         break;
                     }
                 }
-                if (firepitStarter.stickCount() == 0 && !level.isClientSide)
+                if (firepitStarter.count() == 0 && !level.isClientSide)
                 {
                     ItemStack logStack = firepitStarter.getInventory().getStackInSlot(0).copyAndClear();
                     final BlockState newState = Helpers.copyProperties(TFCBlocks.LOG_PILE.get().defaultBlockState(), state);

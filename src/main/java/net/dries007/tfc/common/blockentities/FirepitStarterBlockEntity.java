@@ -15,7 +15,7 @@ import static net.dries007.tfc.common.blocks.devices.LogPileBlock.*;
 
 public class FirepitStarterBlockEntity extends InventoryBlockEntity<ItemStackHandler>
 {
-    public static final int SLOTS = 4;
+    public static final int SLOTS = 7;
 
     public FirepitStarterBlockEntity(BlockPos pos, BlockState state)
     {
@@ -26,19 +26,45 @@ public class FirepitStarterBlockEntity extends InventoryBlockEntity<ItemStackHan
     public void setAndUpdateSlots(int slot)
     {
         super.setAndUpdateSlots(slot);
-        if (stickCount() == 0){
+        if (count() == 0)
+        {
             return;
         }
         if (level != null && !level.isClientSide())
         {
-            level.setBlockAndUpdate(worldPosition, this.getBlockState().setValue(TFCBlockStateProperties.COUNT_1_3, stickCount()));
+            level.setBlockAndUpdate(worldPosition, this.getBlockState().setValue(TFCBlockStateProperties.COUNT_1_6, count()));
         }
+    }
+
+    public int stoneCount()
+    {
+        int count = 0;
+        for (int i = 1; i < 4; i++)
+        {
+            if (!getInventory().getStackInSlot(i).isEmpty())
+            {
+                count++;
+            }
+        }
+        return count;
+    }
+    public int count()
+    {
+        int count = 0;
+        for (int i = 1; i < SLOTS; i++)
+        {
+            if (!getInventory().getStackInSlot(i).isEmpty())
+            {
+                count++;
+            }
+        }
+        return count;
     }
 
     public int stickCount()
     {
         int count = 0;
-        for (int i = 1; i < SLOTS; i++)
+        for (int i = 4; i < SLOTS; i++)
         {
             if (!getInventory().getStackInSlot(i).isEmpty())
             {
@@ -61,6 +87,10 @@ public class FirepitStarterBlockEntity extends InventoryBlockEntity<ItemStackHan
         if (slot == 0)
         {
             return Helpers.isItem(stack.getItem(), TFCTags.Items.LOG_PILE_LOGS);
+        }
+        else if (slot < 4)
+        {
+            return Helpers.isItem(stack.getItem(), TFCTags.Items.STONES_LOOSE);
         }
         return Helpers.isItem(stack.getItem(), TFCTags.Items.FIREPIT_STICKS);
     }
