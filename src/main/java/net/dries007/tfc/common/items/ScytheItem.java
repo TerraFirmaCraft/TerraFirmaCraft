@@ -17,6 +17,9 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 
 import net.dries007.tfc.common.TFCTags;
+import net.dries007.tfc.common.blocks.TFCBlockStateProperties;
+import net.dries007.tfc.common.blocks.plant.ITallPlant;
+import net.dries007.tfc.common.blocks.plant.TFCTallGrassBlock;
 
 public class ScytheItem extends ToolItem implements CreativeMiningTool
 {
@@ -47,7 +50,14 @@ public class ScytheItem extends ToolItem implements CreativeMiningTool
                 final BlockState stateAt = level.getBlockState(pos);
                 if (!pos.equals(origin) && isCorrectToolForDrops(stack, stateAt))
                 {
-                    if (!player.isCreative())
+                    if (stateAt.getBlock() instanceof TFCTallGrassBlock plant && stateAt.getValue(TFCBlockStateProperties.TALL_PLANT_PART) == ITallPlant.Part.UPPER)
+                    {
+                        if (!pos.below().equals(origin))
+                        {
+                            plant.harvestLowerHalf(level, pos, player);
+                        }
+                    }
+                    else if (!player.isCreative())
                     {
                         Block.dropResources(stateAt, level, pos, stateAt.hasBlockEntity() ? level.getBlockEntity(pos) : null, player, player.getMainHandItem());
                     }
