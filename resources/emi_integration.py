@@ -173,7 +173,6 @@ def generate(rm: ResourceManager):
     tfc_item('welding_flux')
 
     tfc_item('blast_furnace_fuel', 'Blast Furnace Fuels')
-    tfc_item('blast_furnace_sheets', 'Blast Furnace Sheets')
     tfc_item('blast_furnace_tuyeres', 'Blast Furnace Tuyeres')
     tfc_item('bowl_powders', 'Powders')
     tfc_item('firepit_fuel', 'Firepit Fuels')
