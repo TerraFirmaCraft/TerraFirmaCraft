@@ -2272,16 +2272,18 @@ def generate(rm: ResourceManager):
 
         faces = (('up', 0), ('east', 0), ('west', 180), ('south', 90), ('north', 270))
         seals = (('true', 'barrel_sealed'), ('false', 'barrel'))
-        racks = (('true', '_rack'), ('false', ''))
-        block = rm.blockstate(('wood', 'barrel', wood), variants=dict((
-            'facing=%s,rack=%s,sealed=%s' % (face, rack, is_seal), {'model': 'tfc:block/wood/%s/%s%s%s' % (seal_type, wood, '_side' if face != 'up' else '', suffix if face != 'up' else ''), 'y': yrot if yrot != 0 else None}
-        ) for face, yrot in faces for rack, suffix in racks for is_seal, seal_type in seals))
+        block = rm.blockstate_multipart(
+            ('wood', 'barrel', wood),
+            *[
+                ({'facing': face, 'sealed': is_seal}, {'model': 'tfc:block/wood/%s/%s%s' % (seal_type, wood, '_side' if face != 'up' else ''), 'y': yrot if yrot != 0 else None})
+                for face, yrot in faces for is_seal, seal_type in seals
+            ],
+            ({'facing': 'north|east|south|west', 'rack': 'true'}, {'model': 'tfc:block/barrel_rack'})
+        )
 
         rm.item_model(('wood', 'barrel', wood), no_textures=True, parent='tfc:block/wood/barrel/%s' % wood, overrides=[override('tfc:block/wood/barrel_sealed/%s' % wood, 'tfc:sealed')])
         block.with_block_model(textures, 'tfc:block/barrel')
         rm.block_model(('wood', 'barrel', wood + '_side'), textures, 'tfc:block/barrel_side')
-        rm.block_model(('wood', 'barrel', wood + '_side_rack'), textures, 'tfc:block/barrel_side_rack')
-        rm.block_model(('wood', 'barrel_sealed', wood + '_side_rack'), textures, 'tfc:block/barrel_side_sealed_rack')
         rm.block_model(('wood', 'barrel_sealed', wood), textures, 'tfc:block/barrel_sealed')
         rm.block_model(('wood', 'barrel_sealed', wood + '_side'), textures, 'tfc:block/barrel_side_sealed')
         block.with_lang(lang('%s barrel', wood))
