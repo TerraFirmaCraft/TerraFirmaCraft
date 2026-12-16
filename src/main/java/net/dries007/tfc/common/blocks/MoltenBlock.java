@@ -125,15 +125,6 @@ public class MoltenBlock extends ExtendedBlock
     }
 
     @Override
-    protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource rand)
-    {
-        if (level.getBlockState(pos.above()).isAir() && state.getValue(LIT))
-        {
-            Helpers.fireSpreaderTick(level, pos, rand, 2);
-        }
-    }
-
-    @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context)
     {
         return SHAPE_BY_LAYER[state.getValue(LAYERS)];
