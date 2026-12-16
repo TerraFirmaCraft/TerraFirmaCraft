@@ -88,7 +88,8 @@ public class BloomeryBlockEntity extends TickableBlockEntity implements ICalenda
 
             // Finally, if we're in a valid state, and we've checked the capacity, then we can attempt to add items in from the world
             final boolean lit = state.getValue(BloomeryBlock.LIT);
-            if (!lit)
+            final boolean hasBloom = Helpers.isBlock(level.getBlockState(bloomery.getInternalBlockPos()), TFCBlocks.BLOOM.get());
+            if (!lit && !hasBloom)
             {
                 bloomery.addItemsFromWorld(capacity);
             }
@@ -374,7 +375,7 @@ public class BloomeryBlockEntity extends TickableBlockEntity implements ICalenda
                     foundCatalysts.add(entity);
                 }
             }
-            if (!foundCatalysts.isEmpty() && !foundInputs.isEmpty() || (!inputStacks.isEmpty() && (!foundCatalysts.isEmpty() || foundInputs.isEmpty())))
+            if (!foundCatalysts.isEmpty() && !foundInputs.isEmpty() || (!inputStacks.isEmpty() && (!foundCatalysts.isEmpty() || !foundInputs.isEmpty())))
             {
                 // Now, insert as many items individually as we can, up to capacity
                 Helpers.alternatingConsumeItemsFromEntitiesIndividually(foundCatalysts, foundInputs, capacity - inputStacks.size(), inputStacks::add);
