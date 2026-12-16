@@ -577,7 +577,10 @@ def generate(rm: ResourceManager):
         rm.item_model(block.res, parent='tfc:block/ceramic/%s_large_vessel_opened' % color, no_textures=True, overrides=[override('tfc:block/ceramic/%s_large_vessel_sealed' % color, 'tfc:sealed')])
         rm.item_model('tfc:ceramic/unfired_large_vessel/%s' % color, clay_tex, parent=parent_model + '_sealed').with_lang(lang('%s unfired large vessel', color))
 
-    rm.blockstate('charcoal_pile', variants=dict((('layers=%d' % i), {'model': 'tfc:block/charcoal_pile/charcoal_height%d' % (i * 2) if i != 8 else 'tfc:block/charcoal_pile/charcoal_block'}) for i in range(1, 1 + 8))).with_lang(lang('Charcoal Pile')).with_block_loot('minecraft:charcoal')
+    rm.blockstate(
+        'charcoal_pile',
+        variants=dict((('layers=%d' % i), {'model': 'tfc:block/charcoal_pile/charcoal_height%d' % (i * 2) if i != 8 else 'tfc:block/charcoal_pile/charcoal_block'}) for i in range(1, 1 + 8))
+    ).with_lang(lang('Charcoal Pile')).with_block_loot(*[{'name': 'minecraft:charcoal', 'conditions': [loot_tables.block_state_property('tfc:charcoal_pile[layers=%s]' % i)], 'functions': [loot_tables.set_count(i)]} for i in range(1, 9)])
     rm.blockstate('charcoal_forge', variants=dict((('heat_level=%d' % i), {'model': 'tfc:block/charcoal_forge/heat_%d' % i}) for i in range(0, 7 + 1))).with_lang(lang('Forge')).with_block_loot('7 minecraft:charcoal')
 
     rm.blockstate('log_pile', variants=dict(('axis=%s,count=%s' % (a, i), {'model': 'tfc:block/log_pile/log_pile_%s' % i, 'y': 90 if a == 'x' else None}) for i in range(1, 17) for a in ('x', 'z'))).with_lang(lang('Log Pile'))
