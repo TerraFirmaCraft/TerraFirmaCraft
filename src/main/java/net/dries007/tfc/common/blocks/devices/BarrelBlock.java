@@ -223,7 +223,7 @@ public class BarrelBlock extends SealableDeviceBlock
             // case of replacing a barrel rack block
             if (Helpers.isBlock(level.getBlockState(pos), TFCBlocks.BARREL_RACK.get()))
             {
-                return state.setValue(FACING, context.getHorizontalDirection()).setValue(RACK, true);
+                return state.setValue(FACING, context.getHorizontalDirection().getOpposite()).setValue(RACK, true);
             }
 
             // Require a supporting block below to be placing on.
