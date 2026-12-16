@@ -131,7 +131,7 @@ public class BarrelBlock extends SealableDeviceBlock
                 {
                     stack.shrink(1);
                 }
-                level.setBlockAndUpdate(pos, state.setValue(RACK, true).setValue(FACING, player.getDirection().getOpposite()));
+                level.setBlockAndUpdate(pos, state.setValue(RACK, true));
                 Helpers.playPlaceSound(player, level, pos, state);
                 return ItemInteractionResult.sidedSuccess(level.isClientSide);
             }
