@@ -123,12 +123,7 @@ public class BarrelBlockEntity extends TickableInventoryBlockEntity<BarrelBlockE
                 if (nextRecipe != null)
                 {
                     nextRecipe.onSealed(barrel.inventory); // We're in a sequential recipe, so apply sealed affects to the new recipe
-                    if (recipe == nextRecipe)
-                    {
-                        // Used by recipes that have the same output as input e.g. leather dyeing
-                        // Otherwise, every tick they will craft the recipe
-                        barrel.resetTickTimer(level);
-                    }
+                    barrel.resetTickTimer(level);
                 }
             }
         }
@@ -271,7 +266,7 @@ public class BarrelBlockEntity extends TickableInventoryBlockEntity<BarrelBlockE
             updateRecipe();
         }
 
-        @Nullable SealedBarrelRecipe recipe = getRecipe();
+        final @Nullable SealedBarrelRecipe recipe = getRecipe();
         if (!getBlockState().getValue(BarrelBlock.SEALED) || recipe == null || recipe.isInfinite())
         {
             return; // No simulation occurs if we were not sealed, or if we had no recipe, or if we had an infinite recipe.
@@ -546,6 +541,10 @@ public class BarrelBlockEntity extends TickableInventoryBlockEntity<BarrelBlockE
             {
                 // The recipe has changed to a new one, so update the recipe ticks
                 resetTickTimer(level);
+            }
+            else if (newRecipe == null)
+            {
+                recipeTick = -1;
             }
         }
     }
