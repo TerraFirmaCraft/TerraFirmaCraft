@@ -165,6 +165,7 @@ import net.dries007.tfc.common.container.Container;
 import net.dries007.tfc.common.container.PestContainer;
 import net.dries007.tfc.common.effect.TFCEffects;
 import net.dries007.tfc.common.entities.misc.HoldingMinecart;
+import net.dries007.tfc.common.entities.misc.ThrownJavelin;
 import net.dries007.tfc.common.entities.predator.Predator;
 import net.dries007.tfc.common.fluids.FluidHelpers;
 import net.dries007.tfc.common.items.BlowpipeItem;
@@ -807,17 +808,21 @@ public final class ForgeEventHandler
     {
         float amount = event.getAmount();
 
-        // Vanilla kill command uses Float.MAX_VALUE, possibly others
+        // Vanilla /kill command uses Float.MAX_VALUE
         if (amount == Float.MAX_VALUE)
         {
             return;
         }
 
         // Forging Bonus
-        final Entity attackerEntity = event.getSource().getEntity();
-        if (attackerEntity instanceof LivingEntity livingEntity)
+        final Entity damagingEntity = event.getSource().getDirectEntity();
+        if (damagingEntity instanceof LivingEntity livingEntity)
         {
             amount *= ForgingBonusComponent.get(livingEntity.getMainHandItem()).damage();
+        }
+        else if (damagingEntity instanceof ThrownJavelin javelin)
+        {
+            amount *= ForgingBonusComponent.get(javelin.getItem()).damage();
         }
 
         // Physical Damage Type Modifiers
