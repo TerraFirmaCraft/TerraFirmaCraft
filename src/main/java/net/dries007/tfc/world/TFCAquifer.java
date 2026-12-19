@@ -262,7 +262,11 @@ public class TFCAquifer implements Aquifer
 
                 state = entry1.at(y);
                 isSurfaceLevelAquifer = entry1.fluidY == TFCChunkGenerator.SEA_LEVEL_Y;
-                shouldScheduleFluidUpdate = similarity12 >= FLOWING_UPDATE_SIMILARITY; // Heuristic if we should schedule a fluid update
+
+                // Heuristic if we should schedule a fluid update
+                shouldScheduleFluidUpdate =
+                    (similarity12 >= FLOWING_UPDATE_SIMILARITY && !entry1.equals(entry2))
+                    || (similarity13 >= FLOWING_UPDATE_SIMILARITY && !entry1.equals(entry3));
             }
 
             if (terrainNoise + aquiferNoiseContribution <= 0)
