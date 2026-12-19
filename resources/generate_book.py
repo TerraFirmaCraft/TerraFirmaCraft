@@ -667,10 +667,10 @@ def make_book(rm: ResourceManager, i18n: I18n, local_instance: bool = False, rev
             tall_bush_text('raspberry', 'Raspberry Bush', '$(br2)Raspberry bushes grow from April to July, start flowering in August and September, and bear fruit in October.$(br2)They can be found in areas with few trees.'),
             tall_bush_multiblock('raspberry', 'An example raspberry bush.'),
             page_break(),
-            tall_bush_text('blueberry', 'Blueberry Bush', '$(br2)Blueberry bushes grow from February to May, start flowering in June and July, and bear fruit in August.$(br2)They can be found in areas with few trees.'),
+            tall_bush_text('blueberry', 'Blueberry Bush', '$(br2)Blueberry bushes grow from March to June, start flowering in July and August, and bear fruit in September.$(br2)They can be found in areas with few trees.'),
             tall_bush_multiblock('blueberry', 'An example blueberry bush.'),
             page_break(),
-            tall_bush_text('elderberry', 'Elderberry Bush', '$(br2)Elderberry bushes grow from February to May, start flowering in June and July, and bear fruit in August.$(br2)They can be found in areas with few trees.'),
+            tall_bush_text('elderberry', 'Elderberry Bush', '$(br2)Elderberry bushes grow from March to June, start flowering in July and August, and bear fruit in September.$(br2)They can be found in areas with few trees.'),
             tall_bush_multiblock('elderberry', 'An example elderberry bush.'),
             page_break(),
             table([

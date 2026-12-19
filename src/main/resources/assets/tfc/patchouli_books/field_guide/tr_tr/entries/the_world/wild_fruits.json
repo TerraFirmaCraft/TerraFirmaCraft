@@ -2553,7 +2553,7 @@
     {
       "type": "patchouli:text",
       "anchor": "blueberry",
-      "text": "Şu özelliklere sahip bölgelerde bulunabilir: $(br)$(bold)$(l:core_mechanics/climate#temperature)Sıcaklık$(): $(cfg:temperature:-8.8) - $(cfg:temperature:8.6)$(br)$(bold)$(l:core_mechanics/climate#rainfall)Yağış$(): 150 - 400mm$(br2)Büyüme için gereken koşullar:$(br)$(bold)$(l:core_mechanics/climate#temperature)Sıcaklık$(): $(cfg:climate.blueberry.temperature)$(br)$(bold)$(l:food/hydration)Hidrasyon$(): $(cfg:climate.blueberry.hydration)%$(br2)Yaban mersini çalıları Şubat'tan Mayıs'a kadar büyür, Haziran ve Temmuz aylarında çiçek açmaya başlar ve Ağustos ayında meyve verir.$(br2)Az ağaçlı alanlarda bulunabilirler.",
+      "text": "Şu özelliklere sahip bölgelerde bulunabilir: $(br)$(bold)$(l:core_mechanics/climate#temperature)Sıcaklık$(): $(cfg:temperature:-8.8) - $(cfg:temperature:8.6)$(br)$(bold)$(l:core_mechanics/climate#rainfall)Yağış$(): 150 - 400mm$(br2)Büyüme için gereken koşullar:$(br)$(bold)$(l:core_mechanics/climate#temperature)Sıcaklık$(): $(cfg:climate.blueberry.temperature)$(br)$(bold)$(l:food/hydration)Hydration$(): $(cfg:climate.blueberry.hydration)%$(br2)Blueberry bushes grow from March to June, start flowering in July and August, and bear fruit in September.$(br2)They can be found in areas with few trees.",
       "title": "Yaban Mersini Çalısı"
     },
     {
@@ -2653,7 +2653,7 @@
     {
       "type": "patchouli:text",
       "anchor": "elderberry",
-      "text": "Şu özelliklere sahip bölgelerde bulunabilir: $(br)$(bold)$(l:core_mechanics/climate#temperature)Sıcaklık$(): $(cfg:temperature:-5.2) - $(cfg:temperature:15.8)$(br)$(bold)$(l:core_mechanics/climate#rainfall)Yağış$(): 120 - 380mm$(br2)Büyüme için gereken koşullar:$(br)$(bold)$(l:core_mechanics/climate#temperature)Sıcaklık$(): $(cfg:climate.elderberry.temperature)$(br)$(bold)$(l:food/hydration)Hidrasyon$(): $(cfg:climate.elderberry.hydration)%$(br2)Mürver çalıları Şubat'tan Mayıs'a kadar büyür, Haziran ve Temmuz aylarında çiçek açmaya başlar ve Ağustos ayında meyve verir.$(br2)Az ağaçlı alanlarda bulunabilirler.",
+      "text": "Şu özelliklere sahip bölgelerde bulunabilir: $(br)$(bold)$(l:core_mechanics/climate#temperature)Sıcaklık$(): $(cfg:temperature:-5.2) - $(cfg:temperature:15.8)$(br)$(bold)$(l:core_mechanics/climate#rainfall)Yağış$(): 120 - 380mm$(br2)Büyüme için gereken koşullar:$(br)$(bold)$(l:core_mechanics/climate#temperature)Sıcaklık$(): $(cfg:climate.elderberry.temperature)$(br)$(bold)$(l:food/hydration)Hydration$(): $(cfg:climate.elderberry.hydration)%$(br2)Elderberry bushes grow from March to June, start flowering in July and August, and bear fruit in September.$(br2)They can be found in areas with few trees.",
       "title": "Mürver Çalısı"
     },
     {

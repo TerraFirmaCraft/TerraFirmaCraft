@@ -2553,7 +2553,7 @@
     {
       "type": "patchouli:text",
       "anchor": "blueberry",
-      "text": "可在以下区域找到：$(br)$(bold)$(l:core_mechanics/climate#temperature)温度$(): $(cfg:temperature:-8.8) - $(cfg:temperature:8.6)$(br)$(bold)$(l:core_mechanics/climate#rainfall)降雨量$(): 150 - 400mm$(br2)生长所需条件：$(br)$(bold)$(l:core_mechanics/climate#temperature)温度$(): $(cfg:climate.blueberry.temperature)$(br)$(bold)$(l:food/hydration)湿度$(): $(cfg:climate.blueberry.hydration)%$(br2)蓝莓灌木二月至五月生长，六月至七月开花，八月结果。$(br2)它们可以在树木稀少的地区找到。",
+      "text": "可在以下区域找到：$(br)$(bold)$(l:core_mechanics/climate#temperature)温度$(): $(cfg:temperature:-8.8) - $(cfg:temperature:8.6)$(br)$(bold)$(l:core_mechanics/climate#rainfall)降雨量$(): 150 - 400mm$(br2)生长所需条件：$(br)$(bold)$(l:core_mechanics/climate#temperature)温度$(): $(cfg:climate.blueberry.temperature)$(br)$(bold)$(l:food/hydration)湿度$(): $(cfg:climate.blueberry.hydration)%$(br2)Blueberry bushes grow from March to June, start flowering in July and August, and bear fruit in September.$(br2)They can be found in areas with few trees.",
       "title": "蓝莓灌木"
     },
     {
@@ -2653,7 +2653,7 @@
     {
       "type": "patchouli:text",
       "anchor": "elderberry",
-      "text": "可在以下区域找到：$(br)$(bold)$(l:core_mechanics/climate#temperature)温度$(): $(cfg:temperature:-5.2) - $(cfg:temperature:15.8)$(br)$(bold)$(l:core_mechanics/climate#rainfall)降雨量$(): 120 - 380mm$(br2)生长所需条件：$(br)$(bold)$(l:core_mechanics/climate#temperature)温度$(): $(cfg:climate.elderberry.temperature)$(br)$(bold)$(l:food/hydration)湿度$(): $(cfg:climate.elderberry.hydration)%$(br2)接骨木灌木二月至五月生长，六月至七月开花，八月结果。$(br2)它们可以在树木稀少的地区找到。",
+      "text": "可在以下区域找到：$(br)$(bold)$(l:core_mechanics/climate#temperature)温度$(): $(cfg:temperature:-5.2) - $(cfg:temperature:15.8)$(br)$(bold)$(l:core_mechanics/climate#rainfall)降雨量$(): 120 - 380mm$(br2)生长所需条件：$(br)$(bold)$(l:core_mechanics/climate#temperature)温度$(): $(cfg:climate.elderberry.temperature)$(br)$(bold)$(l:food/hydration)湿度$(): $(cfg:climate.elderberry.hydration)%$(br2)Elderberry bushes grow from March to June, start flowering in July and August, and bear fruit in September.$(br2)They can be found in areas with few trees.",
       "title": "接骨木灌木"
     },
     {
