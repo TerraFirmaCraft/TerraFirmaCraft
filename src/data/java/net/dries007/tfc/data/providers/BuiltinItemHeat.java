@@ -142,7 +142,6 @@ public class BuiltinItemHeat extends DataManagerProvider<HeatDefinition> impleme
         addAndMeltIron(TFCItems.REFINED_IRON_BLOOM, 100);
         addAndMeltIron(TFCItems.WROUGHT_IRON_GRILL, 400);
         addAndMeltIron(Items.IRON_DOOR, 200);
-        addAndMeltIron(TFCBlocks.BLAST_FURNACE, 3200);
         addAndMeltIron(TFCBlocks.FIREPROOF_DOOR, 600);
         addAndMeltIron(TFCBlocks.STOVE, 800);
 
