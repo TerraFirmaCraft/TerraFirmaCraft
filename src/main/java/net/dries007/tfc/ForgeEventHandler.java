@@ -178,6 +178,7 @@ import net.dries007.tfc.common.container.Container;
 import net.dries007.tfc.common.container.PestContainer;
 import net.dries007.tfc.common.entities.Fauna;
 import net.dries007.tfc.common.entities.misc.HoldingMinecart;
+import net.dries007.tfc.common.entities.misc.ThrownJavelin;
 import net.dries007.tfc.common.entities.predator.Predator;
 import net.dries007.tfc.common.fluids.FluidHelpers;
 import net.dries007.tfc.common.items.BlowpipeItem;
@@ -945,15 +946,19 @@ public final class ForgeEventHandler
         float amount = event.getAmount();
 
         // Forging bonus
-        final Entity attackerEntity = event.getSource().getEntity();
-        if (attackerEntity instanceof LivingEntity livingEntity)
+        final Entity damagingEntity = event.getSource().getDirectEntity();
+        if (damagingEntity instanceof LivingEntity livingEntity)
         {
             amount *= ForgingBonus.get(livingEntity.getMainHandItem()).damage();
 
-            if (event.getEntity() instanceof Player player)
+            if (livingEntity instanceof Player player)
             {
                 Helpers.maybeDisableShield(livingEntity.getMainHandItem(), player.isUsingItem() ? player.getUseItem() : ItemStack.EMPTY, player, livingEntity);
             }
+        }
+        else if (damagingEntity instanceof ThrownJavelin javelin)
+        {
+            amount *= ForgingBonus.get(javelin.getItem()).damage();
         }
 
         // Physical damage type
