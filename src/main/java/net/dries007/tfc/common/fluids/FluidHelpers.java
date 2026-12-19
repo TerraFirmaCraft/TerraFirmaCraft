@@ -424,6 +424,13 @@ public final class FluidHelpers
             else if (fluid instanceof FlowingFluid flowing)
             {
                 // Not allowed to place source blocks, but we found a valid flowing fluid
+
+                // Safety check for fluids with no block added by other mods
+                if (!flowing.getFlowing().defaultFluidState().hasProperty(FlowingFluid.LEVEL))
+                {
+                    return false;
+                }
+
                 toPlace = flowing.getFlowing(1, false).createLegacyBlock();
             }
             else
