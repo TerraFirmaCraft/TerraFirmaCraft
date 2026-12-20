@@ -148,7 +148,7 @@ dependencies {
     // Patchouli
     // We need to compile against the full JAR, not just the API, because we do some egregious hacks.
     compileOnly("vazkii.patchouli:Patchouli:${patchouliVersion}")
-    //runtimeOnly("vazkii.patchouli:Patchouli:${patchouliVersion}")
+    runtimeOnly("vazkii.patchouli:Patchouli:${patchouliVersion}")
     "dataImplementation"("vazkii.patchouli:Patchouli:$patchouliVersion")
 
     // Jade / The One Probe
@@ -159,7 +159,7 @@ dependencies {
     runtimeOnly(group = "curse.maven", name = "modernfix-790626", version = "6766126")
 
     // Sodium - useful for testing graphics behavior
-//    runtimeOnly(group = "curse.maven", name = "sodium-394468", version = "6382651")
+    runtimeOnly(group = "curse.maven", name = "sodium-394468", version = "6382651")
 
     // Data
     "dataImplementation"(sourceSets["main"].output)
