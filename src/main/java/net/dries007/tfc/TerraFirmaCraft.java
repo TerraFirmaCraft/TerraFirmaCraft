@@ -92,6 +92,7 @@ public final class TerraFirmaCraft
     public static final String MOD_NAME = "TerraFirmaCraft";
     public static final Logger LOGGER = LogUtils.getLogger();
 
+    public static final boolean PATCHOULI = ModList.get().isLoaded("patchouli");
     public static final boolean JEI = ModList.get().isLoaded("jei");
     public static final boolean EMI = ModList.get().isLoaded("emi");
     public static final boolean JADE = ModList.get().isLoaded("jade");
@@ -192,7 +193,7 @@ public final class TerraFirmaCraft
         {
             ClientEventHandler.init(mod, bus);
             ClientForgeEventHandler.init();
-            PatchouliClientEventHandler.init();
+            if (PATCHOULI) PatchouliClientEventHandler.init();
         }
 
         if (THE_ONE_PROBE) TheOneProbeIntegration.init(bus);
@@ -226,7 +227,7 @@ public final class TerraFirmaCraft
             return null;
         });
 
-        PatchouliIntegration.registerMultiBlocks();
+        if (PATCHOULI) PatchouliIntegration.registerMultiBlocks();
         if (JADE) JadeIntegration.registerToolHandlers();
     }
 

@@ -17,9 +17,9 @@ issueTrackerURL = "https://github.com/TerraFirmaCraft/TerraFirmaCraft/issues"
 # Dependencies
 [[dependencies.tfc]]
     modId = "patchouli"
-    type = "required"
+    type = "optional"
     versionRange = "${patchouliVersionRange}"
-    ordering = "NONE"
+    ordering = "AFTER"
     side = "BOTH"
 
 [[dependencies.tfc]]

@@ -31,7 +31,8 @@ public class TFCMixinPlugin implements IMixinConfigPlugin
 
     public static final Map<String, Supplier<Boolean>> CONDITIONS = ImmutableMap.of(
         "net.dries007.tfc.mixin.client.compat.sodium.DefaultFluidRendererMixin", () -> LoadingModList.get().getModFileById("sodium") != null,
-        "net.dries007.tfc.mixin.client.compat.jade.NextEntityDropProviderMixin", () -> LoadingModList.get().getModFileById("jade") != null
+        "net.dries007.tfc.mixin.client.compat.jade.NextEntityDropProviderMixin", () -> LoadingModList.get().getModFileById("jade") != null,
+        "net.dries007.tfc.mixin.client.compat.patchouli.GuiBookMixin", () -> LoadingModList.get().getModFileById("patchouli") != null
     );
 
     @Override

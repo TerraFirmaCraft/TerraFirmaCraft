@@ -147,7 +147,8 @@ dependencies {
 
     // Patchouli
     // We need to compile against the full JAR, not just the API, because we do some egregious hacks.
-    implementation("vazkii.patchouli:Patchouli:$patchouliVersion")
+    compileOnly("vazkii.patchouli:Patchouli:${patchouliVersion}")
+    //runtimeOnly("vazkii.patchouli:Patchouli:${patchouliVersion}")
     "dataImplementation"("vazkii.patchouli:Patchouli:$patchouliVersion")
 
     // Jade / The One Probe

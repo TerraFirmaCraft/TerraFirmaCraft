@@ -9,6 +9,7 @@ package net.dries007.tfc.compat.patchouli;
 import java.util.Optional;
 import java.util.function.Function;
 import com.mojang.logging.LogUtils;
+import net.dries007.tfc.TerraFirmaCraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
@@ -61,18 +62,13 @@ public final class PatchouliIntegration
 
     public static ItemStack getFieldGuide(boolean useHotReloadedBook)
     {
+        if (!TerraFirmaCraft.PATCHOULI) return ItemStack.EMPTY;
         return PatchouliAPI.get().getBookStack(useHotReloadedBook ? Helpers.resourceLocation("patchouli", "field_guide") : BOOK_ID);
     }
 
-    /**
-     * Does not detect if the nod Patchouli is present (as we hard depend on it). Only detects if the client wants to see it, effectively hiding it even if we do depend on it.
-     */
     public static void ifEnabled(Runnable action)
     {
-        if (TFCConfig.CLIENT.showGuideBookTabInInventory.get())
-        {
-            action.run();
-        }
+        if (TerraFirmaCraft.PATCHOULI && TFCConfig.CLIENT.showGuideBookTabInInventory.get()) action.run();
     }
 
     public static void openGui(ServerPlayer player)
