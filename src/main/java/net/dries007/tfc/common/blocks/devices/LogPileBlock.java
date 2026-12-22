@@ -27,6 +27,7 @@ import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.BlockHitResult;
@@ -136,6 +137,9 @@ public class LogPileBlock extends DeviceBlock implements IForgeBlockExtension, E
             {
                 insertAndPushUp(stack, state, level, pos, logPile, false);
             }
+
+            // convert logpile block into firepit starter
+
             else if (Helpers.isItem(stack.getItem(), TFCTags.Items.STONES_LOOSE))
             {
                 if (!level.isClientSide)
@@ -143,8 +147,9 @@ public class LogPileBlock extends DeviceBlock implements IForgeBlockExtension, E
                     if (logPile.logCount() == 1)
                     {
                         ItemStack logStack = logPile.getInventory().extractItem(0, 1, false);
-
-                        final BlockState newState = Helpers.copyProperties(TFCBlocks.FIREPIT_STARTER.get().defaultBlockState(), state).setValue(TFCBlockStateProperties.COUNT_1_6, 1);
+                        Direction hitDir = hitResult.getDirection();
+                        Direction facing = hitDir.getAxis() == Direction.Axis.Y ? player.getDirection().getOpposite() : hitDir;
+                        final BlockState newState = Helpers.copyProperties(TFCBlocks.FIREPIT_STARTER.get().defaultBlockState(), state).setValue(TFCBlockStateProperties.COUNT_1_6, 1).setValue(FirepitStarterBlock.FACING, facing);
                         level.setBlock(pos, newState, 3);
                         final BlockEntity newEntity = level.getBlockEntity(pos);
 

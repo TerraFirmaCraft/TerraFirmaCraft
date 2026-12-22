@@ -1,47 +1,313 @@
 {
   "__comment__": "This file was automatically created by mcresources",
-  "variants": {
-    "count=1,axis=x": {
-      "model": "tfc:block/firepit_starter_1",
-      "y": 90
+  "multipart": [
+    {
+      "when": {
+        "axis": "x"
+      },
+      "apply": {
+        "model": "tfc:block/log_pile/log_pile_1",
+        "y": 90
+      }
     },
-    "count=1,axis=z": {
-      "model": "tfc:block/firepit_starter_1"
+    {
+      "when": {
+        "axis": "z"
+      },
+      "apply": {
+        "model": "tfc:block/log_pile/log_pile_1"
+      }
     },
-    "count=2,axis=x": {
-      "model": "tfc:block/firepit_starter_2",
-      "y": 90
+    {
+      "when": {
+        "count": 1,
+        "facing": "north"
+      },
+      "apply": {
+        "model": "tfc:block/firepit_starter_stones_1"
+      }
     },
-    "count=2,axis=z": {
-      "model": "tfc:block/firepit_starter_2"
+    {
+      "when": {
+        "count": 1,
+        "facing": "west"
+      },
+      "apply": {
+        "model": "tfc:block/firepit_starter_stones_1",
+        "y": 270
+      }
     },
-    "count=3,axis=x": {
-      "model": "tfc:block/firepit_starter_3",
-      "y": 90
+    {
+      "when": {
+        "count": 1,
+        "facing": "south"
+      },
+      "apply": {
+        "model": "tfc:block/firepit_starter_stones_1",
+        "y": 180
+      }
     },
-    "count=3,axis=z": {
-      "model": "tfc:block/firepit_starter_3"
+    {
+      "when": {
+        "count": 1,
+        "facing": "east"
+      },
+      "apply": {
+        "model": "tfc:block/firepit_starter_stones_1",
+        "y": 90
+      }
     },
-    "count=4,axis=x": {
-      "model": "tfc:block/firepit_starter_4",
-      "y": 90
+    {
+      "when": {
+        "count": 2,
+        "facing": "north"
+      },
+      "apply": {
+        "model": "tfc:block/firepit_starter_stones_2"
+      }
     },
-    "count=4,axis=z": {
-      "model": "tfc:block/firepit_starter_4"
+    {
+      "when": {
+        "count": 2,
+        "facing": "west"
+      },
+      "apply": {
+        "model": "tfc:block/firepit_starter_stones_2",
+        "y": 270
+      }
     },
-    "count=5,axis=x": {
-      "model": "tfc:block/firepit_starter_5",
-      "y": 90
+    {
+      "when": {
+        "count": 2,
+        "facing": "south"
+      },
+      "apply": {
+        "model": "tfc:block/firepit_starter_stones_2",
+        "y": 180
+      }
     },
-    "count=5,axis=z": {
-      "model": "tfc:block/firepit_starter_5"
+    {
+      "when": {
+        "count": 2,
+        "facing": "east"
+      },
+      "apply": {
+        "model": "tfc:block/firepit_starter_stones_2",
+        "y": 90
+      }
     },
-    "count=6,axis=x": {
-      "model": "tfc:block/firepit_starter_6",
-      "y": 90
+    {
+      "when": {
+        "count": 3,
+        "facing": "north"
+      },
+      "apply": {
+        "model": "tfc:block/firepit_starter_stones_3"
+      }
     },
-    "count=6,axis=z": {
-      "model": "tfc:block/firepit_starter_6"
+    {
+      "when": {
+        "count": 3,
+        "facing": "west"
+      },
+      "apply": {
+        "model": "tfc:block/firepit_starter_stones_3",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "count": 3,
+        "facing": "south"
+      },
+      "apply": {
+        "model": "tfc:block/firepit_starter_stones_3",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "count": 3,
+        "facing": "east"
+      },
+      "apply": {
+        "model": "tfc:block/firepit_starter_stones_3",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "count": 4,
+        "facing": "north"
+      },
+      "apply": {
+        "model": "tfc:block/firepit_starter_stones_3"
+      }
+    },
+    {
+      "when": {
+        "count": 4,
+        "facing": "west"
+      },
+      "apply": {
+        "model": "tfc:block/firepit_starter_stones_3",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "count": 4,
+        "facing": "south"
+      },
+      "apply": {
+        "model": "tfc:block/firepit_starter_stones_3",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "count": 4,
+        "facing": "east"
+      },
+      "apply": {
+        "model": "tfc:block/firepit_starter_stones_3",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "count": 5,
+        "facing": "north"
+      },
+      "apply": {
+        "model": "tfc:block/firepit_starter_stones_3"
+      }
+    },
+    {
+      "when": {
+        "count": 5,
+        "facing": "west"
+      },
+      "apply": {
+        "model": "tfc:block/firepit_starter_stones_3",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "count": 5,
+        "facing": "south"
+      },
+      "apply": {
+        "model": "tfc:block/firepit_starter_stones_3",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "count": 5,
+        "facing": "east"
+      },
+      "apply": {
+        "model": "tfc:block/firepit_starter_stones_3",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "count": 6,
+        "facing": "north"
+      },
+      "apply": {
+        "model": "tfc:block/firepit_starter_stones_3"
+      }
+    },
+    {
+      "when": {
+        "count": 6,
+        "facing": "west"
+      },
+      "apply": {
+        "model": "tfc:block/firepit_starter_stones_3",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "count": 6,
+        "facing": "south"
+      },
+      "apply": {
+        "model": "tfc:block/firepit_starter_stones_3",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "count": 6,
+        "facing": "east"
+      },
+      "apply": {
+        "model": "tfc:block/firepit_starter_stones_3",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "count": 4,
+        "axis": "x"
+      },
+      "apply": {
+        "model": "tfc:block/firepit_starter_sticks_1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "count": 4,
+        "axis": "z"
+      },
+      "apply": {
+        "model": "tfc:block/firepit_starter_sticks_1"
+      }
+    },
+    {
+      "when": {
+        "count": 5,
+        "axis": "x"
+      },
+      "apply": {
+        "model": "tfc:block/firepit_starter_sticks_2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "count": 5,
+        "axis": "z"
+      },
+      "apply": {
+        "model": "tfc:block/firepit_starter_sticks_2"
+      }
+    },
+    {
+      "when": {
+        "count": 6,
+        "axis": "x"
+      },
+      "apply": {
+        "model": "tfc:block/firepit_starter_sticks_3",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "count": 6,
+        "axis": "z"
+      },
+      "apply": {
+        "model": "tfc:block/firepit_starter_sticks_3"
+      }
     }
-  }
+  ]
 }

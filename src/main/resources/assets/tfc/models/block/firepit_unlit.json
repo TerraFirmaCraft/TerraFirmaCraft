@@ -14,10 +14,6 @@
 			"to": [5, 0.0317, 13],
 			"rotation": {"angle": 0, "axis": "y", "origin": [-8, -0.2, 6]},
 			"faces": {
-				"north": {"uv": [11, 15.99989, 13, 15.9999], "texture": "#unlit"},
-				"east": {"uv": [3, 15.99989, 5, 15.9999], "texture": "#unlit"},
-				"south": {"uv": [3, 15.99989, 5, 15.9999], "texture": "#unlit"},
-				"west": {"uv": [11, 15.99989, 13, 15.9999], "texture": "#unlit"},
 				"up": {"uv": [3, 11, 5, 13], "texture": "#unlit"},
 				"down": {"uv": [3, 3, 5, 5], "texture": "#unlit"}
 			}
@@ -28,10 +24,6 @@
 			"to": [13, 0.0317, 5],
 			"rotation": {"angle": 0, "axis": "y", "origin": [0, -0.2, -2]},
 			"faces": {
-				"north": {"uv": [3, 15.99989, 5, 15.9999], "texture": "#unlit"},
-				"east": {"uv": [11, 15.99989, 13, 15.9999], "texture": "#unlit"},
-				"south": {"uv": [11, 15.99989, 13, 15.9999], "texture": "#unlit"},
-				"west": {"uv": [3, 15.99989, 5, 15.9999], "texture": "#unlit"},
 				"up": {"uv": [11, 3, 13, 5], "texture": "#unlit"},
 				"down": {"uv": [11, 11, 13, 13], "texture": "#unlit"}
 			}
@@ -42,10 +34,6 @@
 			"to": [14, 0.0317, 11],
 			"rotation": {"angle": 0, "axis": "y", "origin": [0, -0.2, 0]},
 			"faces": {
-				"north": {"uv": [2, 15.99989, 5, 15.9999], "texture": "#unlit"},
-				"east": {"uv": [5, 15.99989, 11, 15.9999], "texture": "#unlit"},
-				"south": {"uv": [11, 15.99989, 14, 15.9999], "texture": "#unlit"},
-				"west": {"uv": [5, 15.99989, 11, 15.9999], "texture": "#unlit"},
 				"up": {"uv": [11, 5, 14, 11], "texture": "#unlit"},
 				"down": {"uv": [11, 5, 14, 11], "texture": "#unlit"}
 			}
@@ -56,10 +44,6 @@
 			"to": [13, 0.0317, 13],
 			"rotation": {"angle": 0, "axis": "y", "origin": [0, -0.2, 6]},
 			"faces": {
-				"north": {"uv": [3, 15.99989, 5, 15.9999], "texture": "#unlit"},
-				"east": {"uv": [3, 15.99989, 5, 15.9999], "texture": "#unlit"},
-				"south": {"uv": [11, 15.99989, 13, 15.9999], "texture": "#unlit"},
-				"west": {"uv": [11, 15.99989, 13, 15.9999], "texture": "#unlit"},
 				"up": {"uv": [11, 11, 13, 13], "texture": "#unlit"},
 				"down": {"uv": [11, 3, 13, 5], "texture": "#unlit"}
 			}
@@ -70,10 +54,6 @@
 			"to": [5, 0.0317, 5],
 			"rotation": {"angle": 0, "axis": "y", "origin": [-8, -0.2, -2]},
 			"faces": {
-				"north": {"uv": [11, 15.99989, 13, 15.9999], "texture": "#unlit"},
-				"east": {"uv": [11, 15.99989, 13, 15.9999], "texture": "#unlit"},
-				"south": {"uv": [3, 15.99989, 5, 15.9999], "texture": "#unlit"},
-				"west": {"uv": [3, 15.99989, 5, 15.9999], "texture": "#unlit"},
 				"up": {"uv": [3, 3, 5, 5], "texture": "#unlit"},
 				"down": {"uv": [3, 11, 5, 13], "texture": "#unlit"}
 			}
@@ -84,10 +64,6 @@
 			"to": [5, 0.0317, 11],
 			"rotation": {"angle": 0, "axis": "y", "origin": [-9, -0.2, 0]},
 			"faces": {
-				"north": {"uv": [11, 15.99989, 14, 15.9999], "texture": "#unlit"},
-				"east": {"uv": [5, 15.99989, 11, 15.9999], "texture": "#unlit"},
-				"south": {"uv": [2, 15.99989, 5, 15.9999], "texture": "#unlit"},
-				"west": {"uv": [5, 15.99989, 11, 15.9999], "texture": "#unlit"},
 				"up": {"uv": [2, 5, 5, 11], "texture": "#unlit"},
 				"down": {"uv": [2, 5, 5, 11], "texture": "#unlit"}
 			}
@@ -98,10 +74,6 @@
 			"to": [11, 0.0317, 14],
 			"rotation": {"angle": 0, "axis": "y", "origin": [0, -0.2, 0]},
 			"faces": {
-				"north": {"uv": [5, 15.99989, 11, 15.9999], "texture": "#unlit"},
-				"east": {"uv": [2, 15.99989, 14, 15.9999], "texture": "#unlit"},
-				"south": {"uv": [5, 15.99989, 11, 15.9999], "texture": "#unlit"},
-				"west": {"uv": [2, 15.99989, 14, 15.9999], "texture": "#unlit"},
 				"up": {"uv": [5, 2, 11, 14], "texture": "#unlit"},
 				"down": {"uv": [5, 2, 11, 14], "texture": "#unlit"}
 			}
@@ -278,19 +250,11 @@
 	],
 	"groups": [
 		{
-			"name": "group",
-			"origin": [2, 0, 7],
+			"name": "Coals",
+			"origin": [0, -0.0999, 0],
 			"scope": 0,
 			"color": 0,
-			"children": [
-				{
-					"name": "Coals",
-					"origin": [0, -0.0999, 0],
-					"scope": 0,
-					"color": 0,
-					"children": [0, 1, 2, 3, 4, 5, 6]
-				}
-			]
+			"children": [0, 1, 2, 3, 4, 5, 6]
 		},
 		{
 			"name": "stones",

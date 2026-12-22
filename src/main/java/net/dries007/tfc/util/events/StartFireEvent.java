@@ -8,9 +8,7 @@ package net.dries007.tfc.util.events;
 
 import net.dries007.tfc.common.TFCTags;
 import net.dries007.tfc.common.blockentities.AbstractFirepitBlockEntity;
-import net.dries007.tfc.common.blockentities.FirepitStarterBlockEntity;
 import net.dries007.tfc.common.blockentities.TFCBlockEntities;
-import net.dries007.tfc.common.blocks.TFCBlockStateProperties;
 import net.dries007.tfc.common.blocks.TFCBlocks;
 import net.dries007.tfc.common.blocks.devices.FirepitBlock;
 import net.dries007.tfc.util.Helpers;
@@ -30,7 +28,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseFireBlock;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.bus.api.Event;
 import net.neoforged.bus.api.ICancellableEvent;
@@ -135,11 +132,11 @@ public final class StartFireEvent extends Event implements ICancellableEvent
                         final BlockState firepitState;
                         if (player != null)
                         {
-                            firepitState = TFCBlocks.FIREPIT.get().defaultBlockState().setValue(FirepitBlock.AXIS, player.getDirection().getAxis());
+                            firepitState = TFCBlocks.FIREPIT.get().defaultBlockState().setValue(FirepitBlock.FACING, player.getDirection());
                         }
                         else
                         {
-                            firepitState = TFCBlocks.FIREPIT.get().defaultBlockState().setValue(FirepitBlock.AXIS, Direction.Axis.X);
+                            firepitState = TFCBlocks.FIREPIT.get().defaultBlockState().setValue(FirepitBlock.FACING, Direction.NORTH);
                         }
                         level.setBlock(abovePos, firepitState, 3);
                         level.getBlockEntity(abovePos, TFCBlockEntities.FIREPIT.get()).ifPresent(firepit -> {

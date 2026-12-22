@@ -15,6 +15,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.items.ItemStackHandler;
 import org.jetbrains.annotations.Nullable;
@@ -76,9 +77,12 @@ public class FirepitBlockEntity extends AbstractFirepitBlockEntity<ItemStackHand
                     // Clear input
                     this.inventory.setStackInSlot(SLOT_ITEM_INPUT, ItemStack.EMPTY);
 
+                    // Output is dropped
+                    Helpers.spawnItem(level, this.getBlockPos().relative(this.getBlockState().getValue(BlockStateProperties.HORIZONTAL_FACING)), recipe.assembleItem(inputStack));
+
                     // Handle outputs
-                    mergeOutputStack(recipe.assembleItem(inputStack));
-                    mergeOutputFluids(recipe.assembleFluid(inputStack), cap.getTemperature());
+                    //mergeOutputStack(recipe.assembleItem(inputStack));
+                    //mergeOutputFluids(recipe.assembleFluid(inputStack), cap.getTemperature());
                 }
             }
         }

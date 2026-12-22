@@ -14,6 +14,8 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.BlockHitResult;
@@ -33,6 +35,7 @@ import static net.minecraft.world.level.block.state.properties.BlockStatePropert
 public class FirepitStarterBlock extends DeviceBlock implements IForgeBlockExtension, EntityBlockExtension
 {
     public static final EnumProperty<Direction.Axis> AXIS = HORIZONTAL_AXIS;
+    public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
     public static final IntegerProperty COUNT = TFCBlockStateProperties.COUNT_1_6;
     private static final VoxelShape SHAPE = box(1, 0, 1, 15, 4, 15);
 
@@ -44,13 +47,13 @@ public class FirepitStarterBlock extends DeviceBlock implements IForgeBlockExten
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context)
     {
-        return defaultBlockState().setValue(AXIS, context.getHorizontalDirection().getAxis()).setValue(COUNT, 1);
+        return defaultBlockState().setValue(FACING, context.getHorizontalDirection()).setValue(AXIS, context.getHorizontalDirection().getAxis()).setValue(COUNT, 1);
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder)
     {
-        super.createBlockStateDefinition(builder.add(AXIS).add(COUNT));
+        super.createBlockStateDefinition(builder.add(FACING).add(AXIS).add(COUNT));
     }
 
     @Override
