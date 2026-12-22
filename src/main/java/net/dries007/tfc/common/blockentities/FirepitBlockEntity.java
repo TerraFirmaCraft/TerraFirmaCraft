@@ -86,7 +86,7 @@ public class FirepitBlockEntity extends AbstractFirepitBlockEntity<ItemStackHand
 
                     // Handle outputs
                     //mergeOutputStack(recipe.assembleItem(inputStack));
-                    //mergeOutputFluids(recipe.assembleFluid(inputStack), cap.getTemperature());
+                    mergeOutputFluids(recipe.assembleFluid(inputStack), cap.getTemperature());
                 }
             }
         }

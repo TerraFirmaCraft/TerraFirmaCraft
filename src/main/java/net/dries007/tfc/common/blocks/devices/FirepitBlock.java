@@ -84,7 +84,10 @@ public class FirepitBlock extends BottomSupportedDeviceBlock implements IGhostBl
         {
             if (inventory.getStackInSlot(FirepitBlockEntity.SLOT_ITEM_INPUT).isEmpty() && inventory.isItemValid(FirepitBlockEntity.SLOT_ITEM_INPUT, held))
             {
-                Helpers.playSound(player.level(), player.blockPosition(), TFCSounds.ITEM_COOL.get());
+                if (firepit.getBlockState().getValue(LIT))
+                {
+                    Helpers.playSound(player.level(), player.blockPosition(), TFCSounds.ITEM_COOL.get());
+                }
                 inventory.setStackInSlot(FirepitBlockEntity.SLOT_ITEM_INPUT, player.isCreative() ? held.copy().split(1) : held.split(1));
                 firepit.markForSync();
                 return true;

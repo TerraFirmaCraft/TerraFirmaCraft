@@ -87,7 +87,7 @@ public class FirepitBlockEntityRenderer<T extends AbstractFirepitBlockEntity<?>>
             }
             else
             {
-                poseStack.translate(0.55, 0.1, -0.08);
+                poseStack.translate(0.5, 0.1, -0.08);
             }
             poseStack.scale(0.4f, 0.4f, 0.4f);
 

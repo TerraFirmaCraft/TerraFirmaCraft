@@ -11,6 +11,7 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -78,7 +79,7 @@ public class FirepitStarterBlock extends DeviceBlock implements IForgeBlockExten
             {
                 if (Helpers.insertOne(firepitStarter, stack))
                 {
-                    Helpers.playPlaceSound(null, level, pos, state);
+                    Helpers.playPlaceSound(null, level, pos, SoundType.STONE);
                     if (!player.isCreative())
                     {
                         stack.shrink(1);
@@ -100,7 +101,7 @@ public class FirepitStarterBlock extends DeviceBlock implements IForgeBlockExten
             }
             else if (stack.isEmpty())
             {
-                // first extract sticks, then transform back into a log pile when the sticks are gone
+                // first extract stones, then sticks, then transform back into a log pile when the sticks are gone
                 for (int i = FirepitStarterBlockEntity.SLOTS - 1; i > 0; i--)
                 {
                     ItemStack slotStack = firepitStarter.getInventory().getStackInSlot(i);
@@ -124,7 +125,6 @@ public class FirepitStarterBlock extends DeviceBlock implements IForgeBlockExten
                         Helpers.insertOne(logpile, logStack);
                         logStack.shrink(1);
                     }
-                    Helpers.playPlaceSound(null, level, pos, newState);
                 }
             }
             return ItemInteractionResult.sidedSuccess(level.isClientSide);

@@ -6,6 +6,8 @@
 
 package net.dries007.tfc;
 
+import java.util.ArrayList;
+import java.util.List;
 import com.mojang.logging.LogUtils;
 import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.core.BlockPos;
@@ -75,9 +77,11 @@ import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.XoroshiroRandomSource;
 import net.minecraft.world.level.storage.ServerLevelData;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.shapes.Shapes;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.common.ItemAbilities;
@@ -171,6 +175,7 @@ import net.dries007.tfc.common.entities.misc.ThrownJavelin;
 import net.dries007.tfc.common.entities.predator.Predator;
 import net.dries007.tfc.common.fluids.FluidHelpers;
 import net.dries007.tfc.common.items.BlowpipeItem;
+import net.dries007.tfc.common.items.StartsFires;
 import net.dries007.tfc.common.items.TFCShieldItem;
 import net.dries007.tfc.common.player.IPlayerInfo;
 import net.dries007.tfc.common.recipes.CollapseRecipe;
@@ -523,6 +528,7 @@ public final class ForgeEventHandler
         BlockPos pos = event.getPos();
         BlockState state = event.getState();
         Block block = state.getBlock();
+        ItemStack item = event.getItemStack();
 
         if ((block == TFCBlocks.FIREPIT.get() || block == TFCBlocks.POT.get() || block == TFCBlocks.GRILL.get() || block == TFCBlocks.STOVE.get() || block == TFCBlocks.STOVE_POT.get()) && event.isStrong())
         {
@@ -670,9 +676,31 @@ public final class ForgeEventHandler
             {
                 if (level.getBlockEntity(pos) instanceof FirepitStarterBlockEntity fireStarter)
                 {
-                    final float kindlingModifier = Math.min(0.1F * (float) 3, 0.5F);
-                    if (level.random.nextFloat() < 0.7f + kindlingModifier)
+                    final List<ItemEntity> items = level.getEntitiesOfClass(ItemEntity.class, new AABB(pos).inflate(0.5f));
+                    final List<ItemEntity> usableItems = new ArrayList<>();
+
+                    int kindling = 0;
+                    for (ItemEntity itemEntity : items)
                     {
+                        ItemStack foundStack = itemEntity.getItem();
+                        Item foundItem = foundStack.getItem();
+                        int itemCount = foundStack.getCount();
+                        if (Helpers.isItem(foundItem, TFCTags.Items.FIREPIT_KINDLING))
+                        {
+                            kindling += itemCount;
+                            usableItems.add(itemEntity);
+                        }
+                    }
+                    double chance = 1;
+                    if (item.getItem() instanceof StartsFires firestarterItem)
+                    {
+                        chance = firestarterItem.startChance(level.isRainingAt(pos.above()));
+                    }
+                    final float kindlingModifier = Math.min(0.1F * (float) kindling, 0.5F);
+                    if (level.random.nextFloat() < chance + kindlingModifier)
+                    {
+                        usableItems.forEach(Entity::kill);
+
                         ItemStack initialLog = fireStarter.getInventory().extractItem(0, 1, false);
                         for (int i = 1; i < 7; i++)
                         {

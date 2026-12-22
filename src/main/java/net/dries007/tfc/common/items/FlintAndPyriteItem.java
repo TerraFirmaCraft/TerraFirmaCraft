@@ -22,7 +22,7 @@ import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
 
-public class FlintAndPyriteItem extends Item
+public class FlintAndPyriteItem extends Item implements StartsFires
 {
     public FlintAndPyriteItem(Properties properties)
     {
@@ -58,5 +58,11 @@ public class FlintAndPyriteItem extends Item
             }
         }
         return InteractionResult.CONSUME;
+    }
+
+    @Override
+    public double startChance(boolean raining)
+    {
+        return TFCConfig.SERVER.flintAndPyriteChance.get();
     }
 }

@@ -36,35 +36,10 @@ public class FirepitStarterBlockEntity extends InventoryBlockEntity<ItemStackHan
         }
     }
 
-    public int stoneCount()
-    {
-        int count = 0;
-        for (int i = 1; i < 4; i++)
-        {
-            if (!getInventory().getStackInSlot(i).isEmpty())
-            {
-                count++;
-            }
-        }
-        return count;
-    }
     public int count()
     {
         int count = 0;
         for (int i = 1; i < SLOTS; i++)
-        {
-            if (!getInventory().getStackInSlot(i).isEmpty())
-            {
-                count++;
-            }
-        }
-        return count;
-    }
-
-    public int stickCount()
-    {
-        int count = 0;
-        for (int i = 4; i < SLOTS; i++)
         {
             if (!getInventory().getStackInSlot(i).isEmpty())
             {
