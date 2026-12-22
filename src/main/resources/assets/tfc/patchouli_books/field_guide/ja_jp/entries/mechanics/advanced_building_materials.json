@@ -10,25 +10,25 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(br) 1. $(l:mechanics/advanced_building_materials#alabaster)アラバスター$()$(br) 2. $(l:mechanics/advanced_building_materials#bricks_and_mortar)レンガとモルタル$()$(br)",
+      "text": "$(br) 1. $(l:mechanics/advanced_building_materials#plaster)アラバスター$()$(br) 2. $(l:mechanics/advanced_building_materials#bricks_and_mortar)レンガとモルタル$()$(br)",
       "title": "もくじ"
     },
     {
       "type": "patchouli:text",
-      "anchor": "alabaster",
+      "anchor": "plaster",
       "text": "アラバスターは $(l:the_world/ores_and_minerals#gypsum)石膏$() から作られた建築ブロックです。 アラバスターは $(l:the_world/ores_and_minerals#gypsum)石膏$() を使って直接クラフトすることで作成できますが、一部の $(l:the_world/ores_and_minerals#gypsum)石膏$() を 100 mB で封印するとより効率的に作成できます。 樽の中に $(thing)石灰水$()を入れて石膏を密封します。",
-      "title": "アラバスター"
+      "title": "雪花石膏"
     },
     {
       "type": "patchouli:crafting",
       "recipe": "tfc:crafting/alabaster_brick",
       "recipe2": "tfc:crafting/alabaster/bricks",
-      "title": "アラバスターレンガ"
+      "title": "雪花石膏のレンガ"
     },
     {
       "type": "patchouli:text",
-      "text": "Alabaster can be $(l:mechanics/dye)dyed$() in a $(l:mechanics/barrels)Barrel$() of dye into any color. Raw Alabaster blocks can also be $(l:mechanics/chisel)chiseled$() into $(thing)Polished Alabaster$() using the $(thing)Smooth$() chisel mode, or crafted into stairs, slabs, or walls.",
-      "title": "アラバスター装飾"
+      "text": "雪花石膏は、$(l:mechanics/dye)染料$()$(l:crafting/barrels)樽$()の中で任意の色に染めることができます。生の雪花石膏は、$(thing)滑らかにする$()ノミのモードを使用して$(l:metalworking/chisel)加工$()することで$(thing)磨かれた雪花石膏$()にすることもできますし、階段、ハーフブロック、または壁にクラフトもできます。",
+      "title": "雪花石膏の装飾"
     },
     {
       "type": "patchouli:crafting",
@@ -39,7 +39,7 @@
     {
       "type": "patchouli:text",
       "anchor": "bricks_and_mortar",
-      "text": "$(thing)石レンガ$() は、$(l:mechanics/chisel)ノミ$() とばらばらの石を使用して作成できます。 次に、補強のため $(thing)モルタル$() が必要です。$(br2)モルタルは、$(thing)石灰水$()を入れた$(l:mechanics/barrels#) 樽$()に $(thing)砂$() を追加することで作成できます。",
+      "text": "$(thing)石レンガ$() は、$(l:metalworking/chisel)ノミ$() とばらばらの石を使用して作成できます。 次に、補強のため $(thing)モルタル$() が必要です。$(br2)モルタルは、$(thing)石灰水$()を入れた$(l:crafting/barrels#) 樽$()に $(thing)砂$() を追加することで作成できます。",
       "title": "レンガとモルタル"
     },
     {
@@ -60,6 +60,48 @@
   "read_by_default": true,
   "extra_recipe_mappings": {
     "tfc:alabaster/raw": 2,
-    "tfc:alabaster/polished": 2
+    "tfc:alabaster/polished": 2,
+    "tfc:rock/chiseled/granite": 8,
+    "tfc:rock/chiseled/diorite": 8,
+    "tfc:rock/chiseled/gabbro": 8,
+    "tfc:rock/chiseled/shale": 8,
+    "tfc:rock/chiseled/claystone": 8,
+    "tfc:rock/chiseled/limestone": 8,
+    "tfc:rock/chiseled/conglomerate": 8,
+    "tfc:rock/chiseled/dolomite": 8,
+    "tfc:rock/chiseled/chert": 8,
+    "tfc:rock/chiseled/chalk": 8,
+    "tfc:rock/chiseled/tuff": 8,
+    "tfc:rock/chiseled/rhyolite": 8,
+    "tfc:rock/chiseled/basalt": 8,
+    "tfc:rock/chiseled/andesite": 8,
+    "tfc:rock/chiseled/dacite": 8,
+    "tfc:rock/chiseled/quartzite": 8,
+    "tfc:rock/chiseled/slate": 8,
+    "tfc:rock/chiseled/phyllite": 8,
+    "tfc:rock/chiseled/schist": 8,
+    "tfc:rock/chiseled/gneiss": 8,
+    "tfc:rock/chiseled/marble": 8,
+    "tfc:rock/cracked_bricks/granite": 8,
+    "tfc:rock/cracked_bricks/diorite": 8,
+    "tfc:rock/cracked_bricks/gabbro": 8,
+    "tfc:rock/cracked_bricks/shale": 8,
+    "tfc:rock/cracked_bricks/claystone": 8,
+    "tfc:rock/cracked_bricks/limestone": 8,
+    "tfc:rock/cracked_bricks/conglomerate": 8,
+    "tfc:rock/cracked_bricks/dolomite": 8,
+    "tfc:rock/cracked_bricks/chert": 8,
+    "tfc:rock/cracked_bricks/chalk": 8,
+    "tfc:rock/cracked_bricks/tuff": 8,
+    "tfc:rock/cracked_bricks/rhyolite": 8,
+    "tfc:rock/cracked_bricks/basalt": 8,
+    "tfc:rock/cracked_bricks/andesite": 8,
+    "tfc:rock/cracked_bricks/dacite": 8,
+    "tfc:rock/cracked_bricks/quartzite": 8,
+    "tfc:rock/cracked_bricks/slate": 8,
+    "tfc:rock/cracked_bricks/phyllite": 8,
+    "tfc:rock/cracked_bricks/schist": 8,
+    "tfc:rock/cracked_bricks/gneiss": 8,
+    "tfc:rock/cracked_bricks/marble": 8
   }
 }

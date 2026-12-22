@@ -108,6 +108,15 @@ public class BuiltinItemTags extends TagsProvider<Item> implements Accessors
         tag(Tags.Items.STRINGS).add(TFCItems.WOOL_YARN);
         tag(Tags.Items.SEEDS).add(TFCItems.CROP_SEEDS);
         tag(Tags.Items.RODS_WOODEN).add(TFCBlocks.WOODS, Wood.BlockType.TWIG);
+        tag(Tags.Items.BUCKETS).add(
+            TFCItems.WOODEN_BUCKET,
+            TFCItems.RED_STEEL_BUCKET,
+            TFCItems.BLUE_STEEL_BUCKET);
+
+        tag(Tags.Items.GEMS_AMETHYST).add(TFCItems.GEMS.get(Ore.AMETHYST));
+        tag(Tags.Items.GEMS_DIAMOND).add(TFCItems.GEMS.get(Ore.DIAMOND));
+        tag(Tags.Items.GEMS_EMERALD).add(TFCItems.GEMS.get(Ore.EMERALD));
+        tag(Tags.Items.GEMS_LAPIS).add(TFCItems.GEMS.get(Ore.LAPIS_LAZULI));
 
         // ===== TFC Tags ===== //
 
@@ -129,13 +138,13 @@ public class BuiltinItemTags extends TagsProvider<Item> implements Accessors
             commonTagOf(Metal.BISMUTH_BRONZE, Metal.ItemType.DOUBLE_SHEET),
             commonTagOf(Metal.BLACK_BRONZE, Metal.ItemType.DOUBLE_SHEET));
 
-        tag(FRUITS).add(Food.BLACKBERRY, Food.BLUEBERRY, Food.BUNCHBERRY, Food.CLOUDBERRY, Food.CRANBERRY, Food.ELDERBERRY, Food.GOOSEBERRY, Food.RASPBERRY, Food.SNOWBERRY, Food.STRAWBERRY, Food.WINTERGREEN_BERRY, Food.BANANA, Food.CHERRY, Food.GREEN_APPLE, Food.LEMON, Food.OLIVE, Food.ORANGE, Food.PEACH, Food.PLUM, Food.RED_APPLE, Food.PUMPKIN_CHUNKS, Food.MELON_SLICE);
-        tag(VEGETABLES).add(Food.BEET, Food.CABBAGE, Food.CARROT, Food.GARLIC, Food.GREEN_BEAN, Food.GREEN_BELL_PEPPER, Food.ONION, Food.POTATO, Food.BAKED_POTATO, Food.RED_BELL_PEPPER, Food.SOYBEAN, Food.SUGARCANE, Food.SQUASH, Food.TOMATO, Food.YELLOW_BELL_PEPPER, Food.CASSAVA, Food.LENTIL, Food.PEANUT, Food.RADISH);
-        tag(RAW_MEATS).add(Food.BEEF, Food.PORK, Food.CHICKEN, Food.QUAIL, Food.MUTTON, Food.BEAR, Food.HORSE_MEAT, Food.PHEASANT, Food.GROUSE, Food.TURKEY, Food.PEAFOWL, Food.VENISON, Food.WOLF, Food.RABBIT, Food.FOX, Food.HYENA, Food.DUCK, Food.CHEVON, Food.GRAN_FELINE, Food.TURTLE, Food.CAMELIDAE, Food.FROG_LEGS, Food.COD, Food.TROPICAL_FISH, Food.CALAMARI, Food.SHELLFISH, Food.BLUEGILL, Food.CRAPPIE, Food.LAKE_TROUT, Food.LARGEMOUTH_BASS, Food.RAINBOW_TROUT, Food.SALMON, Food.SMALLMOUTH_BASS);
-        tag(COOKED_MEATS).add(Food.COOKED_BEEF, Food.COOKED_PORK, Food.COOKED_CHICKEN, Food.COOKED_QUAIL, Food.COOKED_MUTTON, Food.COOKED_BEAR, Food.COOKED_HORSE_MEAT, Food.COOKED_PHEASANT, Food.COOKED_TURKEY, Food.COOKED_PEAFOWL, Food.COOKED_GROUSE, Food.COOKED_VENISON, Food.COOKED_WOLF, Food.COOKED_RABBIT, Food.COOKED_FOX, Food.COOKED_HYENA, Food.COOKED_DUCK, Food.COOKED_CHEVON, Food.COOKED_CAMELIDAE, Food.COOKED_FROG_LEGS, Food.COOKED_GRAN_FELINE, Food.COOKED_TURTLE, Food.COOKED_COD, Food.COOKED_TROPICAL_FISH, Food.COOKED_CALAMARI, Food.COOKED_SHELLFISH, Food.COOKED_BLUEGILL, Food.COOKED_CRAPPIE, Food.COOKED_LAKE_TROUT, Food.COOKED_LARGEMOUTH_BASS, Food.COOKED_RAINBOW_TROUT, Food.COOKED_SALMON, Food.COOKED_SMALLMOUTH_BASS);
+        tag(FRUITS).add(Food.BLACKBERRY, Food.BLUEBERRY, Food.BUNCHBERRY, Food.CLOUDBERRY, Food.CRANBERRY, Food.ELDERBERRY, Food.GOOSEBERRY, Food.RASPBERRY, Food.SNOWBERRY, Food.STRAWBERRY, Food.WINTERGREEN_BERRY, Food.BANANA, Food.CHERRY, Food.GREEN_APPLE, Food.LEMON, Food.OLIVE, Food.ORANGE, Food.PEACH, Food.PLUM, Food.RED_APPLE, Food.MELON_SLICE);
+        tag(VEGETABLES).add(Food.BEET, Food.CABBAGE, Food.CARROT, Food.GARLIC, Food.GREEN_BEAN, Food.GREEN_BELL_PEPPER, Food.ONION, Food.POTATO, Food.BAKED_POTATO, Food.RED_BELL_PEPPER, Food.SOYBEAN, Food.SUGARCANE, Food.SQUASH, Food.TOMATO, Food.YELLOW_BELL_PEPPER, Food.CASSAVA, Food.COOKED_CASSAVA, Food.LENTIL, Food.COOKED_LENTIL, Food.PEANUT, Food.RADISH, Food.PUMPKIN_CHUNKS);
+        tag(RAW_MEATS).add(Food.BEEF, Food.PORK, Food.CHICKEN, Food.QUAIL, Food.MUTTON, Food.BEAR, Food.HORSE_MEAT, Food.PHEASANT, Food.GROUSE, Food.TURKEY, Food.PEAFOWL, Food.VENISON, Food.BISON, Food.WOLF, Food.RABBIT, Food.FOX, Food.HYENA, Food.DUCK, Food.CHEVON, Food.GRAN_FELINE, Food.TURTLE, Food.CAMELIDAE, Food.FROG_LEGS, Food.CALAMARI, Food.SHELLFISH, Food.ARMADILLO).addTag(RAW_FISH);
+        tag(COOKED_MEATS).add(Food.COOKED_BEEF, Food.COOKED_PORK, Food.COOKED_CHICKEN, Food.COOKED_QUAIL, Food.COOKED_MUTTON, Food.COOKED_BEAR, Food.COOKED_HORSE_MEAT, Food.COOKED_PHEASANT, Food.COOKED_TURKEY, Food.COOKED_PEAFOWL, Food.COOKED_GROUSE, Food.COOKED_VENISON, Food.COOKED_BISON, Food.COOKED_WOLF, Food.COOKED_RABBIT, Food.COOKED_FOX, Food.COOKED_HYENA, Food.COOKED_DUCK, Food.COOKED_CHEVON, Food.COOKED_CAMELIDAE, Food.COOKED_FROG_LEGS, Food.COOKED_GRAN_FELINE, Food.COOKED_TURTLE, Food.COOKED_TROPICAL_FISH, Food.COOKED_CALAMARI, Food.COOKED_SHELLFISH, Food.COOKED_ARMADILLO).addTag(COOKED_FISH);
         tag(MEATS).addTag(RAW_MEATS).addTag(COOKED_MEATS);
-        tag(RAW_FISH).add(Food.COD, Food.TROPICAL_FISH, Food.CALAMARI, Food.SHELLFISH, Food.BLUEGILL, Food.CRAPPIE, Food.LAKE_TROUT, Food.LARGEMOUTH_BASS, Food.RAINBOW_TROUT, Food.SALMON, Food.SMALLMOUTH_BASS);
-        tag(COOKED_FISH).add(Food.COOKED_TURTLE, Food.COOKED_COD, Food.COOKED_TROPICAL_FISH, Food.COOKED_CALAMARI, Food.COOKED_SHELLFISH, Food.COOKED_BLUEGILL, Food.COOKED_CRAPPIE, Food.COOKED_LAKE_TROUT, Food.COOKED_LARGEMOUTH_BASS, Food.COOKED_RAINBOW_TROUT, Food.COOKED_SALMON, Food.COOKED_SMALLMOUTH_BASS);
+        tag(RAW_FISH).add(Food.COD, Food.TROPICAL_FISH, Food.CALAMARI, Food.SHELLFISH, Food.BLUEGILL, Food.CRAPPIE, Food.LAKE_TROUT, Food.LARGEMOUTH_BASS, Food.RAINBOW_TROUT, Food.SALMON, Food.SMALLMOUTH_BASS, Food.TILAPIA, Food.SPOTTED_GUDGEON, Food.RED_PIRANHA, Food.PEACOCK_BASS, Food.PACU, Food.NORTHERN_PIKE, Food.MUKSUN, Food.BURBOT, Food.ARCTIC_CHAR);
+        tag(COOKED_FISH).add(Food.COOKED_TURTLE, Food.COOKED_COD, Food.COOKED_TROPICAL_FISH, Food.COOKED_CALAMARI, Food.COOKED_SHELLFISH, Food.COOKED_BLUEGILL, Food.COOKED_CRAPPIE, Food.COOKED_LAKE_TROUT, Food.COOKED_LARGEMOUTH_BASS, Food.COOKED_RAINBOW_TROUT, Food.COOKED_SALMON, Food.COOKED_SMALLMOUTH_BASS, Food.COOKED_TILAPIA, Food.COOKED_SPOTTED_GUDGEON, Food.COOKED_RED_PIRANHA, Food.COOKED_PEACOCK_BASS, Food.COOKED_PACU, Food.COOKED_NORTHERN_PIKE, Food.COOKED_MUKSUN, Food.COOKED_BURBOT, Food.COOKED_ARCTIC_CHAR);
         tag(FISH).addTags(RAW_FISH, COOKED_FISH);
         tag(FLOUR).add(Food.BARLEY_FLOUR, Food.MAIZE_FLOUR, Food.OAT_FLOUR, Food.RYE_FLOUR, Food.RICE_FLOUR, Food.WHEAT_FLOUR);
         tag(DOUGH).add(Food.BARLEY_DOUGH, Food.MAIZE_DOUGH, Food.OAT_DOUGH, Food.RYE_DOUGH, Food.RICE_DOUGH, Food.WHEAT_DOUGH);
@@ -149,16 +158,17 @@ public class BuiltinItemTags extends TagsProvider<Item> implements Accessors
         tag(SANDWICHES).add(Food.BARLEY_BREAD_JAM_SANDWICH, Food.BARLEY_BREAD_SANDWICH, Food.MAIZE_BREAD_JAM_SANDWICH, Food.MAIZE_BREAD_SANDWICH,
             Food.OAT_BREAD_JAM_SANDWICH, Food.OAT_BREAD_SANDWICH, Food.RYE_BREAD_JAM_SANDWICH, Food.RYE_BREAD_SANDWICH,
             Food.RICE_BREAD_JAM_SANDWICH, Food.RICE_BREAD_SANDWICH, Food.WHEAT_BREAD_SANDWICH, Food.WHEAT_BREAD);
-        tag(JAM).add(TFCItems.JAM);
+        tag(JAM).add(TFCItems.JAM).remove(TFCItems.JAM.get(Food.PEANUT));
         tag(FOODS).addTag(JAM).add(TFCItems.FOOD).addTag(SOUPS).addTag(SALADS).addTag(SANDWICHES);
-        tag(PRESERVES).add(TFCItems.UNSEALED_FRUIT_PRESERVES);
-        tag(SEALED_PRESERVES).add(TFCItems.FRUIT_PRESERVES);
+        tag(PRESERVES).add(TFCItems.UNSEALED_FRUIT_PRESERVES).remove(TFCItems.UNSEALED_FRUIT_PRESERVES.get(Food.PEANUT));
+        tag(SEALED_PRESERVES).add(TFCItems.FRUIT_PRESERVES).remove(TFCItems.FRUIT_PRESERVES.get(Food.PEANUT));
         tag(EMPTY_JARS)
             .add(
                 TFCItems.EMPTY_JAR,
                 TFCItems.EMPTY_JAR_WITH_LID
             );
-        tag(FILLED_JARS).addTags(SEALED_PRESERVES, PRESERVES);
+        tag(FILLED_JARS).addTags(SEALED_PRESERVES, PRESERVES).add(TFCItems.UNSEALED_FRUIT_PRESERVES.get(Food.PEANUT));
+        tag(EMPTY_JARS_WITH_LID).add(TFCItems.EMPTY_JAR_WITH_LID);
         tag(JARS).addTags(EMPTY_JARS, FILLED_JARS);
         tag(SWEETENERS).add(Items.SUGAR);
         tag(BOWLS).add(Items.BOWL, TFCBlocks.CERAMIC_BOWL);
@@ -168,9 +178,10 @@ public class BuiltinItemTags extends TagsProvider<Item> implements Accessors
             .addTags(FRUITS, VEGETABLES, COOKED_MEATS);
         tag(USABLE_IN_SOUP)
             .addTags(FRUITS, VEGETABLES, MEATS, COOKED_MEATS)
-            .add(Food.COOKED_RICE);
+            .add(Food.COOKED_RICE)
+            .remove(TFCItems.FOOD.get(Food.LENTIL));
         tag(USABLE_IN_SANDWICH).addTags(VEGETABLES, COOKED_MEATS, COOKED_FISH, DAIRY);
-        tag(USABLE_IN_JAM_SANDWICH).addTags(COOKED_MEATS, COOKED_FISH, DAIRY, PRESERVES, JAM);
+        tag(USABLE_IN_JAM_SANDWICH).addTags(COOKED_MEATS, COOKED_FISH, DAIRY, PRESERVES, JAM).add(TFCItems.UNSEALED_FRUIT_PRESERVES.get(Food.PEANUT), TFCItems.JAM.get(Food.PEANUT));
         tag(CAN_BE_SALTED).addTags(MEATS, COOKED_MEATS);
         tag(PIG_FOOD).addTag(FOODS);
         tag(COW_FOOD).addTag(GRAINS);
@@ -185,7 +196,9 @@ public class BuiltinItemTags extends TagsProvider<Item> implements Accessors
         tag(DONKEY_FOOD).addTag(HORSE_FOOD);
         tag(MULE_FOOD).addTag(HORSE_FOOD);
         tag(HORSE_FOOD).addTags(GRAINS, FRUITS);
+        tag(CAMEL_FOOD).addTags(GRAINS, FRUITS);
         tag(CAT_FOOD).addTags(GRAINS, COOKED_MEATS, DAIRY, COOKED_FISH);
+        tag(OCELOT_FOOD).addTags(RAW_FISH);
         tag(DOG_FOOD).addTag(MEATS);
         tag(PENGUIN_FOOD).addTags(RAW_FISH);
         tag(SEAL_FOOD).addTags(RAW_FISH);
@@ -196,20 +209,17 @@ public class BuiltinItemTags extends TagsProvider<Item> implements Accessors
 
         // Greens and Browns intentionally overlap - we check browns first, then greens, to resolve
         tag(COMPOST_GREENS).addTags(COMPOST_GREENS_LOW, COMPOST_GREENS_MEDIUM, COMPOST_GREENS_HIGH);
-        tag(COMPOST_GREENS_LOW).addTag(PLANTS).add(TFCItems.ALFALFA);
+        tag(COMPOST_GREENS_LOW)
+            .addOnly(TFCBlocks.PLANTS, Plant::givesGreenCompost)
+            .add(TFCItems.ALFALFA)
+            .add(TFCItems.FLOWER_CUTTING);
         tag(COMPOST_GREENS_MEDIUM).addTag(GRAINS);
-        tag(COMPOST_GREENS_HIGH).addTags(VEGETABLES, FRUITS);
+        tag(COMPOST_GREENS_HIGH).addTags(VEGETABLES, FRUITS).add(TFCBlocks.PUMPKIN, TFCBlocks.MELON);
         tag(COMPOST_BROWNS).addTags(COMPOST_BROWNS_LOW, COMPOST_BROWNS_MEDIUM, COMPOST_BROWNS_HIGH);
         tag(COMPOST_BROWNS_LOW)
             .addTag(ItemTags.LEAVES)
+            .addOnly(TFCBlocks.PLANTS, Plant::givesBrownCompost)
             .add(
-                TFCBlocks.PLANTS.get(Plant.HANGING_VINES),
-                TFCBlocks.PLANTS.get(Plant.SPANISH_MOSS),
-                TFCBlocks.PLANTS.get(Plant.LIANA),
-                TFCBlocks.PLANTS.get(Plant.TREE_FERN),
-                TFCBlocks.PLANTS.get(Plant.ARUNDO),
-                TFCBlocks.PLANTS.get(Plant.DRY_PHRAGMITE),
-                TFCBlocks.PLANTS.get(Plant.JUNGLE_VINES),
                 Items.HANGING_ROOTS,
                 TFCItems.CANOLA);
         tag(COMPOST_BROWNS_MEDIUM).add(
@@ -231,7 +241,12 @@ public class BuiltinItemTags extends TagsProvider<Item> implements Accessors
             .addTag(Tags.Items.SEEDS)
             .add(Food.SHELLFISH);
         tag(LARGE_FISHING_BAIT)
-            .add(Food.COD, Food.SALMON, Food.TROPICAL_FISH, Food.BLUEGILL);
+            .addTag(RAW_FISH);
+        tag(LOBSTER_BAIT)
+            .addTag(RAW_FISH)
+            .add(TFCBlocks.GROUNDCOVER.get(GroundcoverBlockType.MUSSEL));
+        tag(LOBSTER_TRAP_JUNK)
+            .add(Food.FRESH_SEAWEED);
         tag(HOLDS_SMALL_FISHING_BAIT)
             .addTag(HOLDS_LARGE_FISHING_BAIT).add(
             TFCItems.METAL_ITEMS.get(Metal.COPPER).get(Metal.ItemType.FISHING_ROD),
@@ -255,10 +270,10 @@ public class BuiltinItemTags extends TagsProvider<Item> implements Accessors
         tag(COLORED_CARPETS).addNotWhite("carpet");
         tag(COLORED_BEDS).addNotWhite("bed");
         tag(COLORED_BANNERS).addNotWhite("banner");
-        tag(COLORED_TERRACOTTA).addNotWhite("terracotta");
-        tag(COLORED_GLAZED_TERRACOTTA).addNotWhite("glazed_terracotta");
-        tag(COLORED_SHULKER_BOXES).addNotWhite("shulker_box");
-        tag(COLORED_CONCRETE_POWDER).addNotWhite("concrete_powder");
+        tag(COLORED_TERRACOTTA).addAllColors("terracotta");
+        tag(COLORED_GLAZED_TERRACOTTA).addAllColors("glazed_terracotta");
+        tag(COLORED_SHULKER_BOXES).addAllColors("shulker_box");
+        tag(COLORED_CONCRETE_POWDER).addAllColors("concrete_powder");
         tag(COLORED_CANDLES).add(TFCBlocks.DYED_CANDLE);
         tag(COLORED_WINDMILL_BLADES)
             .addOnly(TFCItems.WINDMILL_BLADES, c -> c != DyeColor.WHITE);
@@ -297,10 +312,6 @@ public class BuiltinItemTags extends TagsProvider<Item> implements Accessors
         tag(TWIGS).add(TFCBlocks.WOODS, Wood.BlockType.TWIG);
         tag(ItemTags.BOATS).add(TFCItems.BOATS);
         copy(TFCTags.Blocks.LAMPS, LAMPS);
-        tag(Tags.Items.BUCKETS).add(
-            TFCItems.WOODEN_BUCKET,
-            TFCItems.RED_STEEL_BUCKET,
-            TFCItems.BLUE_STEEL_BUCKET);
         tag(MINECARTS)
             .add(Items.MINECART)
             .add(TFCItems.CHEST_MINECARTS);
@@ -370,6 +381,11 @@ public class BuiltinItemTags extends TagsProvider<Item> implements Accessors
             .add(TFCBlocks.PLANTS.get(Plant.BARNACLES).get());
         tag(METAL_PLATED_BLOCKS)
             .add(TFCBlocks.METALS, Metal.BlockType.BLOCK);
+        tag(METAL_GRATES)
+            .add(TFCBlocks.METALS, Metal.BlockType.GRATE)
+            .add(TFCBlocks.METALS, Metal.BlockType.EXPOSED_GRATE)
+            .add(TFCBlocks.METALS, Metal.BlockType.WEATHERED_GRATE)
+            .add(TFCBlocks.METALS, Metal.BlockType.OXIDIZED_GRATE);
 
         // Vanilla Armor Tags
         tag(ItemTags.HEAD_ARMOR).add(TFCItems.METAL_ITEMS, Metal.ItemType.HELMET);
@@ -378,29 +394,34 @@ public class BuiltinItemTags extends TagsProvider<Item> implements Accessors
         tag(ItemTags.FOOT_ARMOR).add(TFCItems.METAL_ITEMS, Metal.ItemType.BOOTS);
 
         // Vanilla Tool Tags
-        tag(ItemTags.SWORDS).add(TFCItems.METAL_ITEMS, Metal.ItemType.SWORD);
+        tag(ItemTags.SWORDS).add(TFCItems.METAL_ITEMS, Metal.ItemType.SWORD)
+            .add(TFCItems.OBSIDIAN_MACUAHUITL);;
         tag(ItemTags.AXES)
             .add(TFCItems.METAL_ITEMS, Metal.ItemType.AXE)
-            .add(TFCItems.ROCK_TOOLS, RockCategory.ItemType.AXE);
+            .add(TFCItems.ROCK_TOOLS, RockCategory.ItemType.AXE)
+            .add(TFCItems.OBSIDIAN_AXE);
         tag(ItemTags.HOES)
             .add(TFCItems.METAL_ITEMS, Metal.ItemType.HOE)
-            .add(TFCItems.ROCK_TOOLS, RockCategory.ItemType.HOE);
+            .add(TFCItems.ROCK_TOOLS, RockCategory.ItemType.HOE)
+            .add(TFCItems.OBSIDIAN_HOE);
         tag(ItemTags.PICKAXES).add(TFCItems.METAL_ITEMS, Metal.ItemType.PICKAXE);
         tag(ItemTags.SHOVELS)
             .add(TFCItems.METAL_ITEMS, Metal.ItemType.SHOVEL)
-            .add(TFCItems.ROCK_TOOLS, RockCategory.ItemType.SHOVEL);
+            .add(TFCItems.ROCK_TOOLS, RockCategory.ItemType.SHOVEL)
+            .add(TFCItems.OBSIDIAN_SHOVEL);;
 
         // Common `#c:tools/???`
         tag(Tags.Items.TOOLS_SHIELD).add(TFCItems.METAL_ITEMS, Metal.ItemType.SHIELD);
         tag(Tags.Items.TOOLS_FISHING_ROD).add(TFCItems.METAL_ITEMS, Metal.ItemType.FISHING_ROD);
         tag(Tags.Items.TOOLS_SPEAR)
             .add(TFCItems.METAL_ITEMS, Metal.ItemType.JAVELIN)
-            .add(TFCItems.ROCK_TOOLS, RockCategory.ItemType.JAVELIN);
+            .add(TFCItems.ROCK_TOOLS, RockCategory.ItemType.JAVELIN)
+            .add(TFCItems.OBSIDIAN_JAVELIN);
         tag(Tags.Items.TOOLS_SHEAR).add(TFCItems.METAL_ITEMS, Metal.ItemType.SHEARS);
         tag(Tags.Items.TOOLS_IGNITER).add(TFCItems.FIRESTARTER);
         tag(Tags.Items.TOOLS_MACE).add(TFCItems.METAL_ITEMS, Metal.ItemType.MACE);
         tag(Tags.Items.MINING_TOOL_TOOLS).add(TFCItems.METAL_ITEMS, Metal.ItemType.PICKAXE);
-        tag(Tags.Items.RANGED_WEAPON_TOOLS).add(TFCItems.METAL_ITEMS, Metal.ItemType.JAVELIN).add(TFCItems.ROCK_TOOLS, RockCategory.ItemType.JAVELIN);
+        tag(Tags.Items.RANGED_WEAPON_TOOLS).add(TFCItems.METAL_ITEMS, Metal.ItemType.JAVELIN).add(TFCItems.ROCK_TOOLS, RockCategory.ItemType.JAVELIN).add(TFCItems.OBSIDIAN_JAVELIN);
         tag(Tags.Items.MELEE_WEAPON_TOOLS).add(TFCItems.METAL_ITEMS, Metal.ItemType.SWORD).add(TFCItems.METAL_ITEMS, Metal.ItemType.AXE).add(TFCItems.METAL_ITEMS, Metal.ItemType.MACE).add(TFCItems.ROCK_TOOLS, RockCategory.ItemType.AXE);
         // N.B.
         // melee_weapons, ranged_weapons, and mining_tool are all poorly defined, their use case is not clear,
@@ -409,21 +430,22 @@ public class BuiltinItemTags extends TagsProvider<Item> implements Accessors
         // TFC Added `#c:tools/`
         tag(TOOLS_HAMMER)
             .add(TFCItems.METAL_ITEMS, Metal.ItemType.HAMMER)
-            .add(TFCItems.ROCK_TOOLS, RockCategory.ItemType.HAMMER);
+            .add(TFCItems.ROCK_TOOLS, RockCategory.ItemType.HAMMER)
+            .add(TFCItems.OBSIDIAN_HAMMER);;
         tag(TOOLS_SAW).add(TFCItems.METAL_ITEMS, Metal.ItemType.SAW);
         tag(TOOLS_SCYTHE).add(TFCItems.METAL_ITEMS, Metal.ItemType.SCYTHE);
         tag(TOOLS_PROPICK).add(TFCItems.METAL_ITEMS, Metal.ItemType.PROPICK);
         tag(TOOLS_KNIFE)
             .add(TFCItems.METAL_ITEMS, Metal.ItemType.KNIFE)
-            .add(TFCItems.ROCK_TOOLS, RockCategory.ItemType.KNIFE);
+            .add(TFCItems.ROCK_TOOLS, RockCategory.ItemType.KNIFE)
+            .add(TFCItems.OBSIDIAN_KNIFE);
         tag(TOOLS_CHISEL).add(TFCItems.METAL_ITEMS, Metal.ItemType.CHISEL);
         tag(TOOLS_GLASSWORKING).add(TFCItems.PADDLE, TFCItems.JACKS, TFCItems.GEM_SAW);
         tag(TOOLS_BLOWPIPE).add(TFCItems.BLOWPIPE, TFCItems.CERAMIC_BLOWPIPE);
         tag(TOOLS_SHARP).addTags(
             ItemTags.HOES,
             TOOLS_KNIFE,
-            TOOLS_SCYTHE,
-            TOOLS_SAW);
+            TOOLS_SCYTHE);
         tag(SCRAPED_HIDES)
             .add(TFCItems.HIDES.get(HideItemType.SCRAPED));
         tag(TOOLS_STONE)
@@ -432,7 +454,13 @@ public class BuiltinItemTags extends TagsProvider<Item> implements Accessors
             .add(TFCItems.ROCK_TOOLS, RockCategory.ItemType.HOE)
             .add(TFCItems.ROCK_TOOLS, RockCategory.ItemType.JAVELIN)
             .add(TFCItems.ROCK_TOOLS, RockCategory.ItemType.KNIFE)
-            .add(TFCItems.ROCK_TOOLS, RockCategory.ItemType.SHOVEL);
+            .add(TFCItems.ROCK_TOOLS, RockCategory.ItemType.SHOVEL)
+            .add(TFCItems.OBSIDIAN_AXE)
+            .add(TFCItems.OBSIDIAN_HAMMER)
+            .add(TFCItems.OBSIDIAN_HOE)
+            .add(TFCItems.OBSIDIAN_JAVELIN)
+            .add(TFCItems.OBSIDIAN_KNIFE)
+            .add(TFCItems.OBSIDIAN_SHOVEL);
         tag(TOOLS_COPPER)
             .add(TFCItems.METAL_ITEMS.get(Metal.COPPER).get(Metal.ItemType.TUYERE))
             .add(TFCItems.METAL_ITEMS.get(Metal.COPPER).get(Metal.ItemType.FISHING_ROD))
@@ -591,6 +619,7 @@ public class BuiltinItemTags extends TagsProvider<Item> implements Accessors
             .addAll(TFCItems.GRADED_ORES);
 
         tag(MUD_BRICK_ITEMS)
+            .addTag(MUD_BRICKS)
             .add(TFCItems.ENTISOL_MUD_BRICK)
             .add(TFCItems.ALFISOL_MUD_BRICK)
             .add(TFCItems.PODZOL_MUD_BRICK)
@@ -661,6 +690,7 @@ public class BuiltinItemTags extends TagsProvider<Item> implements Accessors
 
         tag(HIGH_QUALITY_CLOTH).add(TFCItems.SILK_CLOTH, TFCItems.WOOL_CLOTH);
         tag(GEM_POWDERS).addOnly(TFCItems.ORE_POWDERS, Ore::isGem);
+        tag(SULFUR_POWDER).add(TFCItems.ORE_POWDERS.get(Ore.SULFUR).asItem());
         tag(BOOKS).add(
             Items.BOOK,
             Items.ENCHANTED_BOOK,
@@ -685,7 +715,7 @@ public class BuiltinItemTags extends TagsProvider<Item> implements Accessors
         tag(PIT_KILN_LOGS).addTags(ItemTags.LOGS_THAT_BURN);
         tag(INEFFICIENT_LOGGING_AXES).add(TFCItems.ROCK_TOOLS, RockCategory.ItemType.AXE);
         tag(CAN_BE_LIT_ON_TORCH).addTag(Tags.Items.RODS_WOODEN);
-        tag(ROCK_KNAPPING).addTag(STONES_LOOSE);
+        tag(ROCK_KNAPPING).addTag(STONES_LOOSE).add(TFCBlocks.GROUNDCOVER.get(GroundcoverBlockType.OBSIDIAN_SHARD));
         tag(CLAY_KNAPPING).add(Items.CLAY_BALL);
         tag(FIRE_CLAY_KNAPPING).add(TFCItems.FIRE_CLAY);
         tag(LEATHER_KNAPPING).add(Items.LEATHER);
@@ -707,12 +737,6 @@ public class BuiltinItemTags extends TagsProvider<Item> implements Accessors
         tag(ItemTags.COALS).add(TFCItems.ORES.get(Ore.BITUMINOUS_COAL), TFCItems.ORES.get(Ore.LIGNITE));
         tag(FORGE_FUEL).addTag(ItemTags.COALS);
         tag(BLAST_FURNACE_FUEL).add(Items.CHARCOAL);
-        tag(BLAST_FURNACE_SHEETS)
-            .add(TFCItems.METAL_ITEMS.get(Metal.WROUGHT_IRON).get(Metal.ItemType.SHEET))
-            .add(TFCItems.METAL_ITEMS.get(Metal.STEEL).get(Metal.ItemType.SHEET))
-            .add(TFCItems.METAL_ITEMS.get(Metal.BLACK_STEEL).get(Metal.ItemType.SHEET))
-            .add(TFCItems.METAL_ITEMS.get(Metal.BLUE_STEEL).get(Metal.ItemType.SHEET))
-            .add(TFCItems.METAL_ITEMS.get(Metal.RED_STEEL).get(Metal.ItemType.SHEET));
         tag(BLAST_FURNACE_TUYERES).add(TFCItems.METAL_ITEMS, Metal.ItemType.TUYERE);
         tag(TOOL_RACK_TOOLS)
             .addTags(Tags.Items.TOOLS, SEWING_NEEDLES)
@@ -788,6 +812,7 @@ public class BuiltinItemTags extends TagsProvider<Item> implements Accessors
         tag(SKELETON_WEAPONS)
             .add(TFCItems.ROCK_TOOLS, RockCategory.ItemType.AXE)
             .add(TFCItems.ROCK_TOOLS, RockCategory.ItemType.JAVELIN)
+            .add(TFCItems.OBSIDIAN_JAVELIN)
             .add(Items.BOW);
 
         for (Ore ore : Ore.values())
@@ -820,7 +845,7 @@ public class BuiltinItemTags extends TagsProvider<Item> implements Accessors
         copy(TFCTags.Blocks.GRASS, GRASS);
         copy(TFCTags.Blocks.COARSE_DIRT, COARSE_DIRT);
         copy(TFCTags.Blocks.MUD, MUD);
-        copy(TFCTags.Blocks.MUD_BRICKS, MUD_BRICK_ITEMS);
+        copy(TFCTags.Blocks.MUD_BRICKS, MUD_BRICKS);
 
         copy(TFCTags.Blocks.ANVILS, ANVILS);
         copy(TFCTags.Blocks.WORKBENCHES, WORKBENCHES);
@@ -919,6 +944,12 @@ public class BuiltinItemTags extends TagsProvider<Item> implements Accessors
         <T> ItemTagAppender addOnly(Map<T, ? extends ItemLike> items, Predicate<T> only)
         {
             return add(items.entrySet().stream().filter(e -> only.test(e.getKey())).map(Map.Entry::getValue));
+        }
+
+        ItemTagAppender addAllColors(String itemName)
+        {
+            for (DyeColor c : Helpers.DYE_COLORS) add(itemOf(ResourceLocation.withDefaultNamespace(c.getSerializedName() + "_" + itemName)));
+            return this;
         }
 
         ItemTagAppender addNotWhite(String itemName)

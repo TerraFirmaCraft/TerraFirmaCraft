@@ -2,6 +2,7 @@
 #  See the project README.md and LICENSE.txt for more information.
 
 import itertools
+import math
 from typing import List
 
 from mcresources import ResourceManager, ItemContext, utils, block_states, loot_tables, atlases, BlockContext
@@ -199,6 +200,15 @@ def generate(rm: ResourceManager):
 
             block.with_lang(lang('%s %s', *rock_lang(block_type, rock)))
 
+        rm.blockstate_multipart(('rock', 'rope_anchor', rock),
+            {'model': 'tfc:block/rock/spike/%s_tip' % rock},
+            *[
+                ({'facing': facing}, {'model': 'tfc:block/rock/rope_anchor/%s' % rock, 'y': rotation})
+                for facing, rotation in {'north': 0, 'east': 90, 'south': 180, 'west': 270}.items()
+            ]
+        ).with_lang(lang('%s rope anchor', rock)).with_block_loot('tfc:rock/loose/%s' % rock)
+        rm.block_model(('rock', 'rope_anchor', rock), parent='tfc:block/horizontal_rope_anchored', textures={'texture': 'tfc:block/rock/raw/%s' % rock})
+
         # Decorations
         for block_type in ROCK_DECORATIONS:
             type_name = block_type.replace('bricks', 'brick')
@@ -344,6 +354,11 @@ def generate(rm: ResourceManager):
             for i in range(1, 5):
                 variants += four_ways('tfc:block/groundcover/stick%s' % i)
             block.with_blockstate(variants={"": variants}, use_default_model=False)
+        elif misc == 'driftwood':
+            variants = []
+            for i in range(0, 6):
+                variants += four_ways('tfc:block/groundcover/driftwood_%s' % i)
+            block.with_blockstate(variants={"": variants}, use_default_model=False)
         else:
             block.with_blockstate(variants={"": four_ways('tfc:block/groundcover/%s' % misc)}, use_default_model=False)
         block.with_lang(lang(misc))
@@ -365,9 +380,9 @@ def generate(rm: ResourceManager):
         rm.item_model('golden_bamboo_block', parent='tfc:block/golden_bamboo_y', no_textures=True)
 
     for name in ('pumpkin', 'melon'):
-        # Loot table for the non-rotten block is done via code, as we need to select rotten/not via tile entity
+        # Actual loot for the non-rotten block is done via code with dynamic drops, as we need to select rotten/not via tile entity
         rm.block_model(name, parent='minecraft:block/%s' % name, no_textures=True)
-        rm.blockstate(name, model='tfc:block/%s' % name).with_lang(lang(name))
+        rm.blockstate(name, model='tfc:block/%s' % name).with_lang(lang(name)).with_block_loot({"type": "minecraft:dynamic", 'name': 'tfc:decaying'})
         rm.item_model(name, 'tfc:item/food/%s' % name)
         rm.block_model('rotten_' + name, parent='minecraft:block/%s' % name, textures={'side': 'tfc:block/crop/rotten_%s_side' % name, 'end': 'tfc:block/crop/rotten_%s_top' % name})
         rm.blockstate('rotten_' + name, model='tfc:block/rotten_%s' % name).with_lang(lang('rotten %s', name)).with_block_loot({'name': 'tfc:%s' % name, 'functions': ['tfc:rotten']})
@@ -377,23 +392,24 @@ def generate(rm: ResourceManager):
 
     rm.blockstate('freshwater_bubble_column', model='minecraft:block/water').with_lang(lang('bubble column'))
     rm.blockstate('saltwater_bubble_column', model='tfc:block/fluid/salt_water').with_lang(lang('bubble column'))
+    rm.blockstate('spring_water_bubble_column', model='tfc:block/fluid/spring_water').with_lang(lang('bubble column'))
 
     for variant in ('raw', 'bricks', 'polished'):
-        rm.blockstate(('alabaster', variant)).with_block_model().with_item_model().with_block_loot('tfc:alabaster/%s' % variant).with_lang(lang('%s Alabaster', variant) if variant != 'bricks' else lang('Alabaster %s', variant))
+        rm.blockstate(('alabaster', variant)).with_block_model().with_item_model().with_block_loot('tfc:alabaster/%s' % variant).with_lang(lang('%s Plaster', variant) if variant != 'bricks' else lang('Plaster %s', variant))
 
     for color in COLORS:
-        rm.blockstate(('alabaster', 'raw', color)).with_block_model().with_item_model().with_block_loot('tfc:alabaster/raw/%s' % color).with_lang(lang('%s Raw Alabaster', color))
-        bricks = rm.blockstate(('alabaster', 'bricks', color)).with_block_model().with_item_model().with_block_loot('tfc:alabaster/bricks/%s' % color).with_lang(lang('%s Alabaster Bricks', color))
-        polished = rm.blockstate(('alabaster', 'polished', color)).with_block_model().with_item_model().with_block_loot('tfc:alabaster/polished/%s' % color).with_lang(lang('%s Polished Alabaster', color))
+        rm.blockstate(('alabaster', 'raw', color)).with_block_model().with_item_model().with_block_loot('tfc:alabaster/raw/%s' % color).with_lang(lang('%s Raw Plaster', color))
+        bricks = rm.blockstate(('alabaster', 'bricks', color)).with_block_model().with_item_model().with_block_loot('tfc:alabaster/bricks/%s' % color).with_lang(lang('%s Plaster Bricks', color))
+        polished = rm.blockstate(('alabaster', 'polished', color)).with_block_model().with_item_model().with_block_loot('tfc:alabaster/polished/%s' % color).with_lang(lang('%s Polished Plaster', color))
         bricks.make_slab().make_stairs().make_wall()
         polished.make_slab().make_stairs().make_wall()
         for extra in ('slab', 'stairs', 'wall'):
-            block = rm.block(('alabaster', 'bricks', color + '_' + extra)).with_lang(lang('%s Alabaster Brick %s', color, extra))
+            block = rm.block(('alabaster', 'bricks', color + '_' + extra)).with_lang(lang('%s Plaster Brick %s', color, extra))
             if extra != 'slab':
                 block.with_block_loot('tfc:alabaster/bricks/%s_%s' % (color, extra))
             else:
                 slab_loot(rm, 'tfc:alabaster/bricks/%s_%s' % (color, extra))
-            block = rm.block(('alabaster', 'polished', color + '_' + extra)).with_lang(lang('%s Polished Alabaster %s', color, extra))
+            block = rm.block(('alabaster', 'polished', color + '_' + extra)).with_lang(lang('%s Polished Plaster %s', color, extra))
             if extra != 'slab':
                 block.with_block_loot('tfc:alabaster/polished/%s_%s' % (color, extra))
             else:
@@ -453,6 +469,24 @@ def generate(rm: ResourceManager):
         {'name': 'minecraft:stick', 'conditions': [loot_tables.block_state_property('tfc:wattle/unstained[right=true]')]}
     )
 
+    rm.blockstate('rope', variants={
+        **four_rotations('tfc:block/horizontal_rope', (90, None, 180, 270), prefix='ascending=false,'),
+        **four_rotations('tfc:block/slope_rope', (90, None, 180, 270), prefix='ascending=true,'),
+    }).with_lang(lang('rope')).with_block_loot('tfc:rope')
+
+    rm.blockstate('hanging_rope', variants=four_rotations('tfc:block/vertical_rope_side', (90, None, 180, 270))).with_lang(lang('rope')).with_block_loot('tfc:rope')
+
+    rm.blockstate_multipart(
+        'steel_rope_anchor',
+        {'model': 'tfc:block/steel_rope_anchor'},
+        *[
+            ({'has_rope': True, 'facing': facing}, {'model': 'tfc:block/steel_rope_anchor_rope', 'y': rotation})
+            for facing, rotation in {'north': 0, 'east': 90, 'south': 180, 'west': 270}.items()
+        ]
+    ).with_lang(lang('steel rope anchor')).with_item_model().with_block_loot('tfc:steel_rope_anchor')
+    rm.block_model('steel_rope_anchor', parent='tfc:block/rope_anchor', textures={'texture': 'tfc:block/metal/smooth/steel'})
+    rm.block_model('steel_rope_anchor_rope', parent='tfc:block/horizontal_rope_anchored', textures={'texture': 'tfc:block/metal/smooth/steel'})
+
     for color in COLORS:
         wattle = 'tfc:wattle/%s' % color
         rm.block_model('tfc:wattle/stained/%s' % color, {
@@ -479,10 +513,14 @@ def generate(rm: ResourceManager):
 
     # Fired large undyed vessel
     block = rm.blockstate('tfc:ceramic/large_vessel', variants={
-        'sealed=true,axis=x': {'model': 'tfc:block/ceramic/large_vessel_sealed'},
-        'sealed=true,axis=z': {'model': 'tfc:block/ceramic/large_vessel_sealed', 'y': 90},
-        'sealed=false,axis=x': {'model': 'tfc:block/ceramic/large_vessel_opened'},
-        'sealed=false,axis=z': {'model': 'tfc:block/ceramic/large_vessel_opened', 'y': 90}
+        'sealed=true,facing=north': {'model': 'tfc:block/ceramic/large_vessel_sealed', 'y': 180},
+        'sealed=true,facing=east': {'model': 'tfc:block/ceramic/large_vessel_sealed', 'y': 270},
+        'sealed=true,facing=south': {'model': 'tfc:block/ceramic/large_vessel_sealed'},
+        'sealed=true,facing=west': {'model': 'tfc:block/ceramic/large_vessel_sealed', 'y': 90},
+        'sealed=false,facing=north': {'model': 'tfc:block/ceramic/large_vessel_opened', 'y': 180},
+        'sealed=false,facing=east': {'model': 'tfc:block/ceramic/large_vessel_opened', 'y': 270},
+        'sealed=false,facing=south': {'model': 'tfc:block/ceramic/large_vessel_opened'},
+        'sealed=false,facing=west': {'model': 'tfc:block/ceramic/large_vessel_opened', 'y': 90}
     })
     block.with_lang(lang('large vessel'))
     block.with_block_loot(({
@@ -509,10 +547,14 @@ def generate(rm: ResourceManager):
     for color in COLORS:
         vessel = 'tfc:ceramic/large_vessel/%s' % color
         block = rm.blockstate(vessel, variants={
-            'sealed=true,axis=x': {'model': 'tfc:block/ceramic/%s_large_vessel_sealed' % color},
-            'sealed=true,axis=z': {'model': 'tfc:block/ceramic/%s_large_vessel_sealed' % color, 'y': 90},
-            'sealed=false,axis=x': {'model': 'tfc:block/ceramic/%s_large_vessel_opened' % color},
-            'sealed=false,axis=z': {'model': 'tfc:block/ceramic/%s_large_vessel_opened' % color, 'y': 90}
+            'sealed=true,facing=north': {'model': 'tfc:block/ceramic/%s_large_vessel_sealed' % color, 'y': 180},
+            'sealed=true,facing=east': {'model': 'tfc:block/ceramic/%s_large_vessel_sealed' % color, 'y': 270},
+            'sealed=true,facing=south': {'model': 'tfc:block/ceramic/%s_large_vessel_sealed' % color},
+            'sealed=true,facing=west': {'model': 'tfc:block/ceramic/%s_large_vessel_sealed' % color, 'y': 90},
+            'sealed=false,facing=north': {'model': 'tfc:block/ceramic/%s_large_vessel_opened' % color, 'y': 180},
+            'sealed=false,facing=east': {'model': 'tfc:block/ceramic/%s_large_vessel_opened' % color, 'y': 270},
+            'sealed=false,facing=south': {'model': 'tfc:block/ceramic/%s_large_vessel_opened' % color},
+            'sealed=false,facing=west': {'model': 'tfc:block/ceramic/%s_large_vessel_opened' % color, 'y': 90}
         })
         block.with_lang(lang('%s large vessel', color))
         block.with_block_loot(({
@@ -535,7 +577,10 @@ def generate(rm: ResourceManager):
         rm.item_model(block.res, parent='tfc:block/ceramic/%s_large_vessel_opened' % color, no_textures=True, overrides=[override('tfc:block/ceramic/%s_large_vessel_sealed' % color, 'tfc:sealed')])
         rm.item_model('tfc:ceramic/unfired_large_vessel/%s' % color, clay_tex, parent=parent_model + '_sealed').with_lang(lang('%s unfired large vessel', color))
 
-    rm.blockstate('charcoal_pile', variants=dict((('layers=%d' % i), {'model': 'tfc:block/charcoal_pile/charcoal_height%d' % (i * 2) if i != 8 else 'tfc:block/charcoal_pile/charcoal_block'}) for i in range(1, 1 + 8))).with_lang(lang('Charcoal Pile')).with_block_loot('minecraft:charcoal')
+    rm.blockstate(
+        'charcoal_pile',
+        variants=dict((('layers=%d' % i), {'model': 'tfc:block/charcoal_pile/charcoal_height%d' % (i * 2) if i != 8 else 'tfc:block/charcoal_pile/charcoal_block'}) for i in range(1, 1 + 8))
+    ).with_lang(lang('Charcoal Pile')).with_block_loot(*[{'name': 'minecraft:charcoal', 'conditions': [loot_tables.block_state_property('tfc:charcoal_pile[layers=%s]' % i)], 'functions': [loot_tables.set_count(i)]} for i in range(1, 9)])
     rm.blockstate('charcoal_forge', variants=dict((('heat_level=%d' % i), {'model': 'tfc:block/charcoal_forge/heat_%d' % i}) for i in range(0, 7 + 1))).with_lang(lang('Forge')).with_block_loot('7 minecraft:charcoal')
 
     rm.blockstate('log_pile', variants=dict(('axis=%s,count=%s' % (a, i), {'model': 'tfc:block/log_pile/log_pile_%s' % i, 'y': 90 if a == 'x' else None}) for i in range(1, 17) for a in ('x', 'z'))).with_lang(lang('Log Pile'))
@@ -647,6 +692,18 @@ def generate(rm: ResourceManager):
     }).with_lang(lang('Firepit')).with_block_loot('tfc:powder/wood_ash')
     rm.item_model('firepit', 'tfc:item/firepit')
 
+    rm.blockstate('stove', variants={
+        'lit=true,facing=north': {'model': 'tfc:block/stove_lit', 'y' : 270},
+        'lit=true,facing=south': {'model': 'tfc:block/stove_lit', 'y': 90},
+        'lit=true,facing=east': {'model': 'tfc:block/stove_lit'},
+        'lit=true,facing=west': {'model': 'tfc:block/stove_lit', 'y': 180},
+        'lit=false,facing=north': {'model': 'tfc:block/stove_unlit', 'y' : 270},
+        'lit=false,facing=south': {'model': 'tfc:block/stove_unlit', 'y': 90},
+        'lit=false,facing=east': {'model': 'tfc:block/stove_unlit'},
+        'lit=false,facing=west': {'model': 'tfc:block/stove_unlit', 'y': 180},
+    }).with_lang(lang('Stove')).with_block_loot('tfc:stove')
+    rm.item_model('stove', 'tfc:item/stove')
+
     for stage in ('cold', 'dried', 'fresh', 'white', 'red'):
         for i in range(1, 5):
             rm.block_model('firepit_log_%s_%s' % (i, stage), {'all': 'tfc:block/devices/firepit/log_%s' % stage}, parent='tfc:block/firepit_log_%s' % i)
@@ -682,6 +739,31 @@ def generate(rm: ResourceManager):
         ({'lit': False, 'facing': 'east'}, {'model': 'tfc:block/firepit_unlit', 'y': 90}),
     ).with_lang(lang('Pot')).with_block_loot('tfc:powder/wood_ash', 'tfc:ceramic/pot')
     rm.item_model('pot', 'tfc:item/firepit_pot')
+
+    rm.blockstate_multipart('stove_pot',
+        ({'facing': 'north'}, {'model': 'tfc:block/pot_stove', 'y' : 270}),
+        ({'facing': 'south'}, {'model': 'tfc:block/pot_stove', 'y': 90}),
+        ({'facing': 'east'}, {'model': 'tfc:block/pot_stove'}),
+        ({'facing': 'west'}, {'model': 'tfc:block/pot_stove', 'y': 180}),
+        ({'lit': True, 'facing': 'north'}, {'model': 'tfc:block/stove_lit', 'y' : 270}),
+        ({'lit': True, 'facing': 'south'}, {'model': 'tfc:block/stove_lit', 'y': 90}),
+        ({'lit': True, 'facing': 'east'}, {'model': 'tfc:block/stove_lit'}),
+        ({'lit': True, 'facing': 'west'}, {'model': 'tfc:block/stove_lit', 'y': 180}),
+        ({'lit': False, 'facing': 'north'}, {'model': 'tfc:block/stove_unlit', 'y' : 270}),
+        ({'lit': False, 'facing': 'south'}, {'model': 'tfc:block/stove_unlit', 'y': 90}),
+        ({'lit': False, 'facing': 'east'}, {'model': 'tfc:block/stove_unlit'}),
+        ({'lit': False, 'facing': 'west'}, {'model': 'tfc:block/stove_unlit', 'y': 180}),
+        ).with_lang(lang('Pot')).with_block_loot('tfc:stove', 'tfc:ceramic/pot')
+    rm.item_model('stove_pot', 'tfc:item/stove_pot')
+    # easier to just use a loop since 0 - 15 power needs to be mapped to 0 - 10 models
+    thermometer_states = {}
+    for p in range (0, 16):
+        for f, y in {'north': None, 'south': 180, 'east': 90, 'west': 270}.items():
+            m = math.floor(p * (11/16))
+            thermometer_states.update({'power=%s,facing=%s' % (p, f) : {'model': 'tfc:block/thermometer/thermometer_%s' % m, 'y': y}})
+
+    rm.blockstate('thermometer', variants=thermometer_states).with_lang(lang('Thermometer')).with_block_loot('tfc:thermometer')
+    rm.item_model('thermometer')
 
     block = rm.blockstate('powderkeg', variants={
         'lit=false,sealed=true': {'model': 'tfc:block/powderkeg_sealed'},
@@ -740,6 +822,8 @@ def generate(rm: ResourceManager):
     block.with_block_loot('tfc:reinforced_fire_bricks')
     rm.item_model(block.res, parent='tfc:block/reinforced_fire_bricks', no_textures=True)
     rm.block_model('reinforced_fire_bricks', {'side': 'tfc:block/reinforced_fire_bricks', 'end': 'tfc:block/fire_bricks', 'particle': 'tfc:block/reinforced_fire_bricks'}, 'block/cube_column')
+
+    rm.blockstate('hydrothermal_vent').with_block_model({'side': 'tfc:block/hydrothermal_vent_side', 'bottom': 'tfc:block/hydrothermal_vent_side', 'top': 'tfc:block/hydrothermal_vent_top'}, 'minecraft:block/cube_bottom_top').with_item_model().with_lang(lang('hydrothermal vent'))
 
     rm.blockstate('placed_item', 'tfc:block/empty').with_lang(lang('placed items'))
     rm.blockstate('scraping', 'tfc:block/scraping').with_lang(lang('scraped item'))
@@ -933,6 +1017,9 @@ def generate(rm: ResourceManager):
     # Dry clay
     rm.blockstate('hardened_clay', use_default_model=False).with_block_model().with_block_loot('tfc:hardened_clay').with_item_model().with_lang(lang('hardened clay'))
 
+    # Fire Clay
+    rm.blockstate('fire_clay_block').with_block_model().with_item_model().with_block_loot('4 tfc:fire_clay').with_lang(lang('fire clay block'))
+
     # Stone-less Minerals
     rm.blockstate('halite', use_default_model=False).with_block_model().with_block_loot('1-3 tfc:powder/salt').with_item_model().with_lang(lang('halite'))
     rm.blockstate('lignite', use_default_model=False).with_block_model().with_block_loot('tfc:ore/lignite').with_item_model().with_lang(lang('lignite'))
@@ -947,19 +1034,10 @@ def generate(rm: ResourceManager):
     block.with_block_loot(when_silk_touch('minecraft:ice'))
     rm.item_model('ice_pile', parent='minecraft:item/ice', no_textures=True)
 
-    # Loot table for snow blocks and snow piles - override the vanilla one to only return one snowball per layer
-    def snow_block_loot_table(block: str):
-        rm.block_loot(block, loot_tables.pool(loot_tables.alternatives(
-            when_silk_touch('minecraft:snow'),
-            'minecraft:snowball'
-        ), conditions=({
-            'condition': 'minecraft:entity_properties',
-            'predicate': {},
-            'entity': 'this'
-        })))
-
-    snow_block_loot_table('snow_pile')
-    snow_block_loot_table('minecraft:snow')
+    # Loot table for snow blocks and snow piles - override the vanilla one to return nothing (snowballs are useless and annoying)
+    rm.block_loot('snow_pile', when_silk_touch('minecraft:snow'))
+    rm.block_loot('minecraft:snow', when_silk_touch('minecraft:snow'))
+    rm.block_loot('minecraft:snow_block', when_silk_touch('minecraft:snow_block'))
 
     # Sea Ice
     block = rm.blockstate('sea_ice').with_block_model().with_item_model().with_lang(lang('sea ice'))
@@ -986,6 +1064,21 @@ def generate(rm: ResourceManager):
                 else:
                     item = rm.item_model(('stone', rock_item, rock), 'tfc:item/stone/%s' % rock_item, parent='item/handheld')
                 item.with_lang(lang('stone %s', rock_item))
+
+    make_javelin(rm, 'obsidian_javelin', 'tfc:item/obsidian_javelin').with_lang(lang('obsidian javelin'))
+    rm.item_model('obsidian_knife', 'tfc:item/obsidian_knife', parent='tfc:item/handheld_flipped').with_lang(lang('obsidian knife'))
+    rm.item_model('obsidian_hoe', 'tfc:item/obsidian_hoe', parent='minecraft:item/handheld').with_lang(lang('obsidian hoe'))
+    rm.item_model('obsidian_axe', 'tfc:item/obsidian_axe', parent='minecraft:item/handheld').with_lang(lang('obsidian axe'))
+    rm.item_model('obsidian_shovel', 'tfc:item/obsidian_shovel', parent='minecraft:item/handheld').with_lang(lang('obsidian shovel'))
+    rm.item_model('obsidian_hammer', 'tfc:item/obsidian_hammer', parent='minecraft:item/handheld').with_lang(lang('obsidian hammer'))
+    rm.item_model('obsidian_macuahuitl', 'tfc:item/obsidian_macuahuitl', parent='minecraft:item/handheld').with_lang(lang('obsidian macuahuitl'))
+
+    rm.item_model('obsidian_javelin_head', 'tfc:item/obsidian_javelin_head', parent='minecraft:item/handheld').with_lang(lang('obsidian javelin head'))
+    rm.item_model('obsidian_knife_head', 'tfc:item/obsidian_knife_head', parent='minecraft:item/handheld').with_lang(lang('obsidian knife head'))
+    rm.item_model('obsidian_hoe_head', 'tfc:item/obsidian_hoe_head', parent='minecraft:item/handheld').with_lang(lang('obsidian hoe head'))
+    rm.item_model('obsidian_axe_head', 'tfc:item/obsidian_axe_head', parent='minecraft:item/handheld').with_lang(lang('obsidian axe head'))
+    rm.item_model('obsidian_shovel_head', 'tfc:item/obsidian_shovel_head', parent='minecraft:item/handheld').with_lang(lang('obsidian shovel head'))
+    rm.item_model('obsidian_hammer_head', 'tfc:item/obsidian_hammer_head', parent='minecraft:item/handheld').with_lang(lang('obsidian hammer head'))
 
     # Rock Items
     for rock, rock_data in ROCKS.items():
@@ -1157,6 +1250,7 @@ def generate(rm: ResourceManager):
     for item in SIMPLE_ITEMS:
         rm.item_model(item).with_lang(lang(item))
 
+    rm.item_model('alabaster_brick', 'tfc:item/alabaster_brick').with_lang(lang('Plaster Brick'))
     rm.item_model('blowpipe/empty_gui', 'tfc:item/blowpipe')
     rm.item_model('blowpipe/ceramic_empty_gui', 'tfc:item/ceramic_blowpipe')
     rm.item_model('blowpipe/empty_held', parent='tfc:item/blowpipe/empty', no_textures=True)
@@ -1391,7 +1485,7 @@ def generate(rm: ResourceManager):
                 'functions': crop_yield(0, (6, 10))
             }, {
                 'name': 'tfc:seeds/%s' % crop,
-                'conditions': loot_tables.block_state_property('tfc:crop/%s[part=bottom,part=bottom]' % crop)
+                'conditions': loot_tables.block_state_property('tfc:crop/%s[part=bottom]' % crop)
             })
 
             block = rm.blockstate(('dead_crop', crop), variants={
@@ -1430,10 +1524,6 @@ def generate(rm: ResourceManager):
                     rm.block_model(('crop', '%s_age_%d_bottom' % (crop, i)), textures={'crop': 'tfc:block/crop/%s_%d_bottom' % (crop, i)}, parent='block/crop')
                     rm.block_model(('crop', '%s_age_%d_top' % (crop, i)), textures={'crop': 'tfc:block/crop/%s_%d_top' % (crop, i)}, parent='block/crop')
 
-            stick_loot = {
-                'name': 'minecraft:stick',
-                'conditions': loot_tables.block_state_property('tfc:crop/%s[part=bottom,stick=true]' % crop)
-            }
             block.with_block_loot({
                 'name': name,
                 'conditions': loot_tables.block_state_property('tfc:crop/%s[age=%s,part=bottom]' % (crop, crop_data.stages - 1)),
@@ -1441,7 +1531,10 @@ def generate(rm: ResourceManager):
             }, {
                 'name': 'tfc:seeds/%s' % crop,
                 'conditions': loot_tables.block_state_property('tfc:crop/%s[part=bottom]' % crop)
-            }, stick_loot)
+            }, {
+                'name': 'minecraft:stick',
+                'conditions': loot_tables.block_state_property('tfc:crop/%s[part=bottom,stick=true]' % crop)
+            })
 
             block = rm.blockstate(('dead_crop', crop), variants={
                 'mature=false,stick=false': {'model': 'tfc:block/dead_crop/%s_young' % crop},
@@ -1461,7 +1554,10 @@ def generate(rm: ResourceManager):
             }, {
                 'name': 'tfc:seeds/%s' % crop,
                 'conditions': loot_tables.block_state_property('tfc:dead_crop/%s[mature=false,part=bottom]' % crop)
-            }), stick_loot)
+            }), {
+                'name': 'minecraft:stick',
+                'conditions': loot_tables.block_state_property('tfc:dead_crop/%s[part=bottom,stick=true]' % crop)
+            })
 
         rm.item_model(('seeds', crop)).with_lang(lang('%s seeds', crop))
         if crop_data.type == 'double' or crop_data.type == 'double_stick':
@@ -1543,16 +1639,29 @@ def generate(rm: ResourceManager):
                 rm.block_loot(p, {'name': p, 'conditions': [shears_or_knife]})
         else:
             rm.block_loot(p, {'name': p, 'conditions': [shears_or_knife]})
-    # todo this is a mess
-    for plant in ('hanging_vines', 'jungle_vines', 'ivy', 'liana', 'tree_fern', 'arundo', 'spanish_moss', 'golden_bamboo_sapling', 'flame_vine', 'cycad'):
+    # Plants that aren't in PLANTS: (block, body block of a tall plant, requires a sharp tool to drop)
+    # Body blocks have no loot table of their own
+    for plant, body, needs_sharp in (
+        ('tree_fern', 'tree_fern_plant', False),
+        ('arundo', 'arundo_plant', False),
+        ('dry_phragmite', 'dry_phragmite_plant', False),
+        ('cycad', 'cycad_plant', True),
+        ('winged_kelp', 'winged_kelp_plant', False),
+        ('leafy_kelp', 'leafy_kelp_plant', False),
+        ('giant_kelp_flower', 'giant_kelp_plant', False),
+        ('hanging_vines', 'hanging_vines_plant', True),
+        ('spanish_moss', 'spanish_moss_plant', True),
+        ('liana', 'liana_plant', True),
+        ('flame_vine', 'flame_vine_plant', True),
+        ('jungle_vines', None, True),
+        ('golden_bamboo', None, False),
+    ):
+        p = 'tfc:plant/%s' % plant
         rm.lang('block.tfc.plant.%s' % plant, lang(plant))
-    for plant in ('tree_fern', 'arundo', 'winged_kelp', 'leafy_kelp', 'giant_kelp_flower', 'dry_phragmite', 'golden_bamboo'):
-        rm.lang('block.tfc.plant.%s' % plant, lang(plant))
-        rm.block_loot('tfc:plant/%s' % plant, 'tfc:plant/%s' % plant)
-    for plant in ('tree_fern', 'arundo', 'winged_kelp', 'leafy_kelp', 'giant_kelp', 'hanging_vines', 'spanish_moss', 'liana', 'dry_phragmite', 'flame_vine', 'cycad'):
-        rm.lang('block.tfc.plant.%s_plant' % plant, lang(plant))
-    for plant in ('hanging_vines', 'jungle_vines', 'liana', 'spanish_moss', 'flame_vine', 'cycad'):
-        rm.block_loot('tfc:plant/%s' % plant, {'name': 'tfc:plant/%s' % plant, 'conditions': [match_tag_1_21_plus(TAG_SHARP)]})
+        rm.block_loot(p, {'name': p, 'conditions': [match_tag_1_21_plus(TAG_SHARP)]} if needs_sharp else p)
+        if body is not None:
+            rm.lang('block.tfc.plant.%s' % body, lang(body.removesuffix('_plant')))
+    rm.lang('block.tfc.plant.golden_bamboo_sapling', lang('golden_bamboo_sapling'))
     rm.block_loot('plant/golden_bamboo_sapling', 'tfc:plant/golden_bamboo')
 
     cactus = 'saguaro'
@@ -1594,6 +1703,9 @@ def generate(rm: ResourceManager):
     rm.blockstate('plant/dead_bush', variants={"": [{'model': 'tfc:block/plant/dead_bush_large'}, *[{'model': 'tfc:block/plant/dead_bush%s' % i} for i in range(0, 7)]]}, use_default_model=False)
     for i in range(0, 7):
         rm.block_model('plant/dead_bush%s' % i, parent='minecraft:block/cross', textures={'cross': 'tfc:block/plant/dead_bush/dead_bush%s' % i})
+    rm.blockstate('plant/milfoil', variants={'': [{'model': 'tfc:block/plant/milfoil_%s' % i} for i in (1, 2)]}, use_default_model=False)
+    for i in (1, 2):
+        rm.block_model('plant/milfoil_%s' % i, parent='minecraft:block/cross', textures={'cross': 'tfc:block/plant/milfoil/milfoil_%s' % i})
 
     rm.block('sea_pickle').with_lang(lang('sea pickle')).with_block_loot([{
         'name': 'tfc:sea_pickle',
@@ -1751,7 +1863,7 @@ def generate(rm: ResourceManager):
             rm.block_model(('plant', '%s_sapling_1' % fruit), {'cross': 'tfc:block/fruit_tree/%s_sapling' % fruit}, 'block/cross')
         else:
             def banana_suffix(state: str, i: int) -> str:
-                if i == 2 and (state == 'fruiting' or state == 'flowering'):
+                if i == 2 and state != 'healthy':
                     return '%d_%s' % (i, state)
                 return str(i)
 
@@ -1767,9 +1879,9 @@ def generate(rm: ResourceManager):
                 'functions': [{**loot_tables.set_count(1, 2)}],
                 'conditions': [loot_tables.block_state_property('tfc:plant/dead_banana_plant[stage=2]')]
             })
-            rm.block_model(('plant', 'banana_trunk_0_dead'), textures={"particle": "tfc:block/fruit_tree/banana_branch", "0": "tfc:block/fruit_tree/banana_branch"}, parent='tfc:block/plant/banana_trunk_0')
-            rm.block_model(('plant', 'banana_trunk_1_dead'), textures={"particle": "tfc:block/fruit_tree/banana_branch", "0": "tfc:block/fruit_tree/banana_branch"}, parent='tfc:block/plant/banana_trunk_1')
-            rm.block_model(('plant', 'banana_trunk_2_dead'), textures={"particle": "tfc:block/fruit_tree/banana_leaves_dead", "1_0": "tfc:block/fruit_tree/banana_leaves_dead"}, parent='tfc:block/plant/banana_trunk_2')
+            rm.block_model(('plant', 'banana_trunk_0_dead'), textures={'particle': 'tfc:block/fruit_tree/banana_branch', 'trunk': 'tfc:block/fruit_tree/banana_branch'}, parent='tfc:block/plant/banana_trunk_0')
+            rm.block_model(('plant', 'banana_trunk_1_dead'), textures={'particle': 'tfc:block/fruit_tree/banana_branch', 'trunk': 'tfc:block/fruit_tree/banana_branch'}, parent='tfc:block/plant/banana_trunk_1')
+            rm.block_model(('plant', 'banana_trunk_2_dead'), textures={'particle': 'tfc:block/fruit_tree/banana_leaves_dead', 'leaves': 'tfc:block/fruit_tree/banana_leaves_dead'}, parent='tfc:block/plant/banana_trunk_2')
             rm.block_model(('plant', 'banana_sapling'), textures={'cross': 'tfc:block/fruit_tree/banana_sapling'}, parent='block/cross')
             rm.blockstate(('plant', 'banana_sapling'), model='tfc:block/plant/banana_sapling').with_lang(lang('Banana Sapling')).with_block_loot('tfc:plant/banana_sapling')
 
@@ -1835,10 +1947,10 @@ def generate(rm: ResourceManager):
         rm.item_model('wood/twig/%s' % wood, 'tfc:item/wood/twig_%s' % wood, parent='item/handheld_rod')
         block.with_block_loot('tfc:wood/twig/%s' % wood)
 
-        block = rm.blockstate(('wood', 'fallen_leaves', wood), variants=dict((('layers=%d' % i), {'model': 'tfc:block/wood/fallen_leaves/%s_height%d' % (wood, i * 2) if i != 8 else 'tfc:block/wood/leaves/%s' % wood}) for i in range(1, 1 + 8))).with_lang(lang('fallen %s leaves', wood))
-        tex = {'all': 'tfc:block/wood/leaves/%s' % wood}
+        block = rm.blockstate(('wood', 'fallen_leaves', wood), variants=dict((('layers=%d' % i), {'model': 'tfc:block/wood/fallen_leaves/%s_height%d' % (wood, i * 2) if i != 8 else 'tfc:block/wood/leaves/dense_leaves/%s' % wood}) for i in range(1, 1 + 8))).with_lang(lang('fallen %s leaves', wood))
+        tex = {'all': 'tfc:block/wood/leaves/dense_leaves/%s' % wood}
         if wood in ('mangrove', 'willow'):
-            tex['top'] = 'tfc:block/wood/leaves/%s_top' % wood
+            tex['top'] = 'tfc:block/wood/leaves/dense_leaves/%s_top' % wood
         for i in range(1, 8):
             rm.block_model(('wood', 'fallen_leaves', '%s_height%s' % (wood, i * 2)), tex, parent='tfc:block/groundcover/fallen_leaves_height%s' % (i * 2))
         rm.item_model(('wood', 'fallen_leaves', wood), 'tfc:item/groundcover/fallen_leaves')
@@ -1848,10 +1960,10 @@ def generate(rm: ResourceManager):
         if wood in ('pine', 'spruce', 'white_cedar', 'douglas_fir', 'aspen'):
             name = 'plant/%s_krummholz' % wood
             for i in range(1, 10):
-                rm.block_model('plant/krummholz/%s_%s' % (wood, i), {'0': 'tfc:block/wood/log/%s' % wood, '1': 'tfc:block/wood/leaves/%s' % wood, 'particle': 'tfc:block/wood/log/%s' % wood}, parent='tfc:block/plant/krummholz_%s' % i)
+                rm.block_model('plant/krummholz/%s_%s' % (wood, i), {'0': 'tfc:block/wood/log/%s' % wood, '1': 'tfc:block/wood/leaves/dense_leaves/%s' % wood, 'particle': 'tfc:block/wood/log/%s' % wood}, parent='tfc:block/plant/krummholz_%s' % i)
                 rm.block_model('plant/krummholz/%s_%s_snowy' % (wood, i), {'0': 'tfc:block/wood/log/%s' % wood, '1': 'tfc:block/wood/leaves/%s_frozen' % wood, 'particle': 'tfc:block/wood/log/%s' % wood}, parent='tfc:block/plant/krummholz_%s' % i)
             for i in range(1, 4):
-                rm.block_model('plant/krummholz/%s_%s_tip' % (wood, i), {'0': 'tfc:block/wood/log/%s' % wood, '1': 'tfc:block/wood/leaves/%s' % wood, 'particle': 'tfc:block/wood/log/%s' % wood}, parent='tfc:block/plant/krummholz_tip_%s' % i)
+                rm.block_model('plant/krummholz/%s_%s_tip' % (wood, i), {'0': 'tfc:block/wood/log/%s' % wood, '1': 'tfc:block/wood/leaves/dense_leaves/%s' % wood, 'particle': 'tfc:block/wood/log/%s' % wood}, parent='tfc:block/plant/krummholz_tip_%s' % i)
                 rm.block_model('plant/krummholz/%s_%s_tip_snowy' % (wood, i), {'0': 'tfc:block/wood/log/%s' % wood, '1': 'tfc:block/wood/leaves/%s_frozen' % wood, 'particle': 'tfc:block/wood/log/%s' % wood}, parent='tfc:block/plant/krummholz_tip_%s' % i)
             block = rm.blockstate_multipart(name,
                 ({'tip': True, 'snowy': False}, [{'model': 'tfc:block/plant/krummholz/%s_%s_tip' % (wood, i), 'y': y} for i in range(1, 4) for y in (None, 90)]),
@@ -1867,18 +1979,132 @@ def generate(rm: ResourceManager):
             ))
             rm.item_model('plant/%s_krummholz' % wood, parent='tfc:block/plant/krummholz/%s_1_tip' % wood, no_textures=True)
             block = rm.blockstate('plant/potted/%s_krummholz' % wood, model='tfc:block/plant/flowerpot/%s_krummholz' % wood)
-            rm.block_model('plant/flowerpot/%s_krummholz' % wood, {'0': 'tfc:block/wood/log/%s' % wood, '1': 'tfc:block/wood/leaves/%s' % wood}, parent='tfc:block/plant/flowerpot/template_potted_krummholz')
+            rm.block_model('plant/flowerpot/%s_krummholz' % wood, {'0': 'tfc:block/wood/log/%s' % wood, '1': 'tfc:block/wood/leaves/dense_leaves/%s' % wood}, parent='tfc:block/plant/flowerpot/template_potted_krummholz')
             block.with_lang(lang('potted %s krummholz', wood)).with_block_loot('tfc:plant/%s_krummholz' % wood, 'minecraft:flower_pot')
 
         # Leaves
-        block = rm.blockstate(('wood', 'leaves', wood), model='tfc:block/wood/leaves/%s' % wood).with_lang(lang('%s leaves', wood))
+
+        # Used for block model
+
+        if WOODS[wood].flower_model != 'random':
+            block = rm.blockstate(('wood', 'leaves', wood), model='tfc:block/wood/leaves/%s_dynamic' % wood).with_lang(lang('%s leaves', wood))
+        elif wood == 'chestnut':
+            block = blank_blockstate(rm, ('wood', 'leaves', wood), {"multipart":[{"apply":[{"model":"tfc:block/wood/leaves/chestnut_empty"}]},{"apply":[{"model":"tfc:block/wood/leaves/chestnut_dynamic_0","weight":8},{"model":"tfc:block/wood/leaves/chestnut_dynamic_1","weight":5},{"model":"tfc:block/wood/leaves/chestnut_dynamic_2","weight":5},{"model":"tfc:block/wood/leaves/chestnut_dynamic_3","weight":5},{"model":"tfc:block/wood/leaves/chestnut_dynamic_4","weight":12}]}]}).with_lang(lang('%s leaves', wood))
+
         if wood == 'palm' or wood == 'willow' or wood == 'mangrove':
             block.with_block_model({
-                'side': 'tfc:block/wood/leaves/%s' % wood,
-                'end': 'tfc:block/wood/leaves/%s_top' % wood
+                'side': 'tfc:block/wood/leaves/dense_leaves/%s' % wood,
+                'end': 'tfc:block/wood/leaves/dense_leaves/%s_top' % wood
             }, parent='tfc:block/tinted_column')
         else:
-            block.with_block_model('tfc:block/wood/leaves/%s' % wood, parent='block/leaves')
+            block.with_block_model('tfc:block/wood/leaves/dense_leaves/%s' % wood, parent='block/leaves')
+
+        # Dynamic models
+        if WOODS[wood].flower_model != 'random':
+            rm.custom_block_model('wood/leaves/%s_dynamic' % wood, 'tfc:leaves', {
+                'dense_leaves': {'parent': 'tfc:block/wood/leaves/dense_leaves/%s' % wood},
+                'sparse_leaves': {'parent': 'tfc:block/wood/leaves/sparse_leaves/%s' % wood},
+                'bare': {'parent': 'tfc:block/wood/leaves/bare/%s' % wood},
+                'blooming': {'parent': 'tfc:block/wood/leaves/blooming/%s' % wood}
+            })
+        elif wood == 'chestnut':
+            # Chestnut has random blooming models
+            for i in range(4):
+                rm.custom_block_model('wood/leaves/%s_dynamic_%s' % (wood, i), 'tfc:leaves', {
+                    'dense_leaves': {'parent': 'tfc:block/wood/leaves/dense_leaves/%s' % wood},
+                    'sparse_leaves': {'parent': 'tfc:block/wood/leaves/sparse_leaves/%s' % wood},
+                    'bare': {'parent': 'tfc:block/wood/leaves/bare/%s' % wood},
+                    'blooming': {'parent': 'tfc:block/wood/leaves/blooming/%s_%s' % (wood, i)}
+                })
+            # Include one blooming model where it just shows the normal dense leaf model
+            rm.custom_block_model('wood/leaves/%s_dynamic_%s' % (wood, 4), 'tfc:leaves', {
+                'dense_leaves': {'parent': 'tfc:block/wood/leaves/dense_leaves/%s' % wood},
+                'sparse_leaves': {'parent': 'tfc:block/wood/leaves/sparse_leaves/%s' % wood},
+                'bare': {'parent': 'tfc:block/wood/leaves/bare/%s' % wood},
+                'blooming': {'parent': 'tfc:block/wood/leaves/dense_leaves/%s' % wood}
+            })
+
+        # Dense leaves
+        if wood == 'palm' or wood == 'willow' or wood == 'mangrove':
+            rm.block_model('wood/leaves/dense_leaves/%s' % wood, {
+                'side': 'tfc:block/wood/leaves/dense_leaves/%s' % wood,
+                'end': 'tfc:block/wood/leaves/dense_leaves/%s_top' % wood
+            }, parent='tfc:block/tinted_column')
+        else:
+            rm.block_model('wood/leaves/dense_leaves/%s' % wood, 'tfc:block/wood/leaves/dense_leaves/%s' % wood, parent='block/leaves')
+
+        # Sparse leaves
+        if wood == 'palm' or wood == 'willow' or wood == 'mangrove':
+            rm.block_model('wood/leaves/sparse_leaves/%s' % wood, {
+                'side': 'tfc:block/wood/leaves/sparse_leaves/%s' % wood,
+                'end': 'tfc:block/wood/leaves/sparse_leaves/%s_top' % wood,
+                'cross': 'tfc:block/wood/leaves/bare/%s' % wood
+            }, parent='tfc:block/sparse_leaves_column')
+        else:
+            rm.block_model('wood/leaves/sparse_leaves/%s' % wood, textures={
+                'leaves': 'tfc:block/wood/leaves/sparse_leaves/%s' % wood,
+                'cross': 'tfc:block/wood/leaves/bare/%s' % wood
+            }, parent='tfc:block/sparse_leaves')
+
+        # Bare - No tint, cross model
+        if wood == 'palm':
+            rm.block_model('wood/leaves/bare/%s' % wood, {'all': 'tfc:block/wood/leaves/bare/%s' % wood}, parent='block/cube_all')
+        else:
+            rm.block_model('wood/leaves/bare/%s' % wood, {'cross': 'tfc:block/wood/leaves/bare/%s' % wood}, parent='block/cross')
+
+        # Blooming -
+        if WOODS[wood].flower_model == 'bare':
+            # No tint, no leaves, branches below
+            rm.block_model('wood/leaves/blooming/%s' % wood, textures={
+                'leaves': 'tfc:block/wood/leaves/blooming/%s' % wood,
+                'cross': 'tfc:block/wood/leaves/bare/%s' % wood
+            }, parent='tfc:block/blooming_branches')
+        elif WOODS[wood].flower_model == 'sparse':
+            # Tinted sparse leaves, flowers over
+            if wood == 'palm' or wood == 'willow' or wood == 'mangrove':
+                rm.block_model('wood/leaves/blooming/%s' % wood, textures={
+                    'side': 'tfc:block/wood/leaves/sparse_leaves/%s' % wood,
+                    'end': 'tfc:block/wood/leaves/sparse_leaves/%s_top' % wood,
+                    'overlay': 'tfc:block/wood/leaves/blooming/%s' % wood
+                }, parent='tfc:block/blooming_leaves_column')
+            else:
+                rm.block_model('wood/leaves/blooming/%s' % wood, textures={
+                    'leaves': 'tfc:block/wood/leaves/sparse_leaves/%s' % wood,
+                    'overlay': 'tfc:block/wood/leaves/blooming/%s' % wood
+                }, parent='tfc:block/blooming_leaves')
+        elif WOODS[wood].flower_model == 'leaves':
+            # Tinted leaves, flowers over
+            if wood == 'palm' or wood == 'willow' or wood == 'mangrove':
+                rm.block_model('wood/leaves/blooming/%s' % wood, textures={
+                    'side': 'tfc:block/wood/leaves/dense_leaves/%s' % wood,
+                    'end': 'tfc:block/wood/leaves/dense_leaves/%s_top' % wood,
+                    'overlay': 'tfc:block/wood/leaves/blooming/%s' % wood
+                }, parent='tfc:block/blooming_leaves_column')
+            else:
+                rm.block_model('wood/leaves/blooming/%s' % wood, textures={
+                    'leaves': 'tfc:block/wood/leaves/dense_leaves/%s' % wood,
+                    'overlay': 'tfc:block/wood/leaves/blooming/%s' % wood
+                }, parent='tfc:block/blooming_leaves')
+        elif WOODS[wood].flower_model == 'cones':
+            # Tinted leaves, flowers as cross under
+            if wood == 'palm' or wood == 'willow' or wood == 'mangrove':
+                rm.block_model('wood/leaves/blooming/%s' % wood, {
+                    'side': 'tfc:block/wood/leaves/dense_leaves/%s' % wood,
+                    'end': 'tfc:block/wood/leaves/dense_leaves/%s_top' % wood,
+                    'cross': 'tfc:block/wood/leaves/blooming/%s' % wood
+                }, parent='tfc:block/sparse_leaves_column')
+            else:
+                rm.block_model('wood/leaves/blooming/%s' % wood, textures={
+                    'leaves': 'tfc:block/wood/leaves/dense_leaves/%s' % wood,
+                    'cross': 'tfc:block/wood/leaves/blooming/%s' % wood
+                }, parent='tfc:block/sparse_leaves')
+        elif wood == 'chestnut':
+            for i in range(4):
+                rm.block_model('wood/leaves/blooming/%s_%s' % (wood, i), textures={
+                    'leaves': 'tfc:block/wood/leaves/dense_leaves/%s' % wood,
+                    'overlay': 'tfc:block/wood/leaves/blooming/%s_%s' % (wood, i)
+                }, parent='tfc:block/side_blooming_leaves')
+        
         block.with_item_model()
 
         block.with_block_loot(
@@ -1978,6 +2204,9 @@ def generate(rm: ResourceManager):
                 rm.block_model(f'wood/bookshelf/{wood}_{occupancy}_{slot}', {
                     'texture': f'tfc:block/wood/bookshelf/{wood}_{occupancy}'
                 }, parent=f'minecraft:block/chiseled_bookshelf_{occupancy}_slot_{slot}')
+
+        # Crate
+        block = rm.blockstate(('wood', 'crate', wood)).with_block_model().with_lang(lang('%s crate', wood)).with_block_loot('tfc:wood/crate/%s' % wood).with_item_model()
 
         # Workbench
         block = rm.blockstate(('wood', 'workbench', wood)).with_block_model(parent='minecraft:block/cube', textures={
@@ -2097,16 +2326,18 @@ def generate(rm: ResourceManager):
 
         faces = (('up', 0), ('east', 0), ('west', 180), ('south', 90), ('north', 270))
         seals = (('true', 'barrel_sealed'), ('false', 'barrel'))
-        racks = (('true', '_rack'), ('false', ''))
-        block = rm.blockstate(('wood', 'barrel', wood), variants=dict((
-            'facing=%s,rack=%s,sealed=%s' % (face, rack, is_seal), {'model': 'tfc:block/wood/%s/%s%s%s' % (seal_type, wood, '_side' if face != 'up' else '', suffix if face != 'up' else ''), 'y': yrot if yrot != 0 else None}
-        ) for face, yrot in faces for rack, suffix in racks for is_seal, seal_type in seals))
+        block = rm.blockstate_multipart(
+            ('wood', 'barrel', wood),
+            *[
+                ({'facing': face, 'sealed': is_seal}, {'model': 'tfc:block/wood/%s/%s%s' % (seal_type, wood, '_side' if face != 'up' else ''), 'y': yrot if yrot != 0 else None})
+                for face, yrot in faces for is_seal, seal_type in seals
+            ],
+            ({'facing': 'north|east|south|west', 'rack': 'true'}, {'model': 'tfc:block/barrel_rack'})
+        )
 
         rm.item_model(('wood', 'barrel', wood), no_textures=True, parent='tfc:block/wood/barrel/%s' % wood, overrides=[override('tfc:block/wood/barrel_sealed/%s' % wood, 'tfc:sealed')])
         block.with_block_model(textures, 'tfc:block/barrel')
         rm.block_model(('wood', 'barrel', wood + '_side'), textures, 'tfc:block/barrel_side')
-        rm.block_model(('wood', 'barrel', wood + '_side_rack'), textures, 'tfc:block/barrel_side_rack')
-        rm.block_model(('wood', 'barrel_sealed', wood + '_side_rack'), textures, 'tfc:block/barrel_side_sealed_rack')
         rm.block_model(('wood', 'barrel_sealed', wood), textures, 'tfc:block/barrel_sealed')
         rm.block_model(('wood', 'barrel_sealed', wood + '_side'), textures, 'tfc:block/barrel_side_sealed')
         block.with_lang(lang('%s barrel', wood))
@@ -2353,6 +2584,18 @@ def generate(rm: ResourceManager):
     block.with_lang(lang('precision clock')).with_block_loot('tfc:calendar_clock')
     rm.item_model('calendar_clock')
 
+    for color in COLORS:
+        block = rm.blockstate('buoy/%s' % color).with_block_model({'texture': 'tfc:block/buoy/%s' % color, 'particle': 'tfc:block/buoy/%s' % color}, parent='tfc:block/buoy')
+        block.with_lang(lang('%s buoy', color)).with_block_loot('tfc:buoy/%s' % color).with_item_model()
+
+    trap_models = {'open': 'tfc:block/lobster_trap', 'baited': 'tfc:block/lobster_trap_bait', 'closed': 'tfc:block/lobster_trap_closed'}
+    rm.blockstate('lobster_trap', variants=dict(
+        ('facing=%s,trap=%s' % (facing, trap), {'model': model, 'y': rot} if rot else {'model': model})
+        for facing, rot in (('north', 0), ('east', 90), ('south', 180), ('west', 270))
+        for trap, model in trap_models.items()
+    ), use_default_model=False).with_lang(lang('lobster trap')).with_block_loot('tfc:lobster_trap')
+    rm.item_model('lobster_trap', parent='tfc:block/lobster_trap', no_textures=True)
+
     # Candles
     for color in [None, *COLORS]:
         namespace = 'tfc:candle' + ('/' + color if color else '')
@@ -2451,6 +2694,16 @@ def generate(rm: ResourceManager):
     rm.custom_block_model('ingot_pile', 'tfc:ingot_pile', {})
     rm.custom_block_model('double_ingot_pile', 'tfc:double_ingot_pile', {})
 
+    rm.blockstate('creative_motor', variants={
+        'axis=x': {'model': 'tfc:block/creative_motor', 'y' : 270},
+        'axis=z': {'model': 'tfc:block/creative_motor', 'y': 180},
+        'axis=y': {'model': 'tfc:block/creative_motor', 'y': 180, 'x': 90},
+    }).with_lang(lang('Creative Motor'))
+    rm.item_model('creative_motor', parent='tfc:block/creative_motor', no_textures=True)
+
+    block = rm.blockstate('power_loom', variants=four_rotations('tfc:block/power_loom', (270, 180, None, 90)))
+    block.with_lang(lang('power loom')).with_item_model().with_block_loot('tfc:power_loom')
+
     for fluid in SIMPLE_FLUIDS:
         water_based_fluid(rm, fluid)
 
@@ -2485,7 +2738,10 @@ def generate(rm: ResourceManager):
         atlases.palette(
             key='trims/color_palettes/trim_palette',
             textures=['tfc:item/%s_trim' % section for section in TFC_ARMOR_SECTIONS],
-            permutations=dict((mat + '_tfc', 'tfc:color_palettes/trims/%s' % mat) for mat in TRIM_MATERIALS)
+            permutations={
+                **{mat + '_tfc': f'tfc:color_palettes/trims/{mat}' for mat in TRIM_MATERIALS},
+                **{mat: f'minecraft:trims/color_palettes/{mat}' for mat in VANILLA_TRIM_MATERIALS},
+            }
         ),
         atlases.directory('entity/bell')
     )
@@ -2501,6 +2757,8 @@ def generate(rm: ResourceManager):
         mold_model(rm, mold_item_location, pattern)
     for but in BUTTERFLIES:
         particle(rm, but, ['tfc:butterfly/' + but + '_' + str(i) for i in range(1, 5)])
+    for moth in MOTHS:
+        particle(rm, moth, ['tfc:moth/' + moth + '_' + str(i) for i in range(1, 5)])
 
 
 def particle(rm: ResourceManager, name: str, textures: List[str]):
@@ -2642,6 +2900,16 @@ def mold_model(rm: ResourceManager, mold_item_location: str, pattern: str):
         }
     )
 
+def blank_blockstate(self, name_parts: ResourceIdentifier, text: Json) -> BlockContext:
+    """
+    Creates a blockstate file
+    :param name_parts: the resource location, including path elements.
+    :param text: the contents of the file
+    """
+    res = utils.resource_location(self.domain, name_parts)
+    self.write(('assets', res.domain, 'blockstates', res.path), text)
+    return BlockContext(self, res)
+
 def door_blockstate(base: str) -> JsonObject:
     left = base + '_bottom_left'
     left_open = base + '_bottom_left_open'
@@ -2699,4 +2967,3 @@ def when_sheared(item: str):
 
 def override(model: str, name: str, value: float = 1.0):
     return {'predicate': {name: value}, 'model': model}
-

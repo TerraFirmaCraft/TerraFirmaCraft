@@ -12,6 +12,7 @@
   "carvers": {
     "air": [
       "tfc:cave",
+      "tfc:deep_cave",
       "tfc:canyon"
     ],
     "liquid": []
@@ -24,6 +25,7 @@
     "#tfc:in_biome/surface_structures",
     "#tfc:in_biome/strongholds",
     "#tfc:in_biome/veins",
+    "#tfc:in_biome/veins/river",
     "#tfc:in_biome/underground_decoration",
     "#tfc:in_biome/large_features/lake",
     "#tfc:in_biome/surface_decoration/lake",
@@ -44,7 +46,19 @@
         "maxCount": 4
       },
       {
+        "type": "tfc:lake_trout",
+        "weight": 10,
+        "minCount": 2,
+        "maxCount": 4
+      },
+      {
         "type": "tfc:largemouth_bass",
+        "weight": 10,
+        "minCount": 2,
+        "maxCount": 4
+      },
+      {
+        "type": "tfc:rainbow_trout",
         "weight": 10,
         "minCount": 2,
         "maxCount": 4
@@ -57,6 +71,60 @@
       },
       {
         "type": "tfc:smallmouth_bass",
+        "weight": 10,
+        "minCount": 2,
+        "maxCount": 4
+      },
+      {
+        "type": "tfc:arctic_char",
+        "weight": 10,
+        "minCount": 2,
+        "maxCount": 4
+      },
+      {
+        "type": "tfc:burbot",
+        "weight": 10,
+        "minCount": 2,
+        "maxCount": 4
+      },
+      {
+        "type": "tfc:muksun",
+        "weight": 10,
+        "minCount": 2,
+        "maxCount": 4
+      },
+      {
+        "type": "tfc:northern_pike",
+        "weight": 10,
+        "minCount": 2,
+        "maxCount": 4
+      },
+      {
+        "type": "tfc:spotted_gudgeon",
+        "weight": 10,
+        "minCount": 2,
+        "maxCount": 4
+      },
+      {
+        "type": "tfc:tilapia",
+        "weight": 10,
+        "minCount": 2,
+        "maxCount": 4
+      },
+      {
+        "type": "tfc:peacock_bass",
+        "weight": 10,
+        "minCount": 2,
+        "maxCount": 4
+      },
+      {
+        "type": "tfc:pacu",
+        "weight": 10,
+        "minCount": 2,
+        "maxCount": 4
+      },
+      {
+        "type": "tfc:red_piranha",
         "weight": 10,
         "minCount": 2,
         "maxCount": 4
@@ -108,10 +176,18 @@
         "maxCount": 4
       }
     ],
+    "ambient": [
+      {
+        "type": "minecraft:bat",
+        "weight": 10,
+        "minCount": 8,
+        "maxCount": 8
+      }
+    ],
     "creature": [
       {
         "type": "tfc:crocodile",
-        "weight": 20,
+        "weight": 10,
         "minCount": 1,
         "maxCount": 1
       },
@@ -202,6 +278,18 @@
       {
         "type": "tfc:sabertooth",
         "weight": 2,
+        "minCount": 1,
+        "maxCount": 1
+      },
+      {
+        "type": "tfc:cougar",
+        "weight": 2,
+        "minCount": 1,
+        "maxCount": 1
+      },
+      {
+        "type": "tfc:panther",
+        "weight": 1,
         "minCount": 1,
         "maxCount": 1
       },
@@ -332,6 +420,18 @@
         "maxCount": 3
       },
       {
+        "type": "tfc:dromedary_camel",
+        "weight": 1,
+        "minCount": 1,
+        "maxCount": 3
+      },
+      {
+        "type": "tfc:bactrian_camel",
+        "weight": 1,
+        "minCount": 1,
+        "maxCount": 3
+      },
+      {
         "type": "tfc:ocelot",
         "weight": 1,
         "minCount": 1,
@@ -342,6 +442,18 @@
         "weight": 1,
         "minCount": 2,
         "maxCount": 4
+      },
+      {
+        "type": "tfc:armadillo",
+        "weight": 1,
+        "minCount": 2,
+        "maxCount": 3
+      },
+      {
+        "type": "tfc:pond_turtle",
+        "weight": 1,
+        "minCount": 1,
+        "maxCount": 3
       }
     ]
   },

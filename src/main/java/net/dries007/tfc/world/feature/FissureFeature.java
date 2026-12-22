@@ -35,6 +35,12 @@ public class FissureFeature extends Feature<FissureConfig>
             final int pieceDepth = 1 + random.nextInt(maxPieceLength);
             for (int dy = 1; dy <= pieceDepth; dy++)
             {
+                // Cut off before running into rivers
+                if (level.getBlockState(mutablePos.setWithOffset(topPos, 0, -dy - 2, 0)).isEmpty())
+                {
+                    return;
+                }
+
                 level.setBlock(mutablePos.setWithOffset(topPos, 0, -dy, 0), insideState, 2);
                 level.setBlock(mutablePos.setWithOffset(topPos, -1, -dy, 0), wallState, 2);
                 level.setBlock(mutablePos.setWithOffset(topPos, 1, -dy, 0), wallState, 2);
@@ -146,7 +152,7 @@ public class FissureFeature extends Feature<FissureConfig>
         {
             mutablePos.setWithOffset(pos, rand.nextInt(config.radius()) - rand.nextInt(config.radius()), 0, rand.nextInt(config.radius()) - rand.nextInt(config.radius()));
             mutablePos.setY(level.getHeight(Heightmap.Types.WORLD_SURFACE_WG, mutablePos.getX(), mutablePos.getZ()));
-            FissureFeature.placeFissure(level, pos, mutablePos.immutable(), mutablePos, rand, config.fluidState(), insideState, config.minPieces(), config.maxPieces(), config.maxPieceLength(), minDepth, config.radius(), config.decoration().orElse(null));
+            FissureFeature.placeFissure(level, mutablePos.immutable(), pos, mutablePos, rand, config.fluidState(), insideState, config.minPieces(), config.maxPieces(), config.maxPieceLength(), minDepth, config.radius(), config.decoration().orElse(null));
         }
         return true;
     }

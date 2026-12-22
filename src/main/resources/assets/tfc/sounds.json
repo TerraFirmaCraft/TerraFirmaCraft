@@ -774,8 +774,8 @@
     "subtitle": "subtitles.entity.tfc.bluegill.ambient",
     "sounds": [
       {
-        "name": "minecraft:mob/dolphin/splash1",
-        "volume": 0.9
+        "name": "minecraft:entity.turtle.swim",
+        "type": "event"
       }
     ]
   },
@@ -838,8 +838,8 @@
     "subtitle": "subtitles.entity.tfc.crappie.ambient",
     "sounds": [
       {
-        "name": "minecraft:mob/dolphin/splash1",
-        "volume": 0.9
+        "name": "minecraft:entity.turtle.swim",
+        "type": "event"
       }
     ]
   },
@@ -902,8 +902,8 @@
     "subtitle": "subtitles.entity.tfc.largemouth_bass.ambient",
     "sounds": [
       {
-        "name": "minecraft:mob/dolphin/splash1",
-        "volume": 0.9
+        "name": "minecraft:entity.turtle.swim",
+        "type": "event"
       }
     ]
   },
@@ -966,8 +966,8 @@
     "subtitle": "subtitles.entity.tfc.smallmouth_bass.ambient",
     "sounds": [
       {
-        "name": "minecraft:mob/dolphin/splash1",
-        "volume": 0.9
+        "name": "minecraft:entity.turtle.swim",
+        "type": "event"
       }
     ]
   },
@@ -1030,8 +1030,8 @@
     "subtitle": "subtitles.entity.tfc.rainbow_trout.ambient",
     "sounds": [
       {
-        "name": "minecraft:mob/dolphin/splash1",
-        "volume": 0.9
+        "name": "minecraft:entity.turtle.swim",
+        "type": "event"
       }
     ]
   },
@@ -1094,8 +1094,8 @@
     "subtitle": "subtitles.entity.tfc.lake_trout.ambient",
     "sounds": [
       {
-        "name": "minecraft:mob/dolphin/splash1",
-        "volume": 0.9
+        "name": "minecraft:entity.turtle.swim",
+        "type": "event"
       }
     ]
   },
@@ -1154,13 +1154,594 @@
       }
     ]
   },
+  "entity.arctic_char.ambient": {
+    "subtitle": "subtitles.entity.tfc.arctic_char.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity.turtle.swim",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.arctic_char.hurt": {
+    "subtitle": "subtitles.entity.tfc.arctic_char.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity/fish/hurt1"
+      },
+      {
+        "name": "minecraft:entity/fish/hurt2"
+      },
+      {
+        "name": "minecraft:entity/fish/hurt3"
+      },
+      {
+        "name": "minecraft:entity/fish/hurt4"
+      }
+    ]
+  },
+  "entity.arctic_char.death": {
+    "subtitle": "subtitles.entity.tfc.arctic_char.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity/fish/hurt1"
+      },
+      {
+        "name": "minecraft:entity/fish/hurt2"
+      },
+      {
+        "name": "minecraft:entity/fish/hurt3"
+      },
+      {
+        "name": "minecraft:entity/fish/hurt4"
+      }
+    ]
+  },
+  "entity.arctic_char.flop": {
+    "subtitle": "subtitles.entity.tfc.arctic_char.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity/fish/flop1",
+        "volume": 0.3
+      },
+      {
+        "name": "minecraft:entity/fish/flop2",
+        "volume": 0.3
+      },
+      {
+        "name": "minecraft:entity/fish/flop3",
+        "volume": 0.3
+      },
+      {
+        "name": "minecraft:entity/fish/flop4",
+        "volume": 0.3
+      }
+    ]
+  },
+
+  "entity.burbot.ambient": {
+    "subtitle": "subtitles.entity.tfc.burbot.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity.turtle.swim",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.burbot.hurt": {
+    "subtitle": "subtitles.entity.tfc.burbot.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity/fish/hurt1"
+      },
+      {
+        "name": "minecraft:entity/fish/hurt2"
+      },
+      {
+        "name": "minecraft:entity/fish/hurt3"
+      },
+      {
+        "name": "minecraft:entity/fish/hurt4"
+      }
+    ]
+  },
+  "entity.burbot.death": {
+    "subtitle": "subtitles.entity.tfc.burbot.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity/fish/hurt1"
+      },
+      {
+        "name": "minecraft:entity/fish/hurt2"
+      },
+      {
+        "name": "minecraft:entity/fish/hurt3"
+      },
+      {
+        "name": "minecraft:entity/fish/hurt4"
+      }
+    ]
+  },
+  "entity.burbot.flop": {
+    "subtitle": "subtitles.entity.tfc.burbot.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity/fish/flop1",
+        "volume": 0.3
+      },
+      {
+        "name": "minecraft:entity/fish/flop2",
+        "volume": 0.3
+      },
+      {
+        "name": "minecraft:entity/fish/flop3",
+        "volume": 0.3
+      },
+      {
+        "name": "minecraft:entity/fish/flop4",
+        "volume": 0.3
+      }
+    ]
+  },
+
+  "entity.muksun.ambient": {
+    "subtitle": "subtitles.entity.tfc.muksun.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity.turtle.swim",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.muksun.hurt": {
+    "subtitle": "subtitles.entity.tfc.muksun.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity/fish/hurt1"
+      },
+      {
+        "name": "minecraft:entity/fish/hurt2"
+      },
+      {
+        "name": "minecraft:entity/fish/hurt3"
+      },
+      {
+        "name": "minecraft:entity/fish/hurt4"
+      }
+    ]
+  },
+  "entity.muksun.death": {
+    "subtitle": "subtitles.entity.tfc.muksun.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity/fish/hurt1"
+      },
+      {
+        "name": "minecraft:entity/fish/hurt2"
+      },
+      {
+        "name": "minecraft:entity/fish/hurt3"
+      },
+      {
+        "name": "minecraft:entity/fish/hurt4"
+      }
+    ]
+  },
+  "entity.muksun.flop": {
+    "subtitle": "subtitles.entity.tfc.muksun.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity/fish/flop1",
+        "volume": 0.3
+      },
+      {
+        "name": "minecraft:entity/fish/flop2",
+        "volume": 0.3
+      },
+      {
+        "name": "minecraft:entity/fish/flop3",
+        "volume": 0.3
+      },
+      {
+        "name": "minecraft:entity/fish/flop4",
+        "volume": 0.3
+      }
+    ]
+  },
+
+  "entity.northern_pike.ambient": {
+    "subtitle": "subtitles.entity.tfc.northern_pike.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity.turtle.swim",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.northern_pike.hurt": {
+    "subtitle": "subtitles.entity.tfc.northern_pike.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity/fish/hurt1"
+      },
+      {
+        "name": "minecraft:entity/fish/hurt2"
+      },
+      {
+        "name": "minecraft:entity/fish/hurt3"
+      },
+      {
+        "name": "minecraft:entity/fish/hurt4"
+      }
+    ]
+  },
+  "entity.northern_pike.death": {
+    "subtitle": "subtitles.entity.tfc.northern_pike.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity/fish/hurt1"
+      },
+      {
+        "name": "minecraft:entity/fish/hurt2"
+      },
+      {
+        "name": "minecraft:entity/fish/hurt3"
+      },
+      {
+        "name": "minecraft:entity/fish/hurt4"
+      }
+    ]
+  },
+  "entity.northern_pike.flop": {
+    "subtitle": "subtitles.entity.tfc.northern_pike.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity/fish/flop1",
+        "volume": 0.3
+      },
+      {
+        "name": "minecraft:entity/fish/flop2",
+        "volume": 0.3
+      },
+      {
+        "name": "minecraft:entity/fish/flop3",
+        "volume": 0.3
+      },
+      {
+        "name": "minecraft:entity/fish/flop4",
+        "volume": 0.3
+      }
+    ]
+  },
+
+  "entity.pacu.ambient": {
+    "subtitle": "subtitles.entity.tfc.pacu.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity.turtle.swim",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.pacu.hurt": {
+    "subtitle": "subtitles.entity.tfc.pacu.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity/fish/hurt1"
+      },
+      {
+        "name": "minecraft:entity/fish/hurt2"
+      },
+      {
+        "name": "minecraft:entity/fish/hurt3"
+      },
+      {
+        "name": "minecraft:entity/fish/hurt4"
+      }
+    ]
+  },
+  "entity.pacu.death": {
+    "subtitle": "subtitles.entity.tfc.pacu.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity/fish/hurt1"
+      },
+      {
+        "name": "minecraft:entity/fish/hurt2"
+      },
+      {
+        "name": "minecraft:entity/fish/hurt3"
+      },
+      {
+        "name": "minecraft:entity/fish/hurt4"
+      }
+    ]
+  },
+  "entity.pacu.flop": {
+    "subtitle": "subtitles.entity.tfc.pacu.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity/fish/flop1",
+        "volume": 0.3
+      },
+      {
+        "name": "minecraft:entity/fish/flop2",
+        "volume": 0.3
+      },
+      {
+        "name": "minecraft:entity/fish/flop3",
+        "volume": 0.3
+      },
+      {
+        "name": "minecraft:entity/fish/flop4",
+        "volume": 0.3
+      }
+    ]
+  },
+
+  "entity.peacock_bass.ambient": {
+    "subtitle": "subtitles.entity.tfc.peacock_bass.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity.turtle.swim",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.peacock_bass.hurt": {
+    "subtitle": "subtitles.entity.tfc.peacock_bass.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity/fish/hurt1"
+      },
+      {
+        "name": "minecraft:entity/fish/hurt2"
+      },
+      {
+        "name": "minecraft:entity/fish/hurt3"
+      },
+      {
+        "name": "minecraft:entity/fish/hurt4"
+      }
+    ]
+  },
+  "entity.peacock_bass.death": {
+    "subtitle": "subtitles.entity.tfc.peacock_bass.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity/fish/hurt1"
+      },
+      {
+        "name": "minecraft:entity/fish/hurt2"
+      },
+      {
+        "name": "minecraft:entity/fish/hurt3"
+      },
+      {
+        "name": "minecraft:entity/fish/hurt4"
+      }
+    ]
+  },
+  "entity.peacock_bass.flop": {
+    "subtitle": "subtitles.entity.tfc.peacock_bass.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity/fish/flop1",
+        "volume": 0.3
+      },
+      {
+        "name": "minecraft:entity/fish/flop2",
+        "volume": 0.3
+      },
+      {
+        "name": "minecraft:entity/fish/flop3",
+        "volume": 0.3
+      },
+      {
+        "name": "minecraft:entity/fish/flop4",
+        "volume": 0.3
+      }
+    ]
+  },
+  "entity.red_piranha.ambient": {
+    "subtitle": "subtitles.entity.tfc.red_piranha.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity.turtle.swim",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.red_piranha.hurt": {
+    "subtitle": "subtitles.entity.tfc.red_piranha.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity/fish/hurt1"
+      },
+      {
+        "name": "minecraft:entity/fish/hurt2"
+      },
+      {
+        "name": "minecraft:entity/fish/hurt3"
+      },
+      {
+        "name": "minecraft:entity/fish/hurt4"
+      }
+    ]
+  },
+  "entity.red_piranha.death": {
+    "subtitle": "subtitles.entity.tfc.red_piranha.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity/fish/hurt1"
+      },
+      {
+        "name": "minecraft:entity/fish/hurt2"
+      },
+      {
+        "name": "minecraft:entity/fish/hurt3"
+      },
+      {
+        "name": "minecraft:entity/fish/hurt4"
+      }
+    ]
+  },
+  "entity.red_piranha.flop": {
+    "subtitle": "subtitles.entity.tfc.red_piranha.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity/fish/flop1",
+        "volume": 0.3
+      },
+      {
+        "name": "minecraft:entity/fish/flop2",
+        "volume": 0.3
+      },
+      {
+        "name": "minecraft:entity/fish/flop3",
+        "volume": 0.3
+      },
+      {
+        "name": "minecraft:entity/fish/flop4",
+        "volume": 0.3
+      }
+    ]
+  },
+  "entity.spotted_gudgeon.ambient": {
+    "subtitle": "subtitles.entity.tfc.spotted_gudgeon.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity.turtle.swim",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.spotted_gudgeon.hurt": {
+    "subtitle": "subtitles.entity.tfc.spotted_gudgeon.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity/fish/hurt1"
+      },
+      {
+        "name": "minecraft:entity/fish/hurt2"
+      },
+      {
+        "name": "minecraft:entity/fish/hurt3"
+      },
+      {
+        "name": "minecraft:entity/fish/hurt4"
+      }
+    ]
+  },
+  "entity.spotted_gudgeon.death": {
+    "subtitle": "subtitles.entity.tfc.spotted_gudgeon.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity/fish/hurt1"
+      },
+      {
+        "name": "minecraft:entity/fish/hurt2"
+      },
+      {
+        "name": "minecraft:entity/fish/hurt3"
+      },
+      {
+        "name": "minecraft:entity/fish/hurt4"
+      }
+    ]
+  },
+  "entity.spotted_gudgeon.flop": {
+    "subtitle": "subtitles.entity.tfc.spotted_gudgeon.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity/fish/flop1",
+        "volume": 0.3
+      },
+      {
+        "name": "minecraft:entity/fish/flop2",
+        "volume": 0.3
+      },
+      {
+        "name": "minecraft:entity/fish/flop3",
+        "volume": 0.3
+      },
+      {
+        "name": "minecraft:entity/fish/flop4",
+        "volume": 0.3
+      }
+    ]
+  },
+  "entity.tilapia.ambient": {
+    "subtitle": "subtitles.entity.tfc.tilapia.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity.turtle.swim",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.tilapia.hurt": {
+    "subtitle": "subtitles.entity.tfc.tilapia.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity/fish/hurt1"
+      },
+      {
+        "name": "minecraft:entity/fish/hurt2"
+      },
+      {
+        "name": "minecraft:entity/fish/hurt3"
+      },
+      {
+        "name": "minecraft:entity/fish/hurt4"
+      }
+    ]
+  },
+  "entity.tilapia.death": {
+    "subtitle": "subtitles.entity.tfc.tilapia.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity/fish/hurt1"
+      },
+      {
+        "name": "minecraft:entity/fish/hurt2"
+      },
+      {
+        "name": "minecraft:entity/fish/hurt3"
+      },
+      {
+        "name": "minecraft:entity/fish/hurt4"
+      }
+    ]
+  },
+  "entity.tilapia.flop": {
+    "subtitle": "subtitles.entity.tfc.tilapia.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity/fish/flop1",
+        "volume": 0.3
+      },
+      {
+        "name": "minecraft:entity/fish/flop2",
+        "volume": 0.3
+      },
+      {
+        "name": "minecraft:entity/fish/flop3",
+        "volume": 0.3
+      },
+      {
+        "name": "minecraft:entity/fish/flop4",
+        "volume": 0.3
+      }
+    ]
+  },
 
   "entity.jellyfish.ambient": {
     "subtitle": "subtitles.entity.tfc.jellyfish.ambient",
     "sounds": [
       {
-        "name": "minecraft:mob/dolphin/splash1",
-        "volume": 0.9
+        "name": "minecraft:entity.turtle.swim",
+        "type": "event"
       }
     ]
   },
@@ -1223,8 +1804,8 @@
     "subtitle": "subtitles.entity.tfc.manatee.ambient",
     "sounds": [
       {
-        "name": "minecraft:mob/dolphin/splash1",
-        "volume": 0.9
+        "name": "minecraft:entity.turtle.swim",
+        "type": "event"
       }
     ]
   },
@@ -1816,22 +2397,21 @@
       "tfc:entity/penguin/death1"
     ]
   },
-  
+
   "entity.seal.ambient": {
     "subtitle": "subtitles.entity.tfc.seal.ambient",
     "sounds": [
-      {
-        "name": "minecraft:entity.wolf.ambient",
-        "type": "event"
-      }
+      "tfc:entity/seal/ambient0",
+      "tfc:entity/seal/ambient1"
     ]
   },
   "entity.seal.hurt": {
     "subtitle": "subtitles.entity.tfc.seal.hurt",
     "sounds": [
       {
-        "name": "minecraft:entity.wolf.hurt",
-        "type": "event"
+        "name": "minecraft:entity.seal.ambient",
+        "type": "event",
+        "pitch": 1.5
       }
     ]
   },
@@ -1849,8 +2429,9 @@
     "subtitle": "subtitles.entity.tfc.seal.death",
     "sounds": [
       {
-        "name": "minecraft:entity.wolf.death",
-        "type": "event"
+        "name": "minecraft:entity.seal.ambient",
+        "type": "event",
+        "pitch": 0.7
       }
     ]
   },
@@ -2177,6 +2758,66 @@
     "subtitle": "subtitles.item.tfc.cool",
     "sounds": [
       "minecraft:random/fizz"
+    ]
+  },
+  "item.glassworking": {
+    "subtitle": "subtitles.item.tfc.glassworking",
+    "sounds": [
+      {
+        "name": "minecraft:block.anvil.use",
+        "type": "event"
+      }
+    ]
+  },
+  "item.glassworking.blow": {
+    "subtitle": "subtitles.item.tfc.glassworking.blow",
+    "sounds": [
+      "tfc:block/bellows/blow1"
+    ]
+  },
+  "item.glassworking.roll": {
+    "subtitle": "subtitles.item.tfc.glassworking.roll",
+    "sounds": [
+      {
+        "name": "minecraft:block.wool.hit",
+        "type": "event"
+      }
+    ]
+  },
+  "item.glassworking.stretch": {
+    "subtitle": "subtitles.item.tfc.glassworking.stretch",
+    "sounds": [
+      {
+        "name": "minecraft:block.honey_block.slide",
+        "type": "event"
+      }
+    ]
+  },
+  "item.glassworking.pinch": {
+    "subtitle": "subtitles.item.tfc.glassworking.pinch",
+    "sounds": [
+      {
+        "name": "minecraft:entity.sheep.shear",
+        "type": "event"
+      }
+    ]
+  },
+  "item.glassworking.flatten": {
+    "subtitle": "subtitles.item.tfc.glassworking.flatten",
+    "sounds": [
+      {
+        "name": "minecraft:block.wood.hit",
+        "type": "event"
+      }
+    ]
+  },
+  "item.glassworking.saw": {
+    "subtitle": "subtitles.item.tfc.glassworking.saw",
+    "sounds": [
+      {
+        "name": "minecraft:block.grindstone.use",
+        "type": "event"
+      }
     ]
   },
   "entity.rooster.cry": {

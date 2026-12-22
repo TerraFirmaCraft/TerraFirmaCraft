@@ -12,6 +12,7 @@
   "carvers": {
     "air": [
       "tfc:cave",
+      "tfc:deep_cave",
       "tfc:canyon"
     ],
     "liquid": []
@@ -30,10 +31,154 @@
     "#tfc:in_biome/top_layer_modification"
   ],
   "spawners": {
+    "water_ambient": [
+      {
+        "type": "tfc:bluegill",
+        "weight": 10,
+        "minCount": 2,
+        "maxCount": 4
+      },
+      {
+        "type": "tfc:crappie",
+        "weight": 10,
+        "minCount": 2,
+        "maxCount": 4
+      },
+      {
+        "type": "tfc:lake_trout",
+        "weight": 10,
+        "minCount": 2,
+        "maxCount": 4
+      },
+      {
+        "type": "tfc:largemouth_bass",
+        "weight": 10,
+        "minCount": 2,
+        "maxCount": 4
+      },
+      {
+        "type": "tfc:rainbow_trout",
+        "weight": 10,
+        "minCount": 2,
+        "maxCount": 4
+      },
+      {
+        "type": "tfc:salmon",
+        "weight": 10,
+        "minCount": 2,
+        "maxCount": 4
+      },
+      {
+        "type": "tfc:smallmouth_bass",
+        "weight": 10,
+        "minCount": 2,
+        "maxCount": 4
+      },
+      {
+        "type": "tfc:arctic_char",
+        "weight": 10,
+        "minCount": 2,
+        "maxCount": 4
+      },
+      {
+        "type": "tfc:burbot",
+        "weight": 10,
+        "minCount": 2,
+        "maxCount": 4
+      },
+      {
+        "type": "tfc:muksun",
+        "weight": 10,
+        "minCount": 2,
+        "maxCount": 4
+      },
+      {
+        "type": "tfc:northern_pike",
+        "weight": 10,
+        "minCount": 2,
+        "maxCount": 4
+      },
+      {
+        "type": "tfc:spotted_gudgeon",
+        "weight": 10,
+        "minCount": 2,
+        "maxCount": 4
+      },
+      {
+        "type": "tfc:tilapia",
+        "weight": 10,
+        "minCount": 2,
+        "maxCount": 4
+      },
+      {
+        "type": "tfc:peacock_bass",
+        "weight": 10,
+        "minCount": 2,
+        "maxCount": 4
+      },
+      {
+        "type": "tfc:pacu",
+        "weight": 10,
+        "minCount": 2,
+        "maxCount": 4
+      },
+      {
+        "type": "tfc:red_piranha",
+        "weight": 10,
+        "minCount": 2,
+        "maxCount": 4
+      },
+      {
+        "type": "tfc:crayfish",
+        "weight": 5,
+        "minCount": 1,
+        "maxCount": 4
+      }
+    ],
+    "monster": [
+      {
+        "type": "minecraft:spider",
+        "weight": 100,
+        "minCount": 4,
+        "maxCount": 4
+      },
+      {
+        "type": "minecraft:zombie",
+        "weight": 95,
+        "minCount": 4,
+        "maxCount": 4
+      },
+      {
+        "type": "minecraft:skeleton",
+        "weight": 100,
+        "minCount": 4,
+        "maxCount": 4
+      },
+      {
+        "type": "minecraft:creeper",
+        "weight": 100,
+        "minCount": 4,
+        "maxCount": 4
+      },
+      {
+        "type": "minecraft:slime",
+        "weight": 100,
+        "minCount": 4,
+        "maxCount": 4
+      }
+    ],
+    "ambient": [
+      {
+        "type": "minecraft:bat",
+        "weight": 10,
+        "minCount": 8,
+        "maxCount": 8
+      }
+    ],
     "creature": [
       {
         "type": "tfc:crocodile",
-        "weight": 20,
+        "weight": 10,
         "minCount": 1,
         "maxCount": 1
       },
@@ -124,6 +269,18 @@
       {
         "type": "tfc:sabertooth",
         "weight": 2,
+        "minCount": 1,
+        "maxCount": 1
+      },
+      {
+        "type": "tfc:cougar",
+        "weight": 2,
+        "minCount": 1,
+        "maxCount": 1
+      },
+      {
+        "type": "tfc:panther",
+        "weight": 1,
         "minCount": 1,
         "maxCount": 1
       },
@@ -254,6 +411,18 @@
         "maxCount": 3
       },
       {
+        "type": "tfc:dromedary_camel",
+        "weight": 1,
+        "minCount": 1,
+        "maxCount": 3
+      },
+      {
+        "type": "tfc:bactrian_camel",
+        "weight": 1,
+        "minCount": 1,
+        "maxCount": 3
+      },
+      {
         "type": "tfc:ocelot",
         "weight": 1,
         "minCount": 1,
@@ -264,112 +433,21 @@
         "weight": 1,
         "minCount": 2,
         "maxCount": 4
-      }
-    ],
-    "water_ambient": [
-      {
-        "type": "tfc:bluegill",
-        "weight": 10,
-        "minCount": 2,
-        "maxCount": 4
       },
       {
-        "type": "tfc:crappie",
-        "weight": 10,
-        "minCount": 2,
-        "maxCount": 4
-      },
-      {
-        "type": "tfc:largemouth_bass",
-        "weight": 10,
-        "minCount": 2,
-        "maxCount": 4
-      },
-      {
-        "type": "tfc:salmon",
-        "weight": 10,
-        "minCount": 2,
-        "maxCount": 4
-      },
-      {
-        "type": "tfc:smallmouth_bass",
-        "weight": 10,
-        "minCount": 2,
-        "maxCount": 4
-      },
-      {
-        "type": "tfc:crayfish",
-        "weight": 5,
-        "minCount": 1,
-        "maxCount": 4
-      }
-    ],
-    "water_creature": [
-      {
-        "type": "tfc:orca",
+        "type": "tfc:armadillo",
         "weight": 1,
-        "minCount": 1,
+        "minCount": 2,
         "maxCount": 3
       },
       {
-        "type": "tfc:dolphin",
+        "type": "tfc:pond_turtle",
         "weight": 1,
         "minCount": 1,
         "maxCount": 3
-      },
-      {
-        "type": "tfc:squid",
-        "weight": 2,
-        "minCount": 1,
-        "maxCount": 3
-      }
-    ],
-    "underground_water_creature": [
-      {
-        "type": "tfc:octopoteuthis",
-        "weight": 1,
-        "minCount": 1,
-        "maxCount": 2
-      }
-    ],
-    "monster": [
-      {
-        "type": "minecraft:spider",
-        "weight": 100,
-        "minCount": 4,
-        "maxCount": 4
-      },
-      {
-        "type": "minecraft:zombie",
-        "weight": 95,
-        "minCount": 4,
-        "maxCount": 4
-      },
-      {
-        "type": "minecraft:skeleton",
-        "weight": 100,
-        "minCount": 4,
-        "maxCount": 4
-      },
-      {
-        "type": "minecraft:creeper",
-        "weight": 100,
-        "minCount": 4,
-        "maxCount": 4
-      },
-      {
-        "type": "minecraft:slime",
-        "weight": 100,
-        "minCount": 4,
-        "maxCount": 4
       }
     ]
   },
   "creature_spawn_probability": 0.1,
-  "spawn_costs": {
-    "tfc:octopoteuthis": {
-      "energy_budget": 0.12,
-      "charge": 1.0
-    }
-  }
+  "spawn_costs": {}
 }

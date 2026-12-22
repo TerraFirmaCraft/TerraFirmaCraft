@@ -10,25 +10,25 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(br) 1. $(l:mechanics/advanced_building_materials#alabaster)Alabaster$()$(br) 2. $(l:mechanics/advanced_building_materials#bricks_and_mortar)Bricks and Mortar$()$(br)",
+      "text": "$(br) 1. $(l:mechanics/advanced_building_materials#plaster)Plaster$()$(br) 2. $(l:mechanics/advanced_building_materials#bricks_and_mortar)Bricks and Mortar$()$(br)",
       "title": "Contents"
     },
     {
       "type": "patchouli:text",
-      "anchor": "alabaster",
-      "text": "Alabaster is a building block made from $(l:the_world/ores_and_minerals#gypsum)Gypsum$(). Alabaster can be made by directly crafting with $(l:the_world/ores_and_minerals#gypsum)Gypsum$(), however it can be made more efficiently by sealing some $(l:the_world/ores_and_minerals#gypsum)Gypsum$() with 100 mB of $(thing)Limewater$() in a barrel.",
-      "title": "Alabaster"
+      "anchor": "plaster",
+      "text": "Plaster is a building block made from $(l:the_world/ores_and_minerals#gypsum)Gypsum$(). Plaster can be made by directly crafting with $(l:the_world/ores_and_minerals#gypsum)Gypsum$(), however it can be made more efficiently by sealing some $(l:the_world/ores_and_minerals#gypsum)Gypsum$() with 100 mB of $(thing)Limewater$() in a barrel.",
+      "title": "Plaster"
     },
     {
       "type": "patchouli:crafting",
       "recipe": "tfc:crafting/alabaster_brick",
       "recipe2": "tfc:crafting/alabaster/bricks",
-      "title": "Alabaster Bricks"
+      "title": "Plaster Bricks"
     },
     {
       "type": "patchouli:text",
-      "text": "Alabaster can be $(l:mechanics/dye)dyed$() in a $(l:mechanics/barrels)Barrel$() of dye into any color. Raw Alabaster blocks can also be $(l:mechanics/chisel)chiseled$() into $(thing)Polished Alabaster$() using the $(thing)Smooth$() chisel mode, or crafted into stairs, slabs, or walls.",
-      "title": "Alabaster Decorations"
+      "text": "Plaster can be $(l:mechanics/dye)dyed$() in a $(l:crafting/barrels)Barrel$() of dye into any color. Raw Plaster blocks can also be $(l:metalworking/chisel)chiseled$() into $(thing)Polished Plaster$() using the $(thing)Smooth$() chisel mode, or crafted into stairs, slabs, or walls.",
+      "title": "Plaster Decorations"
     },
     {
       "type": "patchouli:crafting",
@@ -39,7 +39,7 @@
     {
       "type": "patchouli:text",
       "anchor": "bricks_and_mortar",
-      "text": "$(thing)Stone Bricks$() can be made using a $(l:mechanics/chisel)Chisel$() with some individual loose rocks. It then requires $(thing)Mortar$() in order to form a strong building block.$(br2)Mortar can be made by adding $(thing)Sand$() to a barrel of $(l:mechanics/barrels#limewater)Limewater$().",
+      "text": "$(thing)Stone Bricks$() can be made using a $(l:metalworking/chisel)Chisel$() with some individual loose rocks. It then requires $(thing)Mortar$() in order to form a strong building block.$(br2)Mortar can be made by adding $(thing)Sand$() to a barrel of $(l:crafting/barrels#limewater)Limewater$().",
       "title": "Bricks and Mortar"
     },
     {
@@ -49,7 +49,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Other decorative stone blocks can also be made, such as both $(thing)Cracked Bricks$(), and $(thing)Chiseled Stone$(). $(thing)Mossy$() stone blocks can also be created by placing cobblestone or bricks underwater, near existing mossy bricks or cobblestone. The moss will start to spread to these nearby blocks."
+      "text": "Other decorative stone blocks can also be made, such as both $(thing)Cracked Bricks$(), and $(thing)Chiseled Bricks$(). $(thing)Mossy$() stone blocks can also be created by placing cobblestone or bricks underwater, near existing mossy bricks or cobblestone. The moss will start to spread to these nearby blocks."
     },
     {
       "type": "patchouli:crafting",
@@ -60,6 +60,48 @@
   "read_by_default": true,
   "extra_recipe_mappings": {
     "tfc:alabaster/raw": 2,
-    "tfc:alabaster/polished": 2
+    "tfc:alabaster/polished": 2,
+    "tfc:rock/chiseled/granite": 8,
+    "tfc:rock/chiseled/diorite": 8,
+    "tfc:rock/chiseled/gabbro": 8,
+    "tfc:rock/chiseled/shale": 8,
+    "tfc:rock/chiseled/claystone": 8,
+    "tfc:rock/chiseled/limestone": 8,
+    "tfc:rock/chiseled/conglomerate": 8,
+    "tfc:rock/chiseled/dolomite": 8,
+    "tfc:rock/chiseled/chert": 8,
+    "tfc:rock/chiseled/chalk": 8,
+    "tfc:rock/chiseled/tuff": 8,
+    "tfc:rock/chiseled/rhyolite": 8,
+    "tfc:rock/chiseled/basalt": 8,
+    "tfc:rock/chiseled/andesite": 8,
+    "tfc:rock/chiseled/dacite": 8,
+    "tfc:rock/chiseled/quartzite": 8,
+    "tfc:rock/chiseled/slate": 8,
+    "tfc:rock/chiseled/phyllite": 8,
+    "tfc:rock/chiseled/schist": 8,
+    "tfc:rock/chiseled/gneiss": 8,
+    "tfc:rock/chiseled/marble": 8,
+    "tfc:rock/cracked_bricks/granite": 8,
+    "tfc:rock/cracked_bricks/diorite": 8,
+    "tfc:rock/cracked_bricks/gabbro": 8,
+    "tfc:rock/cracked_bricks/shale": 8,
+    "tfc:rock/cracked_bricks/claystone": 8,
+    "tfc:rock/cracked_bricks/limestone": 8,
+    "tfc:rock/cracked_bricks/conglomerate": 8,
+    "tfc:rock/cracked_bricks/dolomite": 8,
+    "tfc:rock/cracked_bricks/chert": 8,
+    "tfc:rock/cracked_bricks/chalk": 8,
+    "tfc:rock/cracked_bricks/tuff": 8,
+    "tfc:rock/cracked_bricks/rhyolite": 8,
+    "tfc:rock/cracked_bricks/basalt": 8,
+    "tfc:rock/cracked_bricks/andesite": 8,
+    "tfc:rock/cracked_bricks/dacite": 8,
+    "tfc:rock/cracked_bricks/quartzite": 8,
+    "tfc:rock/cracked_bricks/slate": 8,
+    "tfc:rock/cracked_bricks/phyllite": 8,
+    "tfc:rock/cracked_bricks/schist": 8,
+    "tfc:rock/cracked_bricks/gneiss": 8,
+    "tfc:rock/cracked_bricks/marble": 8
   }
 }

@@ -10,25 +10,25 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(br) 1. $(l:mechanics/advanced_building_materials#alabaster)雪花石膏$()$(br) 2. $(l:mechanics/advanced_building_materials#bricks_and_mortar)石砖和砂浆$()$(br)",
+      "text": "$(br) 1. $(l:mechanics/advanced_building_materials#plaster)石膏$()$(br) 2. $(l:mechanics/advanced_building_materials#bricks_and_mortar)石砖和砂浆$()$(br)",
       "title": "材料目录"
     },
     {
       "type": "patchouli:text",
-      "anchor": "alabaster",
-      "text": "雪花石膏是一种用$(l:the_world/ores_and_minerals#gypsum)石膏$()矿做成的建筑材料。石膏可以直接在物品栏中做成雪花石膏，不过等以后有了$(l:mechanics/barrels)桶$()会有更高效的制作方法。",
-      "title": "雪花石膏"
+      "anchor": "plaster",
+      "text": "石膏是一种由$(l:the_world/ores_and_minerals#gypsum)石膏矿$()制成的建筑材料。石膏可以直接用$(l:the_world/ores_and_minerals#gypsum)石膏矿$()合成获得，但更高效的方法是在大桶中用 100 mB $(thing)石灰水$()密封一些石膏矿。",
+      "title": "石膏"
     },
     {
       "type": "patchouli:crafting",
       "recipe": "tfc:crafting/alabaster_brick",
       "recipe2": "tfc:crafting/alabaster/bricks",
-      "title": "雪花石膏砖"
+      "title": "石膏砖"
     },
     {
       "type": "patchouli:text",
-      "text": "Alabaster can be $(l:mechanics/dye)dyed$() in a $(l:mechanics/barrels)Barrel$() of dye into any color. Raw Alabaster blocks can also be $(l:mechanics/chisel)chiseled$() into $(thing)Polished Alabaster$() using the $(thing)Smooth$() chisel mode, or crafted into stairs, slabs, or walls.",
-      "title": "雪花石膏装饰品"
+      "text": "石膏可以在装有染料的$(l:crafting/barrels)大桶$()中$(l:mechanics/dye)染色$()成任何颜色。天然石膏块也可以用$(l:metalworking/chisel)凿子$()在$(thing)平滑$()模式下凿制成$(thing)磨制石膏$()，或者合成为楼梯、台阶或墙。",
+      "title": "石膏装饰"
     },
     {
       "type": "patchouli:crafting",
@@ -39,7 +39,7 @@
     {
       "type": "patchouli:text",
       "anchor": "bricks_and_mortar",
-      "text": "将一些小石子与$(l:mechanics/chisel)凿子$()在合成栏中合成就可以得到这种岩石的$(thing)砖$()。将砖与$(thing)砂浆$()合成就能做成坚固的建筑方块。$(br2)砂浆可以通过将$(thing)沙子$()加入装有$(l:mechanics/barrels#limewater)石灰水$()的大桶得到。",
+      "text": "将一些小石子与$(l:metalworking/chisel)凿子$()在合成栏中合成就可以得到这种岩石的$(thing)砖$()。将砖与$(thing)砂浆$()合成就能做成坚固的建筑方块。$(br2)砂浆可以通过将$(thing)沙子$()加入装有$(l:crafting/barrels#limewater)石灰水$()的大桶得到。",
       "title": "石砖和砂浆"
     },
     {
@@ -60,6 +60,48 @@
   "read_by_default": true,
   "extra_recipe_mappings": {
     "tfc:alabaster/raw": 2,
-    "tfc:alabaster/polished": 2
+    "tfc:alabaster/polished": 2,
+    "tfc:rock/chiseled/granite": 8,
+    "tfc:rock/chiseled/diorite": 8,
+    "tfc:rock/chiseled/gabbro": 8,
+    "tfc:rock/chiseled/shale": 8,
+    "tfc:rock/chiseled/claystone": 8,
+    "tfc:rock/chiseled/limestone": 8,
+    "tfc:rock/chiseled/conglomerate": 8,
+    "tfc:rock/chiseled/dolomite": 8,
+    "tfc:rock/chiseled/chert": 8,
+    "tfc:rock/chiseled/chalk": 8,
+    "tfc:rock/chiseled/tuff": 8,
+    "tfc:rock/chiseled/rhyolite": 8,
+    "tfc:rock/chiseled/basalt": 8,
+    "tfc:rock/chiseled/andesite": 8,
+    "tfc:rock/chiseled/dacite": 8,
+    "tfc:rock/chiseled/quartzite": 8,
+    "tfc:rock/chiseled/slate": 8,
+    "tfc:rock/chiseled/phyllite": 8,
+    "tfc:rock/chiseled/schist": 8,
+    "tfc:rock/chiseled/gneiss": 8,
+    "tfc:rock/chiseled/marble": 8,
+    "tfc:rock/cracked_bricks/granite": 8,
+    "tfc:rock/cracked_bricks/diorite": 8,
+    "tfc:rock/cracked_bricks/gabbro": 8,
+    "tfc:rock/cracked_bricks/shale": 8,
+    "tfc:rock/cracked_bricks/claystone": 8,
+    "tfc:rock/cracked_bricks/limestone": 8,
+    "tfc:rock/cracked_bricks/conglomerate": 8,
+    "tfc:rock/cracked_bricks/dolomite": 8,
+    "tfc:rock/cracked_bricks/chert": 8,
+    "tfc:rock/cracked_bricks/chalk": 8,
+    "tfc:rock/cracked_bricks/tuff": 8,
+    "tfc:rock/cracked_bricks/rhyolite": 8,
+    "tfc:rock/cracked_bricks/basalt": 8,
+    "tfc:rock/cracked_bricks/andesite": 8,
+    "tfc:rock/cracked_bricks/dacite": 8,
+    "tfc:rock/cracked_bricks/quartzite": 8,
+    "tfc:rock/cracked_bricks/slate": 8,
+    "tfc:rock/cracked_bricks/phyllite": 8,
+    "tfc:rock/cracked_bricks/schist": 8,
+    "tfc:rock/cracked_bricks/gneiss": 8,
+    "tfc:rock/cracked_bricks/marble": 8
   }
 }

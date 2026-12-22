@@ -20,10 +20,12 @@ import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.LevelEvent;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
@@ -59,10 +61,9 @@ public abstract class TFCTallGrassBlock extends ShortGrassBlock implements ITall
     }
 
     @Override
-    protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random)
+    protected void spread(BlockState state, ServerLevel level, BlockPos pos, RandomSource random)
     {
-        super.randomTick(state, level, pos, random);
-        if (PlantRegrowth.canSpread(level, random, pos) && state.getValue(PART) == Part.LOWER)
+        if (state.getValue(PART) == Part.LOWER)
         {
             final BlockPos newPos = PlantRegrowth.spreadSelf(state, level, pos, random, 2, 2, 4);
             if (newPos != null && PlantRegrowth.DEFAULT_PLACEMENT_TEST.test(level.getBlockState(newPos.above()), newPos.above()))
@@ -129,25 +130,31 @@ public abstract class TFCTallGrassBlock extends ShortGrassBlock implements ITall
     {
         if (!level.isClientSide)
         {
-            if (player.isCreative())
+            if (state.getValue(PART) == Part.UPPER)
             {
-                if (state.getValue(PART) == Part.UPPER)
-                {
-                    BlockPos blockpos = pos.below();
-                    BlockState blockstate = level.getBlockState(blockpos);
-                    if (blockstate.getBlock() == state.getBlock() && blockstate.getValue(PART) == Part.LOWER)
-                    {
-                        level.setBlock(blockpos, level.getFluidState(blockpos).createLegacyBlock(), 35);
-                        level.levelEvent(player, 2001, blockpos, Block.getId(blockstate));
-                    }
-                }
+                harvestLowerHalf(level, pos, player);
             }
-            else
+            else if (!player.isCreative())
             {
                 dropResources(state, level, pos, null, player, player.getMainHandItem());
             }
         }
-        return state;
+        return super.playerWillDestroy(level, pos, state, player);
+    }
+
+    public void harvestLowerHalf(Level level, BlockPos pos, Player player)
+    {
+        final BlockPos lowerPos = pos.below();
+        final BlockState lowerState = level.getBlockState(lowerPos);
+        if (lowerState.getBlock() == this && lowerState.getValue(PART) == Part.LOWER)
+        {
+            if (!player.isCreative())
+            {
+                dropResources(lowerState, level, lowerPos, null, player, player.getMainHandItem());
+            }
+            level.setBlock(lowerPos, level.getFluidState(lowerPos).createLegacyBlock(), Block.UPDATE_ALL | Block.UPDATE_SUPPRESS_DROPS | Block.UPDATE_KNOWN_SHAPE);
+            level.levelEvent(null, LevelEvent.PARTICLES_DESTROY_BLOCK, lowerPos, Block.getId(lowerState));
+        }
     }
 
     /**
@@ -170,8 +177,17 @@ public abstract class TFCTallGrassBlock extends ShortGrassBlock implements ITall
 
     public void placeTwoHalves(LevelAccessor level, BlockPos pos, int flags, RandomSource random)
     {
-        int age = random.nextInt(3) + 1;
-        level.setBlock(pos, Helpers.setProperty(defaultBlockState().setValue(TFCBlockStateProperties.TALL_PLANT_PART, Part.LOWER), PlantBlock.AGE, age), flags);
-        level.setBlock(pos.above(), Helpers.setProperty(defaultBlockState().setValue(TFCBlockStateProperties.TALL_PLANT_PART, Part.UPPER), PlantBlock.AGE, age), flags);
+        IntegerProperty ageProp = getPlant().getAgeProperty();
+        BlockState lower = defaultBlockState().setValue(TFCBlockStateProperties.TALL_PLANT_PART, Part.LOWER);
+        BlockState upper = defaultBlockState().setValue(TFCBlockStateProperties.TALL_PLANT_PART, Part.UPPER);
+        if (ageProp != null)
+        {
+            int maxAge = getMaxAgeValue();
+            int age = maxAge > 0 ? random.nextInt(maxAge) + 1 : 0;
+            lower = Helpers.setProperty(lower, ageProp, age);
+            upper = Helpers.setProperty(upper, ageProp, age);
+        }
+        level.setBlock(pos, lower, flags);
+        level.setBlock(pos.above(), upper, flags);
     }
 }

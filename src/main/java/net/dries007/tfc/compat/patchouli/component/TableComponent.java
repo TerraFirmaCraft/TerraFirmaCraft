@@ -19,7 +19,6 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.ComponentContents;
 import net.minecraft.network.chat.Style;
 import net.minecraft.util.FastColor;
 import net.minecraft.util.GsonHelper;
@@ -29,6 +28,7 @@ import org.slf4j.Logger;
 import vazkii.patchouli.api.IComponentRenderContext;
 import vazkii.patchouli.api.IVariable;
 
+import net.dries007.tfc.compat.patchouli.ConfigTextFunction;
 import net.dries007.tfc.compat.patchouli.PatchouliIntegration;
 
 public class TableComponent extends CustomComponent
@@ -96,7 +96,7 @@ public class TableComponent extends CustomComponent
                 else
                 {
                     asTextComponent(element)
-                        .map(text -> new TableEntry(text.copy().withStyle(style -> style.withFont(Minecraft.UNIFORM_FONT)), 0))
+                        .map(text -> new TableEntry(ConfigTextFunction.substitute(text).copy().withStyle(style -> style.withFont(Minecraft.UNIFORM_FONT)), 0))
                         .ifPresent(entries::add);
                 }
             }
@@ -132,7 +132,7 @@ public class TableComponent extends CustomComponent
             final int leftStart = leftBuffer;
             final int regularWidth = columnWidth;
             final int totalWidth = (columns) * regularWidth + firstColumnWidth;
-            final int totalHeight = (Mth.ceil(((float) entries.size()) / columns) - 1) * rowHeight;
+            final int totalHeight = Mth.ceil(((float) entries.size()) / (columns + 1)) * rowHeight;
 
             int xo = leftStart;
             int yo = topBuffer;

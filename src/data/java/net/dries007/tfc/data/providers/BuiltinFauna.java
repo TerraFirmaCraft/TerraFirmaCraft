@@ -41,17 +41,27 @@ public class BuiltinFauna extends DataManagerProvider<Fauna>
         add(Faunas.DOLPHIN, b -> b.distanceBelowSeaLevel(6).minTemperature(10).minGroundwater(200).chance(10));
         add(Faunas.MANATEE, b -> b.distanceBelowSeaLevel(3).minTemperature(20).minGroundwater(300).chance(10));
         add(Faunas.CROCODILE, b -> b.distanceBelowSeaLevel(0).minTemperature(15));
-        add(Faunas.FISH.get(Fish.BLUEGILL), b -> b.temperature(-10, 26).months(FRESHWATER_FISH_MONTHS));
-        add(Faunas.FISH.get(Fish.CRAPPIE), b -> b.temperature(-10, 26).months(FRESHWATER_FISH_MONTHS));
-        add(Faunas.FISH.get(Fish.LAKE_TROUT), b -> b.maxTemperature(23).minGroundwater(250).months(FRESHWATER_FISH_MONTHS));
-        add(Faunas.FISH.get(Fish.RAINBOW_TROUT), b -> b.maxTemperature(10).minGroundwater(150).months(FRESHWATER_FISH_MONTHS));
-        add(Faunas.FISH.get(Fish.LARGEMOUTH_BASS), b -> b.temperature(-14, 20).groundwater(100, 400).months(FRESHWATER_FISH_MONTHS));
-        add(Faunas.FISH.get(Fish.SMALLMOUTH_BASS), b -> b.temperature(-14, 20).groundwater(100, 400).months(FRESHWATER_FISH_MONTHS));
-        add(Faunas.FISH.get(Fish.SALMON), b -> b.minTemperature(-5).months(FRESHWATER_FISH_MONTHS));
+        add(Faunas.FISH.get(Fish.BLUEGILL), b -> b.temperature(-10, 15).ignoreRivers().months(FRESHWATER_FISH_MONTHS));
+        add(Faunas.FISH.get(Fish.CRAPPIE), b -> b.temperature(-10, 20).ignoreRivers().months(FRESHWATER_FISH_MONTHS));
+        add(Faunas.FISH.get(Fish.LAKE_TROUT), b -> b.temperature(-5, 15).minGroundwater(250).ignoreRivers().months(FRESHWATER_FISH_MONTHS));
+        add(Faunas.FISH.get(Fish.RAINBOW_TROUT), b -> b.temperature(-12, 10).minGroundwater(150).ignoreRivers().months(FRESHWATER_FISH_MONTHS));
+        add(Faunas.FISH.get(Fish.LARGEMOUTH_BASS), b -> b.temperature(-14, 16).groundwater(200, 500).ignoreRivers().months(FRESHWATER_FISH_MONTHS));
+        add(Faunas.FISH.get(Fish.SMALLMOUTH_BASS), b -> b.temperature(-14, 16).groundwater(0, 300).ignoreRivers().months(FRESHWATER_FISH_MONTHS));
+        add(Faunas.FISH.get(Fish.SALMON), b -> b.temperature(-8, 12).groundwater(250, 500).ignoreRivers().months(FRESHWATER_FISH_MONTHS));
+        add(Faunas.FISH.get(Fish.ARCTIC_CHAR), b -> b.temperature(-20, -8).groundwater(150, 400).ignoreRivers().months(FRESHWATER_FISH_MONTHS));
+        add(Faunas.FISH.get(Fish.NORTHERN_PIKE), b -> b.temperature(-14, -5).groundwater(150, 400).ignoreRivers().months(FRESHWATER_FISH_MONTHS));
+        add(Faunas.FISH.get(Fish.PEACOCK_BASS), b -> b.temperature(12, 25).groundwater(200, 400).ignoreRivers().months(FRESHWATER_FISH_MONTHS));
+        add(Faunas.FISH.get(Fish.PACU), b -> b.temperature(20, 35).groundwater(200, 500).ignoreRivers().months(FRESHWATER_FISH_MONTHS));
+        add(Faunas.FISH.get(Fish.RED_PIRANHA), b -> b.temperature(22, 35).groundwater(300, 500).ignoreRivers().months(FRESHWATER_FISH_MONTHS));
+        add(Faunas.FISH.get(Fish.TILAPIA), b -> b.temperature(10, 32).groundwater(0, 300).ignoreRivers().months(FRESHWATER_FISH_MONTHS));
+        add(Faunas.FISH.get(Fish.SPOTTED_GUDGEON), b -> b.temperature(6, 24).groundwater(0, 250).ignoreRivers().months(FRESHWATER_FISH_MONTHS));
+        add(Faunas.FISH.get(Fish.MUKSUN), b -> b.temperature(-20, -10).groundwater(250, 500).ignoreRivers().months(FRESHWATER_FISH_MONTHS));
+        add(Faunas.FISH.get(Fish.BURBOT), b -> b.temperature(-16, -9).groundwater(0, 350).ignoreRivers().months(FRESHWATER_FISH_MONTHS));
         add(Faunas.PENGUIN, b -> b.maxTemperature(-11).minGroundwater(75));
         add(Faunas.LEOPARD_SEAL, b -> b.maxTemperature(-9).minGroundwater(105));
         add(Faunas.FROG, b -> b.minGroundwater(150).minTemperature(-13));
         add(Faunas.TURTLE, b -> b.minTemperature(21).minGroundwater(250));
+        add(Faunas.POND_TURTLE, b -> b.minTemperature(5).minGroundwater(200));
         add(Faunas.POLAR_BEAR, b -> b.maxTemperature(-10).minGroundwater(100));
         add(Faunas.GRIZZLY_BEAR, b -> b.temperature(-15, 15).minGroundwater(200).minForest(2));
         add(Faunas.BLACK_BEAR, b -> b.temperature(5, 20).minGroundwater(250).minForest(2));
@@ -62,7 +72,7 @@ public class BuiltinFauna extends DataManagerProvider<Fauna>
         add(Faunas.TIGER, b -> b.minTemperature(13).minGroundwater(100).minForest(2));
 
         add(Faunas.SQUID, b -> b.distanceBelowSeaLevel(15));
-        add(Faunas.OCTOPOTEUTHIS, b -> b.maxBrightness(0).distanceBelowSeaLevel(33));
+        add(Faunas.OCTOPOTEUTHIS, b -> b.maxBrightness(0).distanceBelowSeaLevel(40));
         add(Faunas.PIG, b -> b.temperature(-10, 35).minGroundwater(200).minForest(2));
         add(Faunas.COW, b -> b.temperature(-10, 35).minGroundwater(250));
         add(Faunas.GOAT, b -> b.temperature(-12, 25).maxGroundwater(300));
@@ -95,6 +105,9 @@ public class BuiltinFauna extends DataManagerProvider<Fauna>
         add(Faunas.DONKEY, b -> b.groundwater(130, 400).minTemperature(-15).maxForest(2));
         add(Faunas.MULE, b -> b.groundwater(130, 400).minTemperature(-15).maxForest(2));
         add(Faunas.HORSE, b -> b.groundwater(130, 400).minTemperature(-15).maxForest(2));
+        add(Faunas.DROMEDARY_CAMEL, b -> b.maxGroundwater(100).minTemperature(-5));
+        add(Faunas.BACTRIAN_CAMEL, b -> b.maxGroundwater(100).maxTemperature(-5));
+        add(Faunas.ARMADILLO, b -> b.groundwater(100, 400).minTemperature(12));
     }
     
     private void add(Faunas.Id<?> fauna, UnaryOperator<Fauna.Builder> builder)

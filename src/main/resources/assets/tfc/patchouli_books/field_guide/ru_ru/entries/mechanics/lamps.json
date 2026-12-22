@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Лампы – это долговременный источник света. Они горят на жидком топливе. Лампы сохраняют своё содержимое топлива при разборке. Используя ведро, $(item)$(k:key.use)$() на лампе, чтобы добавить в неё топливо. Затем её можно зажечь с помощью $(thing)кресала$() или чего-либо, способного поджигать. $(thing)Оливковое масло$() и $(thing)Сало$() являются топливом для ламп. Выстрел из лука по зажжённой лампе может вызвать пожар."
+      "text": "Lamps are a long term source of light. They burn liquid fuel. Lamps retain their fuel content when broken. Using a bucket, $(item)$(k:key.use)$() on a lamp to add fuel to it. It can then be lit with a $(thing)firestarter$() or anything capable of lighting fires. $(thing)Olive Oil$(), $(thing)Canola Oil$(), and $(thing)Tallow$() are lamp fuels. Shooting a lit lamp with an arrow can cause a fire. Lamps react to redstone signals."
     },
     {
       "type": "patchouli:multiblock",
@@ -34,13 +34,13 @@
     {
       "type": "patchouli:crafting",
       "recipe": "tfc:crafting/metal/lamp/bronze",
-      "text": "Лампы куются на $(l:mechanics/anvils)Наковальне$() и изготавливаются с $(l:mechanics/glassworking_applications#lamp_glass)Стеклом для лампы$(), чтобы быть завершёнными."
+      "text": "Лампы куются на $(l:metalworking/anvils)наковальне$() и объединяются со $(l:crafting/glassworking_applications#lamp_glass)стеклом для лампы$()."
     },
     {
       "type": "tfc:quern_recipe",
       "anchor": "olives",
       "recipe": "tfc:quern/olive_paste",
-      "text": "Одним из видов топлива для ламп является $(thing)Оливковое масло$(). Первым шагом в его производстве является изготовление оливковой пасты."
+      "text": "Одним из видов топлива для ламп является $(thing)оливковое масло$(). Первым шагом в его производстве является изготовление оливковой пасты."
     },
     {
       "type": "patchouli:crafting",
@@ -49,36 +49,50 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Вскипятите $(thing)Оливковую пасту$() с $(thing)Водой$() в $(l:mechanics/pot)Котле$(), чтобы сделать $(thing)Воду с оливковым маслом$(). Запечатайте это в $(l:mechanics/barrels)Бочке$() с вашей $(thing)Сетью из джута$(), чтобы произвести $(thing)Оливковое масло$(). Оливковое масло горит 8 игровых часов на каждую единицу жидкости."
+      "text": "Вскипятите $(thing)оливковую пасту$() с $(thing)водой$() в $(l:food/pot)горшке$(), чтобы сделать $(thing)воду с оливковым маслом$(). Запечатайте это в $(l:crafting/barrels)бочке$() с $(thing)сетью из джута$(), чтобы получить $(thing)оливковое масло$(). Единица оливкового масла горит шесть часов."
     },
     {
       "type": "patchouli:text",
       "anchor": "tallow",
-      "text": "Другим видом топлива для ламп является $(thing)Сало$(). Чтобы сделать его, приготовьте 5 $(thing)Жира$() в $(l:mechanics/pot)Котле$() с водой. Сало горит менее 2 игровых часов на единицу. Его можно использовать для изготовления $(l:mechanics/lighting#сandles)Свечей$()"
+      "text": "Другим видом топлива для ламп является $(thing)жир$(). Чтобы сделать его, растопите 5 $(thing)жира$() в $(l:food/pot)горшке$() с водой. Единица жира горит два часа. Его можно использовать для приготовления $(l:core_mechanics/lighting#candles)свечей$()."
     },
     {
-      "type": "patchouli:multiblock",
-      "multiblock": {
-        "pattern": [
-          [
-            "X"
-          ],
-          [
-            "0"
-          ]
-        ],
-        "mapping": {
-          "X": "tfc:metal/lamp/blue_steel[lit=true]"
-        }
-      },
+      "type": "tfc:multimultiblock",
       "name": "Лампы на лаве",
-      "text": "Лава будет гореть вечно, но может содержаться только в лампе из $(l:mechanics/steel#blue_steel)Синей стали$().",
-      "enable_visualize": false
+      "text": "Lava will keep burning forever, but can only be held in a $(l:metalworking/steel#blue_steel)Blue Steel$() or $(l:metalworking/steel#red_steel)Red Steel$() lamp.",
+      "multiblocks": [
+        {
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ],
+          "mapping": {
+            "X": "tfc:metal/lamp/blue_steel[lit=true]"
+          }
+        },
+        {
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ],
+          "mapping": {
+            "X": "tfc:metal/lamp/red_steel[lit=true]"
+          }
+        }
+      ]
     },
     {
       "type": "tfc:anvil_recipe",
       "recipe": "tfc:anvil/metal/chain/black_steel",
-      "text": "$(thing)Цепи$() - отличный способ повесить ваши лампы, и их можно ковать на $(l:mechanics/anvils)Наковальне$()."
+      "text": "$(thing)Цепи$() — отличный способ повесить ваши лампы, их можно ковать на $(l:metalworking/anvils)наковальне$()."
     }
   ],
   "read_by_default": true,

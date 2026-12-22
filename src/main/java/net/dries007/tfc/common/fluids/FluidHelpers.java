@@ -81,7 +81,7 @@ public final class FluidHelpers
      */
     public static boolean isEyeInWaterLikeFluid(Entity entity)
     {
-        return entity.isEyeInFluidType(TFCFluids.SALT_WATER.type().get()) || entity.isEyeInFluidType(TFCFluids.SALT_WATER.type().get());
+        return entity.isEyeInFluidType(TFCFluids.SALT_WATER.type().get()) || entity.isEyeInFluidType(TFCFluids.SPRING_WATER.type().get());
     }
 
 
@@ -156,11 +156,11 @@ public final class FluidHelpers
     /**
      * Invoked from a block entity when an item is interacting with it. Assumes:
      * <ul>
-     *     <li>The block entity has a arbitrary sized, continuous valued fluid tank</li>
+     *     <li>The block entity has an arbitrary sized, continuous valued fluid tank</li>
      *     <li>The item has an arbitrary sized, <strong>possibly discrete</strong>, possibly continuous valued fluid tank.</li>
      * </ul>
      * <br>
-     * If the item is empty, it will attempt to fill the item from the fluid tank. If the item contains any fluid, it will attempt to fill the fluid block entity from the item.
+     * If the item is empty or the block is full, it will attempt to fill the item from the fluid tank. Otherwise, it will attempt to fill the fluid block entity from the item.
      *
      * @return {@code true} if a transfer occurred.
      */
@@ -183,7 +183,7 @@ public final class FluidHelpers
         }
 
         final FluidStack aggressiveDrained = itemHandler.drain(Integer.MAX_VALUE, IFluidHandler.FluidAction.SIMULATE);
-        if (aggressiveDrained.isEmpty())
+        if (aggressiveDrained.isEmpty() || blockHandler.fill(aggressiveDrained, IFluidHandler.FluidAction.SIMULATE) <= 0)
         {
             // Transfer block -> item.
             return transferBetweenItemAndOther(originalStack, itemHandler, blockHandler, itemHandler, Transfer.FILL, level, pos, after);
@@ -424,6 +424,13 @@ public final class FluidHelpers
             else if (fluid instanceof FlowingFluid flowing)
             {
                 // Not allowed to place source blocks, but we found a valid flowing fluid
+
+                // Safety check for fluids with no block added by other mods
+                if (!flowing.getFlowing().defaultFluidState().hasProperty(FlowingFluid.LEVEL))
+                {
+                    return false;
+                }
+
                 toPlace = flowing.getFlowing(1, false).createLegacyBlock();
             }
             else
@@ -431,7 +438,7 @@ public final class FluidHelpers
                 return false;
             }
 
-            if (state.getBlock() != toPlace.getBlock())
+            if (toPlace != state && (state.getBlock() != toPlace.getBlock() || (fluid instanceof FlowingFluid && toPlace.getFluidState().isSource())))
             {
                 if (!level.isClientSide && state.canBeReplaced(fluid) && !state.liquid())
                 {
@@ -500,7 +507,7 @@ public final class FluidHelpers
         }
 
         // And we can fill a flowing fluid block of the same fluid with a source
-        if (fluid instanceof FlowingFluid flowing && flowing.isSame(state.getFluidState().getType()))
+        if (fluid instanceof FlowingFluid flowing && flowing.isSame(state.getFluidState().getType()) && isEmptyFluid(state))
         {
             return fluid.defaultFluidState().createLegacyBlock();
         }

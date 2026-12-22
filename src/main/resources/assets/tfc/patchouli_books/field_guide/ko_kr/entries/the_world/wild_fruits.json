@@ -36,7 +36,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "The correct $(l:the_world/climate#temperature)Temperature$() and $(l:mechanics/hydration)Hydration$() are essential when planting fruit trees. Fruit trees will only grow and bear fruit if the Annual Average Temperature at the base of the tree (where the sapling is planted) is within that tree's range. Likewise, hydration is determined by the Average Annual Rainfall and water sources near to the base of the tree."
+      "text": "The correct $(l:core_mechanics/climate#temperature)Temperature$() and $(l:food/hydration)Hydration$() are essential when planting fruit trees. Fruit trees will only grow and bear fruit if the Annual Average Temperature at the base of the tree (where the sapling is planted) is within that tree's range. Likewise, hydration is determined by the Average Annual Rainfall and water sources near to the base of the tree."
     },
     {
       "type": "patchouli:empty"
@@ -44,7 +44,7 @@
     {
       "type": "patchouli:text",
       "anchor": "cherry",
-      "text": "$(bold)$(l:the_world/climate#temperature)Temperature$(): -5.2 - 14.0 °C$(br)$(bold)$(l:mechanics/hydration)Rainfall$(): 100 - 350mm$(br2)Cherry trees grow in the months of January through March, start flowering in April and May, and bear fruit in June.",
+      "text": "Can be found in regions with: $(br)$(bold)$(l:core_mechanics/climate#temperature)Temperature$(): $(cfg:temperature:-5.2) - $(cfg:temperature:14)$(br)$(bold)$(l:core_mechanics/climate#rainfall)Rainfall$(): 100 - 350mm$(br2)Conditions required for growth:$(br)$(bold)$(l:core_mechanics/climate#temperature)Temperature$(): $(cfg:climate.cherry.temperature)$(br)$(bold)$(l:food/hydration)Hydration$(): $(cfg:climate.cherry.hydration)%$(br2)Cherry trees grow in the months of January through March, start flowering in April and May, and bear fruit in June.",
       "title": "§l체리 나무"
     },
     {
@@ -268,7 +268,7 @@
     {
       "type": "patchouli:text",
       "anchor": "green_apple",
-      "text": "$(bold)$(l:the_world/climate#temperature)Temperature$(): -10.6 - 10.4 °C$(br)$(bold)$(l:mechanics/hydration)Rainfall$(): 130 - 280mm$(br2)Green apple trees grow from March to July, start flowering in August and September, and bear fruit in October.",
+      "text": "Can be found in regions with: $(br)$(bold)$(l:core_mechanics/climate#temperature)Temperature$(): $(cfg:temperature:-10.6) - $(cfg:temperature:10.4)$(br)$(bold)$(l:core_mechanics/climate#rainfall)Rainfall$(): 130 - 280mm$(br2)Conditions required for growth:$(br)$(bold)$(l:core_mechanics/climate#temperature)Temperature$(): $(cfg:climate.green_apple.temperature)$(br)$(bold)$(l:food/hydration)Hydration$(): $(cfg:climate.green_apple.hydration)%$(br2)Green apple trees grow from March to July, start flowering in August and September, and bear fruit in October.",
       "title": "Green Apple Tree"
     },
     {
@@ -492,7 +492,7 @@
     {
       "type": "patchouli:text",
       "anchor": "lemon",
-      "text": "$(bold)$(l:the_world/climate#temperature)Temperature$(): 7.4 - 24.8 °C$(br)$(bold)$(l:mechanics/hydration)Rainfall$(): 220 - 440mm$(br2)Lemon trees grow from February to May, start flowering in June and July, and bear fruit in August.",
+      "text": "Can be found in regions with: $(br)$(bold)$(l:core_mechanics/climate#temperature)Temperature$(): $(cfg:temperature:7.4) - $(cfg:temperature:24.8)$(br)$(bold)$(l:core_mechanics/climate#rainfall)Rainfall$(): 220 - 440mm$(br2)Conditions required for growth:$(br)$(bold)$(l:core_mechanics/climate#temperature)Temperature$(): $(cfg:climate.lemon.temperature)$(br)$(bold)$(l:food/hydration)Hydration$(): $(cfg:climate.lemon.hydration)%$(br2)Lemon trees grow from February to May, start flowering in June and July, and bear fruit in August.",
       "title": "Lemon Tree"
     },
     {
@@ -716,7 +716,7 @@
     {
       "type": "patchouli:text",
       "anchor": "olive",
-      "text": "$(bold)$(l:the_world/climate#temperature)Temperature$(): 2 - 23.0 °C$(br)$(bold)$(l:mechanics/hydration)Rainfall$(): 250 - 450mm$(br2)Olive trees grow from March to July, start flowering in August and September, and bear fruit in October.$(br2)Olives can be used to produce $(l:mechanics/lamps#olives)Olive Oil$(), which can be used as a fuel for lamps.",
+      "text": "Can be found in regions with: $(br)$(bold)$(l:core_mechanics/climate#temperature)Temperature$(): $(cfg:temperature:2) - $(cfg:temperature:23)$(br)$(bold)$(l:core_mechanics/climate#rainfall)Rainfall$(): 250 - 450mm$(br2)Conditions required for growth:$(br)$(bold)$(l:core_mechanics/climate#temperature)Temperature$(): $(cfg:climate.olive.temperature)$(br)$(bold)$(l:food/hydration)Hydration$(): $(cfg:climate.olive.hydration)%$(br2)Olive trees grow from March to July, start flowering in August and September, and bear fruit in October.$(br2)Olives can be used to produce $(l:mechanics/lamps#olives)Olive Oil$(), which can be used as a fuel for lamps.",
       "title": "Olive Tree"
     },
     {
@@ -940,7 +940,7 @@
     {
       "type": "patchouli:text",
       "anchor": "orange",
-      "text": "$(bold)$(l:the_world/climate#temperature)Temperature$(): 9.2 - 40 °C$(br)$(bold)$(l:mechanics/hydration)Rainfall$(): 300 - 500mm$(br2)Orange trees grow from March to June, start flowering in July and August, and bear fruit in September.",
+      "text": "Can be found in regions with: $(br)$(bold)$(l:core_mechanics/climate#temperature)Temperature$(): $(cfg:temperature:9.2) - $(cfg:temperature:40)$(br)$(bold)$(l:core_mechanics/climate#rainfall)Rainfall$(): 300 - 500mm$(br2)Conditions required for growth:$(br)$(bold)$(l:core_mechanics/climate#temperature)Temperature$(): $(cfg:climate.orange.temperature)$(br)$(bold)$(l:food/hydration)Hydration$(): $(cfg:climate.orange.hydration)%$(br2)Orange trees grow from March to June, start flowering in July and August, and bear fruit in September.",
       "title": "Orange Tree"
     },
     {
@@ -1164,7 +1164,7 @@
     {
       "type": "patchouli:text",
       "anchor": "peach",
-      "text": "$(bold)$(l:the_world/climate#temperature)Temperature$(): -3.4 - 15.8 °C$(br)$(bold)$(l:mechanics/hydration)Rainfall$(): 180 - 470mm$(br2)Peach trees grow from December to March, start flowering in April and May, and bear fruit in June.",
+      "text": "Can be found in regions with: $(br)$(bold)$(l:core_mechanics/climate#temperature)Temperature$(): $(cfg:temperature:-3.4) - $(cfg:temperature:15.8)$(br)$(bold)$(l:core_mechanics/climate#rainfall)Rainfall$(): 180 - 470mm$(br2)Conditions required for growth:$(br)$(bold)$(l:core_mechanics/climate#temperature)Temperature$(): $(cfg:climate.peach.temperature)$(br)$(bold)$(l:food/hydration)Hydration$(): $(cfg:climate.peach.hydration)%$(br2)Peach trees grow from December to March, start flowering in April and May, and bear fruit in June.",
       "title": "Peach Tree"
     },
     {
@@ -1388,7 +1388,7 @@
     {
       "type": "patchouli:text",
       "anchor": "plum",
-      "text": "$(bold)$(l:the_world/climate#temperature)Temperature$(): -7 - 12.2 °C$(br)$(bold)$(l:mechanics/hydration)Rainfall$(): 120 - 300mm$(br2)Plum trees grow from January to April, start flowering in May and June, and bear fruit in July.",
+      "text": "Can be found in regions with: $(br)$(bold)$(l:core_mechanics/climate#temperature)Temperature$(): $(cfg:temperature:-7) - $(cfg:temperature:12.2)$(br)$(bold)$(l:core_mechanics/climate#rainfall)Rainfall$(): 120 - 300mm$(br2)Conditions required for growth:$(br)$(bold)$(l:core_mechanics/climate#temperature)Temperature$(): $(cfg:climate.plum.temperature)$(br)$(bold)$(l:food/hydration)Hydration$(): $(cfg:climate.plum.hydration)%$(br2)Plum trees grow from January to April, start flowering in May and June, and bear fruit in July.",
       "title": "Plum Tree"
     },
     {
@@ -1612,7 +1612,7 @@
     {
       "type": "patchouli:text",
       "anchor": "red_apple",
-      "text": "$(bold)$(l:the_world/climate#temperature)Temperature$(): -10.6 - 10.4 °C$(br)$(bold)$(l:mechanics/hydration)Rainfall$(): 190 - 310mm$(br2)Red Apple trees grow from March to July, start flowering in August and September, and bear fruit in October.",
+      "text": "Can be found in regions with: $(br)$(bold)$(l:core_mechanics/climate#temperature)Temperature$(): $(cfg:temperature:-10.6) - $(cfg:temperature:10.4)$(br)$(bold)$(l:core_mechanics/climate#rainfall)Rainfall$(): 190 - 310mm$(br2)Conditions required for growth:$(br)$(bold)$(l:core_mechanics/climate#temperature)Temperature$(): $(cfg:climate.red_apple.temperature)$(br)$(bold)$(l:food/hydration)Hydration$(): $(cfg:climate.red_apple.hydration)%$(br2)Red Apple trees grow from March to July, start flowering in August and September, and bear fruit in October.",
       "title": "Red Apple Tree"
     },
     {
@@ -1836,7 +1836,7 @@
     {
       "type": "patchouli:text",
       "anchor": "banana",
-      "text": "$(bold)$(l:the_world/climate#temperature)Temperature$(): 11.0 - 40 °C$(br)$(bold)$(l:mechanics/hydration)Rainfall$(): 280 - 500mm$(br2)Bananas are a special kind of fruit tree. They grow only vertically, lack leaves, and only fruit at the topmost block. Saplings are dropped from the flowering part of the plant. Once a banana plant is harvested, it dies, and will not produce any more fruit. It must be replanted in the spring.",
+      "text": "Can be found in regions with: $(br)$(bold)$(l:core_mechanics/climate#temperature)Temperature$(): $(cfg:temperature:11) - $(cfg:temperature:40)$(br)$(bold)$(l:core_mechanics/climate#rainfall)Rainfall$(): 280 - 500mm$(br2)Conditions required for growth:$(br)$(bold)$(l:core_mechanics/climate#temperature)Temperature$(): $(cfg:climate.banana.temperature)$(br)$(bold)$(l:food/hydration)Hydration$(): $(cfg:climate.banana.hydration)%$(br2)Bananas grow only vertically, lack leaves, and only fruit at the topmost block. Saplings are dropped from the flowering part of the plant. Once a banana plant is harvested, it dies, and must be replanted in the spring.",
       "title": "Banana Tree"
     },
     {
@@ -2266,9 +2266,6 @@
           "fill": "0xa8986a"
         },
         {
-          "fill": "0xa8986a"
-        },
-        {
           "fill": "0x6ab553"
         },
         {
@@ -2288,6 +2285,9 @@
         },
         {
           "fill": "0xa217ff"
+        },
+        {
+          "fill": "0xa8986a"
         },
         {
           "fill": "0xa8986a"
@@ -2348,12 +2348,12 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Bushes, like Fruit Trees, consider the base block of the plant when determining $(l:mechanics/hydration)Hydration$() and $(l:the_world/climate#temperature)Temperature$(), and grow as long as the Annual Average Rainfall and Temperature are correct. $(br)Any full bush block can grow berries, which are harvestable with $(item)$(k:key.use)$()."
+      "text": "Bushes, like Fruit Trees, consider the base block of the plant when determining $(l:food/hydration)Hydration$() and $(l:core_mechanics/climate#temperature)Temperature$(), and grow as long as the Annual Average Rainfall and Temperature are correct. $(br)Any full bush block can grow berries, which are harvestable with $(item)$(k:key.use)$()."
     },
     {
       "type": "patchouli:text",
       "anchor": "blackberry",
-      "text": "$(bold)$(l:the_world/climate#temperature)Temperature$(): -5.2 - 19.4 °C$(br)$(bold)$(l:mechanics/hydration)Rainfall$(): 24 - 100mm$(br2)Blackberry bushes grow from February to May, start flowering in June and July, and bear fruit in August.$(br2)They can be found in areas with few trees.",
+      "text": "Can be found in regions with: $(br)$(bold)$(l:core_mechanics/climate#temperature)Temperature$(): $(cfg:temperature:-5.2) - $(cfg:temperature:19.4)$(br)$(bold)$(l:core_mechanics/climate#rainfall)Rainfall$(): 200 - 500mm$(br2)Conditions required for growth:$(br)$(bold)$(l:core_mechanics/climate#temperature)Temperature$(): $(cfg:climate.blackberry.temperature)$(br)$(bold)$(l:food/hydration)Hydration$(): $(cfg:climate.blackberry.hydration)%$(br2)Blackberry bushes grow from February to May, start flowering in June and July, and bear fruit in August.$(br2)They can be found in areas with few trees.",
       "title": "§l블랙베리 덤불"
     },
     {
@@ -2453,7 +2453,7 @@
     {
       "type": "patchouli:text",
       "anchor": "raspberry",
-      "text": "$(bold)$(l:the_world/climate#temperature)Temperature$(): -10.6 - 14.0 °C$(br)$(bold)$(l:mechanics/hydration)Rainfall$(): 21 - 100mm$(br2)Raspberry bushes grow from April to July, start flowering in August and September, and bear fruit in October.$(br2)They can be found in areas with few trees.",
+      "text": "Can be found in regions with: $(br)$(bold)$(l:core_mechanics/climate#temperature)Temperature$(): $(cfg:temperature:-10.6) - $(cfg:temperature:14)$(br)$(bold)$(l:core_mechanics/climate#rainfall)Rainfall$(): 180 - 450mm$(br2)Conditions required for growth:$(br)$(bold)$(l:core_mechanics/climate#temperature)Temperature$(): $(cfg:climate.raspberry.temperature)$(br)$(bold)$(l:food/hydration)Hydration$(): $(cfg:climate.raspberry.hydration)%$(br2)Raspberry bushes grow from April to July, start flowering in August and September, and bear fruit in October.$(br2)They can be found in areas with few trees.",
       "title": "§l산딸기 덤불"
     },
     {
@@ -2553,7 +2553,7 @@
     {
       "type": "patchouli:text",
       "anchor": "blueberry",
-      "text": "$(bold)$(l:the_world/climate#temperature)Temperature$(): -8.8 - 8.6 °C$(br)$(bold)$(l:mechanics/hydration)Rainfall$(): 18 - 100mm$(br2)Blueberry bushes grow from February to May, start flowering in June and July, and bear fruit in August.$(br2)They can be found in areas with few trees.",
+      "text": "Can be found in regions with: $(br)$(bold)$(l:core_mechanics/climate#temperature)Temperature$(): $(cfg:temperature:-8.8) - $(cfg:temperature:8.6)$(br)$(bold)$(l:core_mechanics/climate#rainfall)Rainfall$(): 150 - 400mm$(br2)Conditions required for growth:$(br)$(bold)$(l:core_mechanics/climate#temperature)Temperature$(): $(cfg:climate.blueberry.temperature)$(br)$(bold)$(l:food/hydration)Hydration$(): $(cfg:climate.blueberry.hydration)%$(br2)Blueberry bushes grow from March to June, start flowering in July and August, and bear fruit in September.$(br2)They can be found in areas with few trees.",
       "title": "§l블루베리 덤불"
     },
     {
@@ -2653,7 +2653,7 @@
     {
       "type": "patchouli:text",
       "anchor": "elderberry",
-      "text": "$(bold)$(l:the_world/climate#temperature)Temperature$(): -5.2 - 15.8 °C$(br)$(bold)$(l:mechanics/hydration)Rainfall$(): 14 - 100mm$(br2)Elderberry bushes grow from February to May, start flowering in June and July, and bear fruit in August.$(br2)They can be found in areas with few trees.",
+      "text": "Can be found in regions with: $(br)$(bold)$(l:core_mechanics/climate#temperature)Temperature$(): $(cfg:temperature:-5.2) - $(cfg:temperature:15.8)$(br)$(bold)$(l:core_mechanics/climate#rainfall)Rainfall$(): 120 - 380mm$(br2)Conditions required for growth:$(br)$(bold)$(l:core_mechanics/climate#temperature)Temperature$(): $(cfg:climate.elderberry.temperature)$(br)$(bold)$(l:food/hydration)Hydration$(): $(cfg:climate.elderberry.hydration)%$(br2)Elderberry bushes grow from March to June, start flowering in July and August, and bear fruit in September.$(br2)They can be found in areas with few trees.",
       "title": "§l딱총나무 덤불"
     },
     {
@@ -2751,6 +2751,237 @@
       ]
     },
     {
+      "type": "tfc:table",
+      "strings": [
+        {
+          "text": ""
+        },
+        {
+          "text": "Jan"
+        },
+        {
+          "text": "Feb"
+        },
+        {
+          "text": "Mar"
+        },
+        {
+          "text": "Apr"
+        },
+        {
+          "text": "May"
+        },
+        {
+          "text": "Jun"
+        },
+        {
+          "text": "Jul"
+        },
+        {
+          "text": "Aug"
+        },
+        {
+          "text": "Sep"
+        },
+        {
+          "text": "Oct"
+        },
+        {
+          "text": "Nov"
+        },
+        {
+          "text": "Dec"
+        },
+        {
+          "text": "Blackberry"
+        },
+        {
+          "fill": "0xa8986a"
+        },
+        {
+          "fill": "0x6ab553"
+        },
+        {
+          "fill": "0x6ab553"
+        },
+        {
+          "fill": "0x6ab553"
+        },
+        {
+          "fill": "0x6ab553"
+        },
+        {
+          "fill": "0xcca0db"
+        },
+        {
+          "fill": "0xcca0db"
+        },
+        {
+          "fill": "0xa217ff"
+        },
+        {
+          "fill": "0xa8986a"
+        },
+        {
+          "fill": "0xa8986a"
+        },
+        {
+          "fill": "0xa8986a"
+        },
+        {
+          "fill": "0xa8986a"
+        },
+        {
+          "text": "Raspberry"
+        },
+        {
+          "fill": "0xa8986a"
+        },
+        {
+          "fill": "0xa8986a"
+        },
+        {
+          "fill": "0xa8986a"
+        },
+        {
+          "fill": "0x6ab553"
+        },
+        {
+          "fill": "0x6ab553"
+        },
+        {
+          "fill": "0x6ab553"
+        },
+        {
+          "fill": "0x6ab553"
+        },
+        {
+          "fill": "0xcca0db"
+        },
+        {
+          "fill": "0xcca0db"
+        },
+        {
+          "fill": "0xa217ff"
+        },
+        {
+          "fill": "0xa8986a"
+        },
+        {
+          "fill": "0xa8986a"
+        },
+        {
+          "text": "Blueberry"
+        },
+        {
+          "fill": "0xa8986a"
+        },
+        {
+          "fill": "0x6ab553"
+        },
+        {
+          "fill": "0x6ab553"
+        },
+        {
+          "fill": "0x6ab553"
+        },
+        {
+          "fill": "0x6ab553"
+        },
+        {
+          "fill": "0xcca0db"
+        },
+        {
+          "fill": "0xcca0db"
+        },
+        {
+          "fill": "0xa217ff"
+        },
+        {
+          "fill": "0xa8986a"
+        },
+        {
+          "fill": "0xa8986a"
+        },
+        {
+          "fill": "0xa8986a"
+        },
+        {
+          "fill": "0xa8986a"
+        },
+        {
+          "text": "Elderberry"
+        },
+        {
+          "fill": "0xa8986a"
+        },
+        {
+          "fill": "0x6ab553"
+        },
+        {
+          "fill": "0x6ab553"
+        },
+        {
+          "fill": "0x6ab553"
+        },
+        {
+          "fill": "0x6ab553"
+        },
+        {
+          "fill": "0xcca0db"
+        },
+        {
+          "fill": "0xcca0db"
+        },
+        {
+          "fill": "0xa217ff"
+        },
+        {
+          "fill": "0xa8986a"
+        },
+        {
+          "fill": "0xa8986a"
+        },
+        {
+          "fill": "0xa8986a"
+        },
+        {
+          "fill": "0xa8986a"
+        }
+      ],
+      "text": "The fruiting calendar for large berry bushes.",
+      "title": "Large Berry Bushes",
+      "legend": [
+        {
+          "text": "Dormant",
+          "color": "0xa8986a"
+        },
+        {
+          "text": "Healthy",
+          "color": "0x6ab553"
+        },
+        {
+          "text": "Flowering",
+          "color": "0xcca0db"
+        },
+        {
+          "text": "Fruiting",
+          "color": "0xa217ff"
+        }
+      ],
+      "columns": 12,
+      "first_column_width": 45,
+      "column_width": 15,
+      "row_height": 10,
+      "left_buffer": 5,
+      "top_buffer": 11,
+      "draw_background": true
+    },
+    {
+      "type": "patchouli:empty",
+      "draw_filler": false
+    },
+    {
       "type": "patchouli:text",
       "anchor": "small_bushes",
       "text": "$(thing)Small Bushes$() are a kind of low lying fruit block that spawns in forests. Small bushes occasionally will spread to surrounding blocks, if there aren't too many other bushes nearby.$(br2)Small bushes will go through three sizes, and when grown, they are harvested just with $(item)$(k:key.use)$().",
@@ -2804,7 +3035,7 @@
     {
       "type": "patchouli:text",
       "anchor": "bunchberry",
-      "text": "$(bold)$(l:the_world/climate#temperature)Temperature$(): -14.2 - 1.4 °C$(br)$(bold)$(l:mechanics/hydration)Hydration$(): 33 - 100 %$(br2)Bunchberry bushes grow from May to July, start flowering in August and September, and bear fruit in October.$(br2)They can be found in forests.",
+      "text": "Can be found in regions with: $(br)$(bold)$(l:core_mechanics/climate#temperature)Temperature$(): $(cfg:temperature:-14.2) - $(cfg:temperature:1.4)$(br)$(bold)$(l:core_mechanics/climate#rainfall)Rainfall$(): 280 - 500mm$(br2)Conditions required for growth:$(br)$(bold)$(l:core_mechanics/climate#temperature)Temperature$(): $(cfg:climate.bunchberry.temperature)$(br)$(bold)$(l:food/hydration)Hydration$(): $(cfg:climate.bunchberry.hydration)%$(br2)Bunchberry bushes grow from May to July, start flowering in August and September, and bear fruit in October.$(br2)They can be found in forests.",
       "title": "Bunchberry Bush"
     },
     {
@@ -2868,7 +3099,7 @@
     {
       "type": "patchouli:text",
       "anchor": "gooseberry",
-      "text": "$(bold)$(l:the_world/climate#temperature)Temperature$(): -7 - 12.2 °C$(br)$(bold)$(l:mechanics/hydration)Hydration$(): 24 - 100 %$(br2)Gooseberry bushes grow from April to July, start flowering in August and September, and bear fruit in October.$(br2)They can be found in forests.",
+      "text": "Can be found in regions with: $(br)$(bold)$(l:core_mechanics/climate#temperature)Temperature$(): $(cfg:temperature:-7) - $(cfg:temperature:12.2)$(br)$(bold)$(l:core_mechanics/climate#rainfall)Rainfall$(): 200 - 500mm$(br2)Conditions required for growth:$(br)$(bold)$(l:core_mechanics/climate#temperature)Temperature$(): $(cfg:climate.gooseberry.temperature)$(br)$(bold)$(l:food/hydration)Hydration$(): $(cfg:climate.gooseberry.hydration)%$(br2)Gooseberry bushes grow from April to July, start flowering in August and September, and bear fruit in October.$(br2)They can be found in forests.",
       "title": "Gooseberry Bush"
     },
     {
@@ -2932,7 +3163,7 @@
     {
       "type": "patchouli:text",
       "anchor": "snowberry",
-      "text": "$(bold)$(l:the_world/climate#temperature)Temperature$(): -10.6 - 5 °C$(br)$(bold)$(l:mechanics/hydration)Hydration$(): 24 - 100 %$(br2)Snowberry bushes grow from March to June, start flowering in July and August, and bear fruit in September.$(br2)They can be found in forests.",
+      "text": "Can be found in regions with: $(br)$(bold)$(l:core_mechanics/climate#temperature)Temperature$(): $(cfg:temperature:-10.6) - $(cfg:temperature:5)$(br)$(bold)$(l:core_mechanics/climate#rainfall)Rainfall$(): 200 - 500mm$(br2)Conditions required for growth:$(br)$(bold)$(l:core_mechanics/climate#temperature)Temperature$(): $(cfg:climate.snowberry.temperature)$(br)$(bold)$(l:food/hydration)Hydration$(): $(cfg:climate.snowberry.hydration)%$(br2)Snowberry bushes grow from March to June, start flowering in July and August, and bear fruit in September.$(br2)They can be found in forests.",
       "title": "Snowberry Bush"
     },
     {
@@ -2996,7 +3227,7 @@
     {
       "type": "patchouli:text",
       "anchor": "cloudberry",
-      "text": "$(bold)$(l:the_world/climate#temperature)Temperature$(): -14.2 - 6.8 °C$(br)$(bold)$(l:mechanics/hydration)Hydration$(): 9 - 100 %$(br2)Cloudberry bushes grow from February to May, start flowering in June to August, and bear fruit in September.$(br2)They can be found in forests.",
+      "text": "Can be found in regions with: $(br)$(bold)$(l:core_mechanics/climate#temperature)Temperature$(): $(cfg:temperature:-14.2) - $(cfg:temperature:6.8)$(br)$(bold)$(l:core_mechanics/climate#rainfall)Rainfall$(): 80 - 320mm$(br2)Conditions required for growth:$(br)$(bold)$(l:core_mechanics/climate#temperature)Temperature$(): $(cfg:climate.cloudberry.temperature)$(br)$(bold)$(l:food/hydration)Hydration$(): $(cfg:climate.cloudberry.hydration)%$(br2)Cloudberry bushes grow from February to May, start flowering in June to August, and bear fruit in September.$(br2)They can be found in forests.",
       "title": "Cloudberry Bush"
     },
     {
@@ -3060,7 +3291,7 @@
     {
       "type": "patchouli:text",
       "anchor": "strawberry",
-      "text": "$(bold)$(l:the_world/climate#temperature)Temperature$(): -1.6 - 17.6 °C$(br)$(bold)$(l:mechanics/hydration)Hydration$(): 16 - 100 %$(br2)Strawberry bushes grow from October to December, start flowering in January and February, and bear fruit in March.$(br2)They can be found in forests.",
+      "text": "Can be found in regions with: $(br)$(bold)$(l:core_mechanics/climate#temperature)Temperature$(): $(cfg:temperature:-1.6) - $(cfg:temperature:17.6)$(br)$(bold)$(l:core_mechanics/climate#rainfall)Rainfall$(): 140 - 400mm$(br2)Conditions required for growth:$(br)$(bold)$(l:core_mechanics/climate#temperature)Temperature$(): $(cfg:climate.strawberry.temperature)$(br)$(bold)$(l:food/hydration)Hydration$(): $(cfg:climate.strawberry.hydration)%$(br2)Strawberry bushes grow from October to December, start flowering in January and February, and bear fruit in March.$(br2)They can be found in forests.",
       "title": "Strawberry Bush"
     },
     {
@@ -3124,7 +3355,7 @@
     {
       "type": "patchouli:text",
       "anchor": "wintergreen_berry",
-      "text": "$(bold)$(l:the_world/climate#temperature)Temperature$(): -8.8 - 6.8 °C$(br)$(bold)$(l:mechanics/hydration)Hydration$(): 12 - 100 %$(br2)Wintergreen berry bushes grow from May to September, start flowering in October and November, and bear fruit in December.$(br2)They can be found in forests.",
+      "text": "Can be found in regions with: $(br)$(bold)$(l:core_mechanics/climate#temperature)Temperature$(): $(cfg:temperature:-8.8) - $(cfg:temperature:6.8)$(br)$(bold)$(l:core_mechanics/climate#rainfall)Rainfall$(): 100 - 370mm$(br2)Conditions required for growth:$(br)$(bold)$(l:core_mechanics/climate#temperature)Temperature$(): $(cfg:climate.wintergreen_berry.temperature)$(br)$(bold)$(l:food/hydration)Hydration$(): $(cfg:climate.wintergreen_berry.hydration)%$(br2)Wintergreen berry bushes grow from May to September, start flowering in October and November, and bear fruit in December.$(br2)They can be found in forests.",
       "title": "Wintergreen Berry Bush"
     },
     {
@@ -3188,7 +3419,7 @@
     {
       "type": "patchouli:text",
       "anchor": "cranberry",
-      "text": "$(bold)$(l:the_world/climate#temperature)Temperature$(): -14.2 - 8.6 °C$(br)$(bold)$(l:mechanics/hydration)Hydration$(): 30 - 100 %$(br2)Cranberry bushes grow from March to June, start flowering in July and August, and bear fruit in September.$(br2)They can be found in forests. Unlike most small bushes, cranberry bushes are grown underwater.",
+      "text": "Can be found in regions with: $(br)$(bold)$(l:core_mechanics/climate#temperature)Temperature$(): $(cfg:temperature:-14.2) - $(cfg:temperature:8.6)$(br)$(bold)$(l:core_mechanics/climate#rainfall)Rainfall$(): 250 - 500mm$(br2)Conditions required for growth:$(br)$(bold)$(l:core_mechanics/climate#temperature)Temperature$(): $(cfg:climate.cranberry.temperature)$(br)$(bold)$(l:food/hydration)Hydration$(): $(cfg:climate.cranberry.hydration)%$(br2)Cranberry bushes grow from March to June, start flowering in July and August, and bear fruit in September.$(br2)They can be found in forests. Unlike most small bushes, cranberry bushes are grown underwater.",
       "title": "Cranberry Bush"
     },
     {
@@ -3292,45 +3523,6 @@
           "text": "Dec"
         },
         {
-          "text": "Snowberry"
-        },
-        {
-          "fill": "0xa8986a"
-        },
-        {
-          "fill": "0xa8986a"
-        },
-        {
-          "fill": "0x6ab553"
-        },
-        {
-          "fill": "0x6ab553"
-        },
-        {
-          "fill": "0x6ab553"
-        },
-        {
-          "fill": "0x6ab553"
-        },
-        {
-          "fill": "0xcca0db"
-        },
-        {
-          "fill": "0xcca0db"
-        },
-        {
-          "fill": "0xa217ff"
-        },
-        {
-          "fill": "0xa8986a"
-        },
-        {
-          "fill": "0xa8986a"
-        },
-        {
-          "fill": "0xa8986a"
-        },
-        {
           "text": "Bunchberry"
         },
         {
@@ -3401,6 +3593,45 @@
         },
         {
           "fill": "0xa217ff"
+        },
+        {
+          "fill": "0xa8986a"
+        },
+        {
+          "fill": "0xa8986a"
+        },
+        {
+          "text": "Snowberry"
+        },
+        {
+          "fill": "0xa8986a"
+        },
+        {
+          "fill": "0xa8986a"
+        },
+        {
+          "fill": "0x6ab553"
+        },
+        {
+          "fill": "0x6ab553"
+        },
+        {
+          "fill": "0x6ab553"
+        },
+        {
+          "fill": "0x6ab553"
+        },
+        {
+          "fill": "0xcca0db"
+        },
+        {
+          "fill": "0xcca0db"
+        },
+        {
+          "fill": "0xa217ff"
+        },
+        {
+          "fill": "0xa8986a"
         },
         {
           "fill": "0xa8986a"
@@ -3499,6 +3730,9 @@
           "fill": "0xa8986a"
         },
         {
+          "fill": "0xa8986a"
+        },
+        {
           "fill": "0x6ab553"
         },
         {
@@ -3521,9 +3755,6 @@
         },
         {
           "fill": "0xa217ff"
-        },
-        {
-          "fill": "0xa8986a"
         },
         {
           "text": "Cranberry"
@@ -3565,8 +3796,8 @@
           "fill": "0xa8986a"
         }
       ],
-      "text": "The fruiting calendar for berry bushes.",
-      "title": "Berry Bushes",
+      "text": "The fruiting calendar for small berry bushes.",
+      "title": "Small Berry Bushes",
       "legend": [
         {
           "text": "Dormant",
@@ -3599,7 +3830,7 @@
     }
   ],
   "read_by_default": true,
-  "sortnum": 5,
+  "sortnum": 4,
   "extra_recipe_mappings": {
     "tfc:food/cherry": 8,
     "tfc:plant/cherry_sapling": 8,
@@ -3627,19 +3858,19 @@
     "tfc:plant/blueberry_bush": 36,
     "tfc:food/elderberry": 38,
     "tfc:plant/elderberry_bush": 38,
-    "tfc:food/bunchberry": 42,
-    "tfc:plant/bunchberry_bush": 42,
-    "tfc:food/gooseberry": 44,
-    "tfc:plant/gooseberry_bush": 44,
-    "tfc:food/snowberry": 46,
-    "tfc:plant/snowberry_bush": 46,
-    "tfc:food/cloudberry": 48,
-    "tfc:plant/cloudberry_bush": 48,
-    "tfc:food/strawberry": 50,
-    "tfc:plant/strawberry_bush": 50,
-    "tfc:food/wintergreen_berry": 52,
-    "tfc:plant/wintergreen_berry_bush": 52,
-    "tfc:food/cranberry": 54,
-    "tfc:plant/cranberry_bush": 54
+    "tfc:food/bunchberry": 44,
+    "tfc:plant/bunchberry_bush": 44,
+    "tfc:food/gooseberry": 46,
+    "tfc:plant/gooseberry_bush": 46,
+    "tfc:food/snowberry": 48,
+    "tfc:plant/snowberry_bush": 48,
+    "tfc:food/cloudberry": 50,
+    "tfc:plant/cloudberry_bush": 50,
+    "tfc:food/strawberry": 52,
+    "tfc:plant/strawberry_bush": 52,
+    "tfc:food/wintergreen_berry": 54,
+    "tfc:plant/wintergreen_berry_bush": 54,
+    "tfc:food/cranberry": 56,
+    "tfc:plant/cranberry_bush": 56
   }
 }

@@ -17,6 +17,10 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 
 import net.dries007.tfc.common.TFCTags;
+import net.dries007.tfc.common.blocks.TFCBlockStateProperties;
+import net.dries007.tfc.common.blocks.crop.DoubleCropBlock;
+import net.dries007.tfc.common.blocks.plant.ITallPlant;
+import net.dries007.tfc.common.blocks.plant.TFCTallGrassBlock;
 
 public class ScytheItem extends ToolItem implements CreativeMiningTool
 {
@@ -42,12 +46,17 @@ public class ScytheItem extends ToolItem implements CreativeMiningTool
     {
         if (entity instanceof ServerPlayer player)
         {
+            final BlockPos skipPos = isLowerHalfOfPlant(state) ? origin.above() : null;
             for (BlockPos pos : BlockPos.betweenClosed(origin.offset(-1, -1, -1), origin.offset(1, 1, 1)))
             {
                 final BlockState stateAt = level.getBlockState(pos);
-                if (!pos.equals(origin) && isCorrectToolForDrops(stack, stateAt))
+                if (!pos.equals(origin) && !pos.equals(skipPos) && isCorrectToolForDrops(stack, stateAt))
                 {
-                    if (!player.isCreative())
+                    if (stateAt.getBlock() instanceof TFCTallGrassBlock plant && stateAt.getValue(TFCBlockStateProperties.TALL_PLANT_PART) == ITallPlant.Part.UPPER)
+                    {
+                        plant.harvestLowerHalf(level, pos, player);
+                    }
+                    else if (!player.isCreative())
                     {
                         Block.dropResources(stateAt, level, pos, stateAt.hasBlockEntity() ? level.getBlockEntity(pos) : null, player, player.getMainHandItem());
                     }
@@ -56,5 +65,11 @@ public class ScytheItem extends ToolItem implements CreativeMiningTool
                 }
             }
         }
+    }
+
+    private static boolean isLowerHalfOfPlant(BlockState state)
+    {
+        return (state.hasProperty(TFCBlockStateProperties.TALL_PLANT_PART) && state.getValue(TFCBlockStateProperties.TALL_PLANT_PART) == ITallPlant.Part.LOWER)
+            || (state.hasProperty(TFCBlockStateProperties.DOUBLE_CROP_PART) && state.getValue(TFCBlockStateProperties.DOUBLE_CROP_PART) == DoubleCropBlock.Part.BOTTOM);
     }
 }

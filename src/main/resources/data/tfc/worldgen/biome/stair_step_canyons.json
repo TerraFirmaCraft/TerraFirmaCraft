@@ -12,6 +12,7 @@
   "carvers": {
     "air": [
       "tfc:cave",
+      "tfc:deep_cave",
       "tfc:canyon"
     ],
     "liquid": []
@@ -24,6 +25,7 @@
     "#tfc:in_biome/surface_structures",
     "#tfc:in_biome/strongholds",
     "#tfc:in_biome/veins",
+    "#tfc:in_biome/veins/kaolin",
     "#tfc:in_biome/underground_decoration",
     "#tfc:in_biome/large_features/stair_step_canyons",
     "#tfc:in_biome/surface_decoration/stair_step_canyons",
@@ -62,10 +64,18 @@
         "maxCount": 4
       }
     ],
+    "ambient": [
+      {
+        "type": "minecraft:bat",
+        "weight": 10,
+        "minCount": 8,
+        "maxCount": 8
+      }
+    ],
     "creature": [
       {
         "type": "tfc:crocodile",
-        "weight": 20,
+        "weight": 10,
         "minCount": 1,
         "maxCount": 1
       },
@@ -156,6 +166,18 @@
       {
         "type": "tfc:sabertooth",
         "weight": 2,
+        "minCount": 1,
+        "maxCount": 1
+      },
+      {
+        "type": "tfc:cougar",
+        "weight": 2,
+        "minCount": 1,
+        "maxCount": 1
+      },
+      {
+        "type": "tfc:panther",
+        "weight": 1,
         "minCount": 1,
         "maxCount": 1
       },
@@ -286,6 +308,18 @@
         "maxCount": 3
       },
       {
+        "type": "tfc:dromedary_camel",
+        "weight": 1,
+        "minCount": 1,
+        "maxCount": 3
+      },
+      {
+        "type": "tfc:bactrian_camel",
+        "weight": 1,
+        "minCount": 1,
+        "maxCount": 3
+      },
+      {
         "type": "tfc:ocelot",
         "weight": 1,
         "minCount": 1,
@@ -296,6 +330,12 @@
         "weight": 1,
         "minCount": 2,
         "maxCount": 4
+      },
+      {
+        "type": "tfc:armadillo",
+        "weight": 1,
+        "minCount": 2,
+        "maxCount": 3
       }
     ]
   },

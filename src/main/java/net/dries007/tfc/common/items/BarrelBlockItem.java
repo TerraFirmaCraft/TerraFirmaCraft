@@ -12,7 +12,6 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.ClipContext;
@@ -27,6 +26,7 @@ import org.jetbrains.annotations.Nullable;
 
 import net.dries007.tfc.common.blocks.devices.BarrelBlock;
 import net.dries007.tfc.common.blocks.devices.SealableDeviceBlock;
+import net.dries007.tfc.common.component.TFCComponents;
 import net.dries007.tfc.common.fluids.FluidHelpers;
 import net.dries007.tfc.util.BlockItemPlacement;
 import net.dries007.tfc.util.Helpers;
@@ -76,7 +76,7 @@ public class BarrelBlockItem extends TooltipBlockItem implements Rackable
             BlockState barrelState = blockItem.getStateForPlacement(level, pos)
                 .setValue(BarrelBlock.FACING, player.getDirection().getOpposite())
                 .setValue(BarrelBlock.RACK, true)
-                .setValue(BarrelBlock.SEALED, true);
+                .setValue(BarrelBlock.SEALED, item.has(TFCComponents.BARREL));
             barrelState = BlockItemPlacement.updateBlockStateFromTag(pos, level, item, barrelState);
             level.setBlockAndUpdate(pos, barrelState);
             Objects.requireNonNull(level.getBlockEntity(pos)).applyComponentsFromItemStack(item);

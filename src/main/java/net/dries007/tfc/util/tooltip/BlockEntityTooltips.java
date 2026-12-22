@@ -7,6 +7,7 @@
 package net.dries007.tfc.util.tooltip;
 
 import java.util.Map;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
@@ -14,6 +15,7 @@ import it.unimi.dsi.fastutil.objects.Object2IntMap;
 import it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.util.Mth;
@@ -22,17 +24,23 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.FireBlock;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import net.neoforged.neoforge.items.IItemHandler;
 import org.jetbrains.annotations.Nullable;
 
+import net.dries007.tfc.client.ClimateRenderCache;
 import net.dries007.tfc.common.blockentities.AbstractFirepitBlockEntity;
+import net.dries007.tfc.common.blockentities.AnemometerBlockEntity;
 import net.dries007.tfc.common.blockentities.BarrelBlockEntity;
 import net.dries007.tfc.common.blockentities.BellowsBlockEntity;
 import net.dries007.tfc.common.blockentities.BlastFurnaceBlockEntity;
 import net.dries007.tfc.common.blockentities.BloomBlockEntity;
 import net.dries007.tfc.common.blockentities.BloomeryBlockEntity;
+import net.dries007.tfc.common.blockentities.BuoyBlockEntity;
 import net.dries007.tfc.common.blockentities.CalendarClockBlockEntity;
 import net.dries007.tfc.common.blockentities.CharcoalForgeBlockEntity;
 import net.dries007.tfc.common.blockentities.ComposterBlockEntity;
@@ -40,32 +48,43 @@ import net.dries007.tfc.common.blockentities.CropBlockEntity;
 import net.dries007.tfc.common.blockentities.CrucibleBlockEntity;
 import net.dries007.tfc.common.blockentities.DecayingBlockEntity;
 import net.dries007.tfc.common.blockentities.FireboxBlockEntity;
+import net.dries007.tfc.common.blockentities.HotPouredGlassBlockEntity;
+import net.dries007.tfc.common.blockentities.IHeatable;
 import net.dries007.tfc.common.blockentities.IngotPileBlockEntity;
 import net.dries007.tfc.common.blockentities.LampBlockEntity;
 import net.dries007.tfc.common.blockentities.LoomBlockEntity;
-import net.dries007.tfc.common.blockentities.MoldBlockEntity;
+import net.dries007.tfc.common.blockentities.MoldTableBlockEntity;
 import net.dries007.tfc.common.blockentities.NestBoxBlockEntity;
 import net.dries007.tfc.common.blockentities.PitKilnBlockEntity;
 import net.dries007.tfc.common.blockentities.PlacedItemBlockEntity;
 import net.dries007.tfc.common.blockentities.PotBlockEntity;
 import net.dries007.tfc.common.blockentities.PowderkegBlockEntity;
+import net.dries007.tfc.common.blockentities.ScrapingBlockEntity;
+import net.dries007.tfc.common.blockentities.ThermometerBlockEntity;
 import net.dries007.tfc.common.blockentities.TickCounterBlockEntity;
-import net.dries007.tfc.common.blockentities.TickCountingBranchBlockEntity;
+import net.dries007.tfc.common.blockentities.TickingPlantBlockEntity;
+import net.dries007.tfc.common.blockentities.VaneBlockEntity;
+import net.dries007.tfc.common.blockentities.LobsterTrapBlockEntity;
+import net.dries007.tfc.common.blockentities.rotation.PowerLoomBlockEntity;
 import net.dries007.tfc.common.blockentities.rotation.RotatingBlockEntity;
+import net.dries007.tfc.common.blockentities.rotation.TripHammerBlockEntity;
 import net.dries007.tfc.common.blockentities.rotation.WaterWheelBlockEntity;
 import net.dries007.tfc.common.blockentities.rotation.WindmillBlockEntity;
 import net.dries007.tfc.common.blocks.BloomBlock;
 import net.dries007.tfc.common.blocks.FireboxBlock;
 import net.dries007.tfc.common.blocks.HotPouredGlassBlock;
-import net.dries007.tfc.common.blocks.ShelfBlock;
+import net.dries007.tfc.common.blocks.TFCBlockStateProperties;
 import net.dries007.tfc.common.blocks.TFCCandleBlock;
 import net.dries007.tfc.common.blocks.TFCCandleCakeBlock;
 import net.dries007.tfc.common.blocks.TFCTorchBlock;
 import net.dries007.tfc.common.blocks.TFCWallTorchBlock;
+import net.dries007.tfc.common.blocks.TripHammerBlock;
+import net.dries007.tfc.common.blocks.BuoyBlock;
 import net.dries007.tfc.common.blocks.crop.CropBlock;
 import net.dries007.tfc.common.blocks.crop.DecayingBlock;
 import net.dries007.tfc.common.blocks.crop.DoubleCropBlock;
 import net.dries007.tfc.common.blocks.crop.DoubleCropBlock.Part;
+import net.dries007.tfc.common.blocks.devices.AnemometerBlock;
 import net.dries007.tfc.common.blocks.devices.BarrelBlock;
 import net.dries007.tfc.common.blocks.devices.BellowsBlock;
 import net.dries007.tfc.common.blocks.devices.BlastFurnaceBlock;
@@ -78,17 +97,23 @@ import net.dries007.tfc.common.blocks.devices.FirepitBlock;
 import net.dries007.tfc.common.blocks.devices.IngotPileBlock;
 import net.dries007.tfc.common.blocks.devices.JackOLanternBlock;
 import net.dries007.tfc.common.blocks.devices.LampBlock;
-import net.dries007.tfc.common.blocks.devices.MoldBlock;
+import net.dries007.tfc.common.blocks.LobsterTrapBlock;
+import net.dries007.tfc.common.blocks.devices.MoldTableBlock;
 import net.dries007.tfc.common.blocks.devices.NestBoxBlock;
 import net.dries007.tfc.common.blocks.devices.PitKilnBlock;
 import net.dries007.tfc.common.blocks.devices.PlacedItemBlock;
 import net.dries007.tfc.common.blocks.devices.PowderkegBlock;
+import net.dries007.tfc.common.blocks.devices.PowerLoomBlock;
 import net.dries007.tfc.common.blocks.devices.QuernBlock;
+import net.dries007.tfc.common.blocks.devices.ScrapingBlock;
 import net.dries007.tfc.common.blocks.devices.TFCComposterBlock;
+import net.dries007.tfc.common.blocks.devices.ThermometerBlock;
+import net.dries007.tfc.common.blocks.devices.VaneBlock;
 import net.dries007.tfc.common.blocks.plant.fruit.FruitTreeSaplingBlock;
 import net.dries007.tfc.common.blocks.rotation.AbstractShaftAxleBlock;
 import net.dries007.tfc.common.blocks.rotation.ClutchBlock;
 import net.dries007.tfc.common.blocks.rotation.CrankshaftBlock;
+import net.dries007.tfc.common.blocks.rotation.CreativeRotationBlock;
 import net.dries007.tfc.common.blocks.rotation.EncasedAxleBlock;
 import net.dries007.tfc.common.blocks.rotation.GearBoxBlock;
 import net.dries007.tfc.common.blocks.rotation.WaterWheelBlock;
@@ -105,13 +130,15 @@ import net.dries007.tfc.common.items.Powder;
 import net.dries007.tfc.common.items.TFCItems;
 import net.dries007.tfc.common.recipes.BloomeryRecipe;
 import net.dries007.tfc.common.recipes.LoomRecipe;
+import net.dries007.tfc.config.ItemTemperatureDisplayStyle;
+import net.dries007.tfc.common.recipes.ScrapingRecipe;
 import net.dries007.tfc.config.TFCConfig;
+import net.dries007.tfc.config.ClimateTemperatureDisplayStyle;
 import net.dries007.tfc.util.Helpers;
 import net.dries007.tfc.util.calendar.Calendars;
 import net.dries007.tfc.util.data.LampFuel;
 import net.dries007.tfc.util.rotation.Rotation;
-
-import static net.dries007.tfc.common.blocks.TFCBlocks.*;
+import net.dries007.tfc.util.tracker.WeatherHelpers;
 
 /**
  * Common tooltips that can be displayed for various block entities via external sources.
@@ -147,6 +174,7 @@ public final class BlockEntityTooltips
         callback.register("mud_bricks", MUD_BRICKS, DryingBricksBlock.class);
         callback.register("decaying", DECAYING, DecayingBlock.class);
         callback.register("loom", LOOM, TFCLoomBlock.class);
+        callback.register("power_loom", POWER_LOOM, PowerLoomBlock.class);
         callback.register("ingot_pile", INGOT_PILE, IngotPileBlock.class);
         callback.register("axle", ROTATING, AbstractShaftAxleBlock.class);
         callback.register("encased_axle", ROTATING, EncasedAxleBlock.class);
@@ -154,18 +182,27 @@ public final class BlockEntityTooltips
         callback.register("gearbox", ROTATING, GearBoxBlock.class);
         callback.register("crankshaft", ROTATING, CrankshaftBlock.class);
         callback.register("quern", ROTATING, QuernBlock.class);
+        callback.register("creative_motor", ROTATIONAL_SOURCE, CreativeRotationBlock.class);
         callback.register("water_wheel", ROTATIONAL_SOURCE, WaterWheelBlock.class);
         callback.register("windmill", ROTATIONAL_SOURCE, WindmillBlock.class);
         callback.register("hot_poured_glass", HOT_POURED_GLASS, HotPouredGlassBlock.class);
-        callback.register("mold_table", MOLD_TABLE, MoldBlock.class);
+        callback.register("mold_table", MOLD_TABLE, MoldTableBlock.class);
         callback.register("placed_item", PLACED_ITEM, PlacedItemBlock.class);
-        callback.register("shelf", PLACED_ITEM, ShelfBlock.class);
+        callback.register("calendar_clock", CALENDAR_CLOCK, CalendarClockBlock.class);
+        callback.register("thermometer", THERMOMETER, ThermometerBlock.class);
+        callback.register("anemometer", ANEMOMETER, AnemometerBlock.class);
+        callback.register("vane", VANE, VaneBlock.class);
+        callback.register("trip_hammer", TRIP_HAMMER, TripHammerBlock.class);
+        callback.register("scraping", SCRAPING, ScrapingBlock.class);
+        callback.register("buoy", BUOY, BuoyBlock.class);
+        callback.register("lobster_trap", LOBSTER_TRAP, LobsterTrapBlock.class);
     }
 
     public static final BlockEntityTooltip HOT_POURED_GLASS = (level, state, pos, entity, tooltip) -> {
-        if (state.getBlock() instanceof HotPouredGlassBlock && !state.getValue(HotPouredGlassBlock.FLAT))
+        if (state.getBlock() instanceof HotPouredGlassBlock && entity instanceof HotPouredGlassBlockEntity glass && !state.getValue(HotPouredGlassBlock.FLAT))
         {
             tooltip.accept(Component.translatable("tfc.tooltip.glass.flatten_me"));
+            timeLeft(level, tooltip, HotPouredGlassBlockEntity.TICKS_TO_DESTROY - Calendars.get(level).getTicks() + glass.getCreated());
         }
     };
 
@@ -205,6 +242,71 @@ public final class BlockEntityTooltips
         if (entity instanceof IngotPileBlockEntity pile)
         {
             pile.fillTooltip(tooltip);
+        }
+    };
+
+    public static final BlockEntityTooltip CALENDAR_CLOCK = (level, state, pos, entity, tooltip) -> {
+        if (entity instanceof CalendarClockBlockEntity clock)
+        {
+            if (clock.getBlockState().getValue(CalendarClockBlock.MODE).equals(CalendarClockBlock.Mode.HOUR))
+            {
+                tooltip.accept(Component.translatable("tfc.tooltip.calendar_clock_hour_mode"));
+            }
+            else if (clock.getBlockState().getValue(CalendarClockBlock.MODE).equals(CalendarClockBlock.Mode.MONTH))
+            {
+                tooltip.accept(Component.translatable("tfc.tooltip.calendar_clock_month_mode"));
+            }
+            else
+            {
+                tooltip.accept(Component.translatable("tfc.tooltip.calendar_clock_timer_mode"));
+            }
+
+            tooltip.accept(Calendars.CLIENT.getTimeAndDate());
+        }
+    };
+
+    public static final BlockEntityTooltip THERMOMETER = (level, state, pos, entity, tooltip) -> {
+        if (entity instanceof ThermometerBlockEntity thermometer)
+        {
+            if (thermometer.getBlockState().getValue(TFCBlockStateProperties.THERMOMETER_ATTACHED))
+            {
+                tooltip.accept(Component.translatable("tfc.tooltip.thermometer_device_mode"));
+                final Direction direction = state.getValue(BlockStateProperties.HORIZONTAL_FACING).getOpposite();
+                float temperature = 0;
+                if (level.getBlockEntity(pos.relative(direction)) instanceof IHeatable heatable)
+                {
+                    temperature = heatable.getTemperature();
+                }
+
+                final ItemTemperatureDisplayStyle style = TFCConfig.CLIENT.heatTooltipStyle.get();
+                final Component temperatureComponent = Objects.requireNonNull(style.formatRange(temperature));
+
+                tooltip.accept(temperatureComponent);
+            }
+            else
+            {
+                tooltip.accept(Component.translatable("tfc.tooltip.thermometer_ambient_mode"));
+
+                final ClimateTemperatureDisplayStyle style = TFCConfig.CLIENT.climateTooltipStyle.get();
+                final Component temperatureComponent = Objects.requireNonNull(style.formatRange(ClimateRenderCache.INSTANCE.getInstantTemperature()));
+
+                tooltip.accept(temperatureComponent);
+            }
+        }
+    };
+
+    public static final BlockEntityTooltip ANEMOMETER = (level, state, pos, entity, tooltip) -> {
+        if (entity instanceof AnemometerBlockEntity anemometer)
+        {
+            float speed = WeatherHelpers.windKMH(ClimateRenderCache.INSTANCE.getWind());
+            tooltip.accept(Component.translatable("tfc.tooltip.anemometer_speed", String.format("%.0f", speed)));
+        }
+    };
+
+    public static final BlockEntityTooltip VANE = (level, state, pos, entity, tooltip) -> {
+        if (entity instanceof VaneBlockEntity vane)
+        {
+            tooltip.accept(Component.translatable("tfc.tooltip.vane_direction", WeatherHelpers.windGranularCardinal(ClimateRenderCache.INSTANCE.getWind())));
         }
     };
 
@@ -380,7 +482,7 @@ public final class BlockEntityTooltips
     };
 
     public static final BlockEntityTooltip FRUIT_TREE_SAPLING = (level, state, pos, entity, tooltip) -> {
-        if (entity instanceof TickCountingBranchBlockEntity counter && state.getBlock() instanceof FruitTreeSaplingBlock sapling)
+        if (entity instanceof TickingPlantBlockEntity counter && state.getBlock() instanceof FruitTreeSaplingBlock sapling)
         {
             timeLeft(level, tooltip, sapling.getTicksToGrow() - counter.getTicksSinceUpdate(), Component.translatable("tfc.jade.ready_to_grow"));
         }
@@ -406,26 +508,21 @@ public final class BlockEntityTooltips
                 if (fuel.burnRate() != -1)
                 {
                     tooltip.accept(Component.translatable("tfc.jade.burn_rate", fuel.burnRate()));
-                }
-                if (state.getValue(LampBlock.LIT))
-                {
-                    if (fuel.burnRate() == -1)
+
+                    final IFluidHandler fluidHandler = Helpers.getCapability(Capabilities.FluidHandler.BLOCK, lamp);
+                    if (fluidHandler != null)
                     {
-                        tooltip.accept(Component.translatable("tfc.jade.burn_forever"));
-                    }
-                    else
-                    {
-                        final IFluidHandler fluidHandler = Helpers.getCapability(Capabilities.FluidHandler.BLOCK, lamp);
-                        if (fluidHandler != null)
+                        final int fluid = fluidHandler.getFluidInTank(0).getAmount();
+                        if (fluid > 0)
                         {
-                            final int fluid = fluidHandler.getFluidInTank(0).getAmount();
-                            if (fluid > 0)
-                            {
-                                // ticks / mB * mB = ticks
-                                timeLeft(level, tooltip, (long) fluid * fuel.burnRate());
-                            }
+                            // ticks / mB * mB = ticks
+                            timeLeft(level, tooltip, (long) fluid * fuel.burnRate());
                         }
                     }
+                }
+                else if (state.getValue(LampBlock.LIT))
+                {
+                    tooltip.accept(Component.translatable("tfc.jade.burn_forever"));
                 }
             }
         }
@@ -500,6 +597,18 @@ public final class BlockEntityTooltips
         }
     };
 
+    public static final BlockEntityTooltip POWER_LOOM = (level, state, pos, entity, tooltip) -> {
+        if (entity instanceof PowerLoomBlockEntity loom)
+        {
+            getRotationComponent(loom).ifPresent(tooltip);
+            final LoomRecipe recipe = loom.getRecipe();
+            if (recipe != null)
+            {
+                tooltip.accept(Component.translatable("tfc.jade.loom_progress", loom.getProgress(), recipe.getStepCount(), recipe.getResultItem(level.registryAccess()).getDisplayName()));
+            }
+        }
+    };
+
     public static final BlockEntityTooltip LOOM = (level, state, pos, entity, tooltip) -> {
         if (entity instanceof LoomBlockEntity loom)
         {
@@ -512,7 +621,7 @@ public final class BlockEntityTooltips
     };
 
     public static final BlockEntityTooltip MOLD_TABLE = (level, state, pos, entity, tooltip) -> {
-        if (entity instanceof MoldBlockEntity mold)
+        if (entity instanceof MoldTableBlockEntity mold)
         {
             heat(tooltip, mold.getInventory().getTemperature());
         }
@@ -525,14 +634,77 @@ public final class BlockEntityTooltips
         }
     };
 
-    public static final BlockEntityTooltip PLACED_ITEM = (level, state, pos, entity, tooltip) -> {
+    public static final BlockEntityTooltip PLACED_ITEM = (level, state, pos, entity, tooltip) -> placedItem(entity, tooltip, null);
+
+    public static void placedItem(@Nullable BlockEntity entity, Consumer<Component> tooltip, float @Nullable [] temperatures)
+    {
         if (entity instanceof PlacedItemBlockEntity placedItem)
         {
-            for (ItemStack stack : Helpers.iterate(placedItem.getInventory()))
+            final IItemHandler inventory = placedItem.getInventory();
+            for (int slot = 0; slot < inventory.getSlots(); slot++)
             {
+                final ItemStack stack = inventory.getStackInSlot(slot);
                 if (!stack.isEmpty())
+                {
                     tooltip.accept(stack.getHoverName());
+
+                    heat(tooltip, temperatures != null && slot < temperatures.length ? temperatures[slot] : HeatCapability.getTemperature(stack));
+                }
             }
+        }
+    }
+
+    public static final BlockEntityTooltip TRIP_HAMMER = (level, state, pos, entity, tooltip) -> {
+        if (entity instanceof TripHammerBlockEntity tripHammer)
+        {
+            ItemStack stack = tripHammer.getInventory().getStackInSlot(0);
+            if (tripHammer.isItemValid(0, stack))
+            {
+                tooltip.accept(stack.getHoverName());
+                if (stack.isDamageableItem())
+                {
+                    final int total = stack.getMaxDamage();
+                    final int remaining = stack.getMaxDamage() - stack.getDamageValue();
+                    tooltip.accept(Component.translatable("item.durability", remaining, total));
+                }
+            }
+        }
+    };
+
+    public static final BlockEntityTooltip SCRAPING = (level, state, pos, entity, tooltip) -> {
+        if (entity instanceof ScrapingBlockEntity scraping && !scraping.isComplete())
+        {
+            final ItemStack stack = scraping.getInventory().getStackInSlot(0);
+            final ScrapingRecipe recipe = ScrapingRecipe.getRecipe(stack);
+            if (recipe != null)
+            {
+                tooltip.accept(Component.empty().append(stack.getHoverName()).append(" > ").append(recipe.assemble(stack).getHoverName()));
+            }
+        }
+    };
+
+    public static final BlockEntityTooltip BUOY = (level, state, pos, entity, tooltip) -> {
+        if (entity instanceof BuoyBlockEntity buoy)
+        {
+            if (!buoy.hasTrap())
+            {
+                tooltip.accept(Component.translatable("tfc.jade.buoy.no_trap"));
+            }
+            else if (buoy.isTrapDisconnected())
+            {
+                tooltip.accept(Component.translatable("tfc.jade.buoy.line_broken", buoy.getRopes()));
+            }
+            else
+            {
+                tooltip.accept(Component.translatable("tfc.jade.buoy.trap", buoy.getRopes()));
+            }
+        }
+    };
+
+    public static final BlockEntityTooltip LOBSTER_TRAP = (level, state, pos, entity, tooltip) -> {
+        if (entity instanceof LobsterTrapBlockEntity trap)
+        {
+            tooltip.accept(Component.translatable("tfc.jade.lobster_trap.bait", trap.getBait(), LobsterTrapBlockEntity.BAIT_PER_ITEM));
         }
     };
 

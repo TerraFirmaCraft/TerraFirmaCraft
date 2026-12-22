@@ -11,7 +11,6 @@ import java.util.function.BiFunction;
 import java.util.function.Function;
 import java.util.function.Supplier;
 import net.minecraft.core.Direction;
-import net.minecraft.tags.FluidTags;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.PlaceOnWaterBlockItem;
@@ -20,7 +19,6 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
-import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.level.pathfinder.PathType;
@@ -30,14 +28,12 @@ import net.dries007.tfc.common.TFCTags;
 import net.dries007.tfc.common.blocks.ExtendedProperties;
 import net.dries007.tfc.common.blocks.TFCBlockStateProperties;
 import net.dries007.tfc.common.blocks.TFCBlocks;
-import net.dries007.tfc.common.fluids.TFCFluids;
 import net.dries007.tfc.util.registry.RegistryPlant;
 
 /*
  * Plant slowdown speeds guidelines--use these values unless you have a reason to make an exception.
  * Standard flowers: 1f
- * Short Grass: 0.9f
- * Tall Grass: 0.8f
+ * Grass: 0.9f
  * Sparse Shrubs (Including cross-model double-tall plants, ferns, dense undergrowth): 0.6f
  * Dense Shrubs (With blocky models): 0.4f
  * Reeds: 0.6f
@@ -101,7 +97,7 @@ public enum Plant implements RegistryPlant
     CORDGRASS(BlockType.TALL_WATER, 0.6F, false, 0F, 0.27F, 0.39F, 0.5F, 0.666F, 0.92F),
     CORNFLOWER(BlockType.STANDARD, 1F, false, -0.1F, 0.28F, 0.46F, 0.57F, 0.71F, 0.93F),
     DANDELION(BlockType.STANDARD, 1F, false, -0.15F, 0.28F, 0.46F, 0.57F, 0.71F, 0.93F),
-    DEAD_BUSH(BlockType.DRY, 0.7F),
+    DEAD_BUSH(BlockType.DEAD_BUSH, 0.7F),
     DESERT_FLAME(BlockType.STANDARD, 1F, true, -0.5F, 0.33F, 0.420F, 0.5F, 0.833F, 0.92F),
     DRY_GRASS(BlockType.DRY, 0.9F),
     DUCKWEED(BlockType.FLOATING_FRESH, 0.7F),
@@ -110,7 +106,7 @@ public enum Plant implements RegistryPlant
     ELEGANT_SUNBURST_LICHEN(BlockType.CREEPING_STONE, 1.0F),
     FAN_PALM(BlockType.TALL_GRASS, 0.6f),
     FIELD_HORSETAIL(BlockType.STANDARD, 0.9F),
-    FOXGLOVE(BlockType.TALL_GRASS, 0.6F, false, -0.087F, 0.333F, 0.43F, 0.5F, 0.072F, 0.091F),
+    FOXGLOVE(BlockType.TALL_GRASS, 0.6F, false, -0.087F, 0.333F, 0.43F, 0.5F, 0.72F, 0.91F),
     GRAPE_HYACINTH(BlockType.STANDARD, 1F, false, -0.333F, 0.25F, 0.38F, 0.63F, 0.72F, 0.93F),
     GREEN_ALGAE(BlockType.FLOATING_FRESH, 0.7F),
     GUTWEED(BlockType.WATER, 0.8F),
@@ -145,7 +141,7 @@ public enum Plant implements RegistryPlant
     PENWORTEL(BlockType.SHRUB, 0.4f, true, 0.3f, 0.25f, 0.35f, 0.45f, 0.6f, 0.8f),
     PHILODENDRON(BlockType.CREEPING, 0.7F),
     PHRAGMITE(BlockType.TALL_WATER_FRESH, 0.6F, false, 0.06F, 0.23F, 0.34F, 0.43F, 0.66F, 0.88F),
-    PICKERELWEED(BlockType.TALL_WATER_FRESH, 0.6F, false, -0.9F, 0.32F, 0.43F, 0.52F, 0.77F, 0.91F),
+    PICKERELWEED(BlockType.TALL_WATER_FRESH, 0.6F, false, -0.09F, 0.32F, 0.43F, 0.52F, 0.77F, 0.91F),
     PISTIA(BlockType.FLOATING_FRESH, 0.8F),
     POPPY(BlockType.STANDARD, 1F, false, -0.25F, 0.23F, 0.33F, 0.58F, 0.79F, 0.92F),
     PRICKLY_PEAR(BlockType.PASSABLE_CACTUS, 0.3F, true, -0.13F, 0.16F, 0.32F, 0.5F, 0.75F, 0.92F),
@@ -166,7 +162,7 @@ public enum Plant implements RegistryPlant
     SARGASSUM(BlockType.FLOATING, 0.7F),
     SEA_LAVENDER(BlockType.TALL_WATER, 0.6F, false, 0.08F, 0.18F, 0.31F, 0.4F, 0.7F, 0.91F),
     SEA_PALM(BlockType.DRY, 0.6f),
-    SHAWIASH(BlockType.SHRUB, 0.9F, false, -0.09F, 0.07F, 0.14F, 0.4F, 0.85F, 0.95F),
+    SHAWIASH(BlockType.SHRUB, 0.4F, false, -0.09F, 0.07F, 0.14F, 0.4F, 0.85F, 0.95F),
     SILKEN_PINCUSHION_CACTUS(BlockType.CACTUSBED, 0f, true, -0.2f, 0.25f, 0.4f, 0.6f, 0.75f, 0.9f),
     SILVER_BROMELIAD(BlockType.PERCHED_EPIPHYTE, 0.9f),
     SILVER_SPURFLOWER(BlockType.STANDARD, 1F, false, 0.02F, 0.17F, 0.26F, 0.39F, 0.65F, 0.9F),
@@ -176,9 +172,9 @@ public enum Plant implements RegistryPlant
     SNAPDRAGON_YELLOW(BlockType.STANDARD, 1F, false, -0.06F, 0.28F, 0.4F, 0.5F, 0.72F, 0.89F),
     STRELITZIA(BlockType.STANDARD, 1F, true, -0.333F, 0.417F, 0.5F, 0.61f, 0.75f, 0.9f),
     SUNFLOWER(BlockType.TALL_GRASS, 0.6F, false, 0.12F, 0.12F, 0.21F, 0.34F, 0.63F, 0.88F),
-    SWITCHGRASS(BlockType.TALL_GRASS, 0.8F, false, -0.14F, 0.38F, 0.49F, 0.58F, 0.77F, 0.93F),
+    SWITCHGRASS(BlockType.TALL_GRASS, 0.9F, false, -0.14F, 0.38F, 0.49F, 0.58F, 0.77F, 0.93F),
     SWORD_FERN(BlockType.STANDARD, 0.6F),
-    TALL_FESCUE_GRASS(BlockType.TALL_GRASS, 0.5F),
+    TALL_FESCUE_GRASS(BlockType.TALL_GRASS, 0.9F),
     TANK_BROMELIAD(BlockType.PERCHED_EPIPHYTE, 0.9f),
     TOQUILLA_PALM(BlockType.TALL_GRASS, 0.6F),
     TRILLIUM(BlockType.STANDARD, 1F, false, -0.27F, 0.24F, 0.32F, 0.61F, 0.83F, 0.92F),
@@ -228,12 +224,13 @@ public enum Plant implements RegistryPlant
     GOLDEN_BAMBOO_SAPLING(BlockType.BAMBOO_SAPLING, 1.0F),
     ;
 
-    private static final EnumSet<Plant> SPECIAL_POTTED_PLANTS = EnumSet.of(BARREL_CACTUS, FOXGLOVE, MORNING_GLORY, MOSS, OSTRICH_FERN, REINDEER_LICHEN, ROSE, SAPPHIRE_TOWER, TOQUILLA_PALM, TREE_FERN, PHILODENDRON, SHAWIASH, BEAR_GRASS, KINNIKINNICK, AZALEA, ELEGANT_SUNBURST_LICHEN, CYCAD);
+    private static final EnumSet<Plant> SPECIAL_POTTED_PLANTS = EnumSet.of(BARREL_CACTUS, FOXGLOVE, MORNING_GLORY, MOSS, OSTRICH_FERN, REINDEER_LICHEN, ROSE, SAPPHIRE_TOWER, TOQUILLA_PALM, TREE_FERN, PHILODENDRON, SHAWIASH, BEAR_GRASS, KINNIKINNICK, AZALEA, ELEGANT_SUNBURST_LICHEN, CYCAD, HIBISCUS, MOUNTAIN_HULLWORT, LILAC, PALASH, PENWORTEL, PRICKLY_PEAR, PRICKLY_PEAR_PURPLE, QANTU, SUNFLOWER, SILKEN_PINCUSHION_CACTUS);
     private static final EnumSet<Plant> BLOCK_TINTED_PLANTS = EnumSet.of(PAMPAS_GRASS, BLUEGRASS, BROMEGRASS, FOUNTAIN_GRASS, ORCHARD_GRASS, RYEGRASS, SCUTCH_GRASS, TIMOTHY_GRASS, RADDIA_GRASS, ARROWHEAD, BUR_REED, CATTAIL, DUCKWEED, FIELD_HORSETAIL, GUTWEED, KANGAROO_PAW, KING_FERN, LADY_FERN, LICORICE_FERN, LOTUS, MORNING_GLORY, PHILODENDRON, MOSS, OSTRICH_FERN, PHRAGMITE, PICKERELWEED, PISTIA, SAGO, SEA_LAVENDER, SWITCHGRASS, SWORD_FERN, TALL_FESCUE_GRASS, TOQUILLA_PALM, WHITE_WATER_LILY, YELLOW_WATER_LILY, PURPLE_WATER_LILY, WATER_TARO, HANGING_VINES_PLANT, HANGING_VINES, SPANISH_MOSS_PLANT, SPANISH_MOSS, TREE_FERN_PLANT, TREE_FERN, IVY, JUNGLE_VINES, MAIDEN_PINK, CYCAD, RED_OAT_GRASS, ARUNDO_PLANT, ARUNDO, TANK_BROMELIAD, BUTTERCUP);
     private static final EnumSet<Plant> ITEM_TINTED_PLANTS = EnumSet.of(BLUEGRASS, BROMEGRASS, FOUNTAIN_GRASS, ORCHARD_GRASS, RYEGRASS, SCUTCH_GRASS, TIMOTHY_GRASS, RADDIA_GRASS, KING_FERN, MOSS, SAGO, SWITCHGRASS, TALL_FESCUE_GRASS, IVY, JUNGLE_VINES, HANGING_VINES, GUTWEED, RED_OAT_GRASS);
     private static final EnumSet<Plant> FLOWERPOT_TINTED_PLANTS = EnumSet.of(PHILODENDRON, MOSS, TREE_FERN);
     private static final EnumSet<Plant> FOLIAGE_COLOR_PLANTS = EnumSet.of(SWORD_FERN, OSTRICH_FERN, KING_FERN, TOQUILLA_PALM, LADY_FERN, LICORICE_FERN, BIRD_NEST_FERN);
     private static final EnumSet<Plant> WATER_COLOR_PLANTS = EnumSet.of(TANK_BROMELIAD);
+    private static final EnumSet<Plant> BROWN_COMPOST_PLANTS = EnumSet.of(HANGING_VINES, SPANISH_MOSS, LIANA, TREE_FERN, ARUNDO, DRY_PHRAGMITE, JUNGLE_VINES, CYCAD, FLAME_VINE);
 
     private final @Nullable IntegerProperty ageProperty;
     private final float speedFactor;
@@ -353,9 +350,24 @@ public enum Plant implements RegistryPlant
         return sproutingEnd;
     }
 
+    public float getSpeedFactor()
+    {
+        return speedFactor;
+    }
+
     public boolean needsItem()
     {
         return !BlockType.NO_ITEM_TYPES.contains(type);
+    }
+
+    public boolean givesBrownCompost()
+    {
+        return BROWN_COMPOST_PLANTS.contains(this) && needsItem();
+    }
+
+    public boolean givesGreenCompost()
+    {
+        return !BROWN_COMPOST_PLANTS.contains(this) && needsItem();
     }
 
     public boolean canBeSnowPiled()
@@ -405,7 +417,7 @@ public enum Plant implements RegistryPlant
 
     public boolean hasFlowerPot()
     {
-        return type == BlockType.STANDARD || type == BlockType.FLOWERBED || type == BlockType.DRY || type == BlockType.CACTUS_FLOWER || type == BlockType.BAMBOO || SPECIAL_POTTED_PLANTS.contains(this);
+        return type == BlockType.STANDARD || type == BlockType.FLOWERBED || type == BlockType.DRY || type == BlockType.DEAD_BUSH || type == BlockType.CACTUS_FLOWER || type == BlockType.BAMBOO || SPECIAL_POTTED_PLANTS.contains(this);
     }
 
     @Nullable
@@ -465,11 +477,12 @@ public enum Plant implements RegistryPlant
         SHORT_SHRUB((plant, type) -> PlantBlock.createShortShrub(plant, fire(nonSolid(plant)))),
         SHRUB((plant, type) -> PlantBlock.createShrub(plant, fire(nonSolid(plant)))),
         FLOWERBED((plant, type) -> PlantBlock.createFlowerbed(plant, fire(nonSolid(plant)))),
-        CACTUSBED((plant, type) -> TFCCactusBedBlock.createBarrel(plant, fire(solid().strength(0.25F).sound(SoundType.WOOL).offsetType(BlockBehaviour.OffsetType.XZ).dynamicShape()))),
+        CACTUSBED((plant, type) -> TFCCactusBedBlock.createCactusBed(plant, fire(solid().strength(0.25F).sound(SoundType.WOOL).dynamicShape()))),
         CACTUS_FLOWER((plant, type) -> PlantBlock.createCactusFlower(plant, fire(nonSolid(plant)).sound(SoundType.CROP))),
         CACTUS((plant, type) -> TFCCactusBlock.create(plant, fire(solid().strength(0.25F).sound(SoundType.WOOL)).pathType(PathType.DAMAGE_OTHER))),
         PASSABLE_CACTUS((plant, type) -> TFCPassableCactusBlock.create(plant, fire(nonSolid(plant).strength(0.25F).sound(SoundType.WOOL)).pathType(PathType.DAMAGE_OTHER))),
         DRY((plant, type) -> PlantBlock.createDry(plant, fire(nonSolid(plant).offsetType(BlockBehaviour.OffsetType.XZ)))),
+        DEAD_BUSH((plant, type) -> PlantBlock.createDeadBush(plant, fire(nonSolid(plant).offsetType(BlockBehaviour.OffsetType.XZ)))),
         CREEPING((plant, type) -> CreepingPlantBlock.create(plant, fire(nonSolid(plant).hasPostProcess(TFCBlocks::always)))), // Post process ensures shape is updated after world gen
         CREEPING_STONE((plant, type) -> CreepingPlantBlock.createStone(plant, fire(nonSolid(plant).hasPostProcess(TFCBlocks::always)))),
         EPIPHYTE((plant, type) -> EpiphytePlantBlock.create(plant, fire(nonSolid(plant).hasPostProcess(TFCBlocks::always)))),
@@ -494,7 +507,7 @@ public enum Plant implements RegistryPlant
         OCEAN_ROTATABLE((plant, type) -> RotatableWaterPlantBlock.create(plant, TFCBlockStateProperties.SALT_WATER, ExtendedProperties.of(nonSolid(plant).sound(SoundType.SLIME_BLOCK)))),
         KELP((plant, type) -> TFCKelpBlock.create(nonSolidTallPlant(plant).lootFrom(plant.transform()), plant.transform(), Direction.UP, BodyPlantBlock.THIN_BODY_SHAPE, TFCBlockStateProperties.SALT_WATER, plant)),
         KELP_TOP(((plant, type) -> TFCKelpTopBlock.create(nonSolidTallPlant(plant), plant.transform(), Direction.UP, BodyPlantBlock.TWISTING_THIN_SHAPE, TFCBlockStateProperties.SALT_WATER, plant))),
-        KELP_TREE((plant, type) -> KelpTreeBlock.create(ExtendedProperties.of(kelp(plant)), TFCBlockStateProperties.SALT_WATER)),
+        KELP_TREE((plant, type) -> KelpTreeBlock.create(plant, ExtendedProperties.of(kelp(plant)), TFCBlockStateProperties.SALT_WATER)),
         KELP_TREE_FLOWER((plant, type) -> KelpTreeFlowerBlock.create(kelp(plant), plant.transform())),
         FLOATING((plant, type) -> FloatingWaterPlantBlock.create(plant, () -> TFCTags.Fluids.SALT_WATER, nonSolid(plant)), PlaceOnWaterBlockItem::new),
         FLOATING_FRESH((plant, type) -> FloatingWaterPlantBlock.create(plant, () -> TFCTags.Fluids.FRESH_WATER, nonSolid(plant)), PlaceOnWaterBlockItem::new),
@@ -520,7 +533,7 @@ public enum Plant implements RegistryPlant
 
         private static BlockBehaviour.Properties nonSolid(Plant plant)
         {
-            return solid().replaceable().instabreak().speedFactor(plant.speedFactor).noCollission();
+            return solid().replaceable().instabreak().noCollission();
         }
 
         private static BlockBehaviour.Properties solidTallPlant()
@@ -530,12 +543,12 @@ public enum Plant implements RegistryPlant
 
         private static BlockBehaviour.Properties nonSolidTallPlant(Plant plant)
         {
-            return solidTallPlant().instabreak().noCollission().speedFactor(plant.speedFactor).pushReaction(PushReaction.DESTROY);
+            return solidTallPlant().instabreak().noCollission().pushReaction(PushReaction.DESTROY);
         }
 
         private static BlockBehaviour.Properties kelp(Plant plant)
         {
-            return BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollission().randomTicks().speedFactor(plant.speedFactor).strength(1.0f).sound(SoundType.WET_GRASS).pushReaction(PushReaction.DESTROY);
+            return BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollission().randomTicks().strength(1.0f).sound(SoundType.WET_GRASS).pushReaction(PushReaction.DESTROY);
         }
 
         private static ExtendedProperties fire(BlockBehaviour.Properties properties)

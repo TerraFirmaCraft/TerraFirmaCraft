@@ -1,0 +1,83 @@
+{
+  "__comment__": "This file was automatically created by mcresources",
+  "name": "紙の作成",
+  "category": "tfc:crafting",
+  "icon": "tfc:unrefined_paper",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(thing)紙$()は、$(l:food/crops#papyrus)パピルス$()の茎を加工して作られるか、$(l:crafting/papermaking#parchment)動物の皮$()から作られます。$(thing)紙$()は、$(thing)本$()や$(thing)地図$()のような書き物に使用します。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "tfc:crafting/papyrus_strip",
+      "text": "まずカヤツリグサを $(thing)ナイフ$() で細長く切ります。$()"
+    },
+    {
+      "type": "tfc:sealed_barrel_recipe",
+      "recipe": "tfc:barrel/soaked_papyrus_strip",
+      "text": "次に、パピルス片を $(thing)水$() 入りの $(l:crafting/barrels)樽$() に浸します。"
+    },
+    {
+      "type": "tfc:loom_recipe",
+      "recipe": "tfc:loom/unrefined_paper",
+      "text": "次に、浸したパピルス片を織機で織り合わせて $(thing)未完成の紙$() を作ります。 最後に、それを丸太の上に置き、$(l:crafting/leather_making#scraping)剥ぎ$() をして $(thing)紙$() を作成できます。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "minecraft:map",
+      "recipe2": "tfc:crafting/name_tag"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "minecraft:writable_book",
+      "recipe2": "minecraft:book"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "tfc:crafting/wood/lectern/kapok",
+      "recipe2": "tfc:crafting/wood/bookshelf/kapok"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "次のページでは、羊皮紙の製造プロセスについて確認できます。"
+    },
+    {
+      "type": "patchouli:text",
+      "anchor": "parchment",
+      "text": "$(thing)羊皮紙$()は擦り取られた皮から始まります。作り方を学ぶために、$(l:crafting/leather_making)革作りの章$()を見てください。羊皮紙にはいくつかの異なるアイテムでの処理が必要です。まず、$(thing)軽石$()が必要です。軽石は$(l:the_world/geology)火山$()の近くの地面に見つかるか、$(l:metalworking/sluices)流し樋$()や$(l:getting_started/panning)ふるい$()によって、安山岩、流紋岩、またはデイサイトの鉱石沈殿物から得ることができます。",
+      "title": "羊皮紙"
+    },
+    {
+      "type": "patchouli:multiblock",
+      "multiblock": {
+        "pattern": [
+          [
+            "X"
+          ],
+          [
+            "0"
+          ]
+        ],
+        "mapping": {
+          "X": "tfc:groundcover/pumice"
+        }
+      },
+      "name": "軽石",
+      "text": "地面に置かれた軽石。",
+      "enable_visualize": false
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "tfc:crafting/treated_hide_from_large",
+      "text": "軽石、ハンマー、削られた皮をクラフトすると、$(thing)加工された皮$()が得られます。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "tfc:crafting/paper",
+      "text": "加工された皮、$(l:crafting/glassworking#lime)石灰の粉$()、穀粉と新鮮な卵で処理し、使用可能な紙を生成します。"
+    }
+  ],
+  "read_by_default": true,
+  "sortnum": 4
+}

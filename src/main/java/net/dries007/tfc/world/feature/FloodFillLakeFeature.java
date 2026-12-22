@@ -20,8 +20,10 @@ import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.material.Fluid;
 
+import net.dries007.tfc.common.TFCTags;
 import net.dries007.tfc.common.blocks.soil.IGrassBlock;
 import net.dries007.tfc.common.blocks.wood.ILeavesBlock;
+import net.dries007.tfc.util.Helpers;
 
 /**
  * This fills in natural depressions using a localized flood fill.
@@ -42,7 +44,7 @@ public class FloodFillLakeFeature extends Feature<FloodFillLakeConfig>
         BlockPos pos = context.origin();
         final FloodFillLakeConfig config = context.config();
 
-        final ChunkPos chunkPos = new ChunkPos(pos);
+        final ChunkPos chunkPos = Helpers.chunkPos(pos);
         final BoundingBox box = new BoundingBox(chunkPos.getMinBlockX() - 14, Integer.MIN_VALUE, chunkPos.getMinBlockZ() - 14, chunkPos.getMaxBlockX() + 14, Integer.MAX_VALUE, chunkPos.getMaxBlockZ() + 14); // Leeway so we can check outside this box
 
         final Set<BlockPos> filled = new HashSet<>();
@@ -103,16 +105,11 @@ public class FloodFillLakeFeature extends Feature<FloodFillLakeConfig>
         // Initial result is valid, overfill upwards
         Set<BlockPos> nextFilled = new HashSet<>(filled);
         startPos = startPos.above();
-        int prevSize = filled.size();
 
+        // Terminates automagically at either a solid ceiling, an illegal border, or leaking out of the bounding box
         while (floodFillLayer(worldIn, startPos, box, nextFilled, mutablePos, config))
         {
             filled.addAll(nextFilled);
-            if (prevSize == filled.size())
-            {
-                // The last move upwards added no new filled area. We abort here to not endlessly advance upwards
-                return true;
-            }
             startPos = startPos.above();
         }
         return true;
@@ -152,9 +149,14 @@ public class FloodFillLakeFeature extends Feature<FloodFillLakeConfig>
                         }
                         else
                         {
-                            // Invalid boundary condition
+                            // Invalid boundary condition (distance)
                             return false;
                         }
+                    }
+                    else if (isIllegalBorderState(stateAt))
+                    {
+                        // Invalid boundary condition (border block)
+                        return false;
                     }
                 }
             }
@@ -165,5 +167,10 @@ public class FloodFillLakeFeature extends Feature<FloodFillLakeConfig>
     private boolean isFloodFillable(BlockState state, FloodFillLakeConfig config)
     {
         return !state.isSolid() && !(state.getBlock() instanceof ILeavesBlock) && config.shouldReplace(state.getFluidState().getType());
+    }
+
+    private boolean isIllegalBorderState(BlockState state)
+    {
+        return state.is(TFCTags.Blocks.CANCELS_FLOOD_FILL_LAKE);
     }
 }

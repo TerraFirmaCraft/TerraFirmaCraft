@@ -8,6 +8,7 @@ package net.dries007.tfc.client.overworld;
 
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
+import java.util.Arrays;
 import java.util.List;
 import com.machinezoo.noexception.throwing.ThrowingSupplier;
 import com.mojang.blaze3d.platform.GlStateManager;
@@ -21,13 +22,6 @@ import com.mojang.blaze3d.vertex.Tesselator;
 import com.mojang.blaze3d.vertex.VertexBuffer;
 import com.mojang.blaze3d.vertex.VertexFormat;
 import com.mojang.math.Axis;
-
-import net.dries007.tfc.common.TFCTags;
-import net.dries007.tfc.common.blocks.MoltenBlock;
-import net.dries007.tfc.common.blocks.TFCBlocks;
-import net.dries007.tfc.common.blocks.devices.CharcoalForgeBlock;
-import net.dries007.tfc.common.blocks.devices.FirepitBlock;
-
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.ParticleStatus;
@@ -51,7 +45,6 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CampfireBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -66,16 +59,18 @@ import org.joml.Matrix4f;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
-import net.dries007.tfc.TerraFirmaCraft;
+import net.dries007.tfc.client.ClientHelpers;
 import net.dries007.tfc.client.ClimateRenderCache;
+import net.dries007.tfc.common.TFCTags;
 import net.dries007.tfc.common.blocks.IBlockRain;
+import net.dries007.tfc.common.blocks.TFCBlocks;
+import net.dries007.tfc.common.blocks.devices.CharcoalForgeBlock;
+import net.dries007.tfc.common.blocks.devices.FirepitBlock;
 import net.dries007.tfc.util.Helpers;
 import net.dries007.tfc.util.calendar.Calendars;
 import net.dries007.tfc.util.climate.Climate;
 import net.dries007.tfc.util.climate.ClimateModel;
 import net.dries007.tfc.util.tracker.WeatherHelpers;
-
-import static net.dries007.tfc.common.blocks.devices.FirepitBlock.LIT;
 
 /**
  * Overrides {@link DimensionSpecialEffects.OverworldEffects} in order to provide additional features and modifications of the weather
@@ -166,12 +161,15 @@ public class LevelRendererExtension extends DimensionSpecialEffects.OverworldEff
     {
         final float zenith = star.zenith();
         final float azimuth = star.azimuth();
-        final int color = 0xff000000 | star.color();
-        final float size = Mth.clampedMap(star.apparentMagnitude(), -1, 6, 0.4f, 0.1f);
+        final float magnitude = star.apparentMagnitude();
+        // drop alpha exponentially starting at mag 2.5, min 15%
+        final float alpha = Mth.clamp((float) Math.pow(10, -0.25 * (magnitude - 2.5)), 0.15f, 1f);
+        final int color = (int) (alpha * 255) << 24 | star.color();
+        final float size = Mth.clampedMap(magnitude, -1, 4, 0.4f, 0.2f);
 
         final float sinZenith = Mth.sin(zenith);
         final float x = 100f * sinZenith * Mth.cos(azimuth);
-        final float z = 100f * sinZenith * Mth.sin(azimuth);
+        final float z = -100f * sinZenith * Mth.sin(azimuth);
         final float y = 100f * Mth.cos(zenith);
 
         final Vector3f pos = new Vector3f(x, y, z);
@@ -259,39 +257,6 @@ public class LevelRendererExtension extends DimensionSpecialEffects.OverworldEff
                 final float starAlpha = level.getStarBrightness(partialTick);
                 final float nightAlpha = starAlpha * rainAlpha;
 
-                // The moon uses a separate shader color, that alpha's out the moon somewhat when it's during the day, just to make it
-                // seem a little less prominent than in night
-                final float moonAlpha = (0.2f + 0.8f * starAlpha) * rainAlpha;
-
-                // Sun
-                final Matrix4f sun = rotateTo(stack, sunPos);
-
-                RenderSystem.setShaderColor(1f, 1f, 1f, rainAlpha);
-                RenderSystem.setShader(GameRenderer::getPositionTexShader);
-                RenderSystem.setShaderTexture(0, SUN_LOCATION);
-                BufferBuilder buffer = tesselator.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX);
-                buffer.addVertex(sun, -30.0F, 100.0F, -30.0F).setUv(0.0F, 0.0F);
-                buffer.addVertex(sun, 30.0F, 100.0F, -30.0F).setUv(1.0F, 0.0F);
-                buffer.addVertex(sun, 30.0F, 100.0F, 30.0F).setUv(1.0F, 1.0F);
-                buffer.addVertex(sun, -30.0F, 100.0F, 30.0F).setUv(0.0F, 1.0F);
-                BufferUploader.drawWithShader(buffer.buildOrThrow());
-
-                // Moon
-                final SkyPos moonPos = ClientSolarCalculatorBridge.getMoonPosition(level, camera.getBlockPosition());
-                final int moonPhase = ClientSolarCalculatorBridge.getMoonPhase();
-                final int moonU = moonPhase % 4;
-                final int moonV = moonPhase / 4 % 2;
-                final Matrix4f moon = rotateTo(stack, moonPos);
-
-                RenderSystem.setShaderColor(1f, 1f, 1f, moonAlpha);
-                RenderSystem.setShaderTexture(0, MOON_LOCATION);
-                buffer = tesselator.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX);
-                buffer.addVertex(moon, -20.0F, 100.0F, -20.0F).setUv((moonU + 1) / 4.0F, (moonV + 1) / 2.0F);
-                buffer.addVertex(moon, 20.0F, 100.0F, -20.0F).setUv(moonU / 4.0F, (moonV + 1) / 2.0F);
-                buffer.addVertex(moon, 20.0F, 100.0F, 20.0F).setUv(moonU / 4.0F, moonV / 2.0F);
-                buffer.addVertex(moon, -20.0F, 100.0F, 20.0F).setUv((moonU + 1) / 4.0F, moonV / 2.0F);
-                BufferUploader.drawWithShader(buffer.buildOrThrow());
-
                 // Stars
                 if (nightAlpha > 0.0F && starBuffer != null)
                 {
@@ -311,8 +276,6 @@ public class LevelRendererExtension extends DimensionSpecialEffects.OverworldEff
 
                 RenderSystem.setShaderColor(1f, 1f, 1f, 1f);
                 RenderSystem.disableBlend();
-                RenderSystem.defaultBlendFunc();
-                RenderSystem.setShaderColor(0f, 0f, 0f, 0f);
 
                 final double distanceAboveHorizon = camera.getEntity().getEyePosition(partialTick).y - level.getLevelData().getHorizonHeight(level);
                 if (distanceAboveHorizon < 0.0)
@@ -325,6 +288,82 @@ public class LevelRendererExtension extends DimensionSpecialEffects.OverworldEff
                     stack.popPose();
                 }
 
+                // Sun and Moon positions
+                final Matrix4f sun = rotateTo(stack, sunPos);
+                final SkyPos moonPos = ClientSolarCalculatorBridge.getMoonPosition(level, camera.getBlockPosition());
+                final Matrix4f moon = rotateTo(stack, moonPos);
+
+                // We need to cut a sky-colored quad out of the sky in order to render the sun and moon with the correct blending
+                float[] coverColors;
+                if (sunriseColor != null)
+                {
+                    coverColors = Arrays.copyOf(sunriseColor, sunriseColor.length);
+                }
+                else
+                {
+                    coverColors = new float[3];
+                    coverColors[0] = (float) skyColor.x;
+                    coverColors[1] = (float) skyColor.y;
+                    coverColors[2] = (float) skyColor.z;
+                }
+
+                coverColors[0] = (float) skyColor.x;
+                coverColors[1] = (float) skyColor.y;
+                coverColors[2] = (float) skyColor.z;
+
+                FogRenderer.levelFogColor();
+                RenderSystem.depthMask(false);
+
+                RenderSystem.setShaderColor(1, 1, 1, 1.0F);
+                RenderSystem.setShader(GameRenderer::getPositionColorShader);
+                BufferBuilder buffer = tesselator.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR);
+                buffer.addVertex(sun, -7.5F, 100.0F, -7.5F).setColor(coverColors[0], coverColors[1], coverColors[2], 1.0f);
+                buffer.addVertex(sun, 7.5F, 100.0F, -7.5F).setColor(coverColors[0], coverColors[1], coverColors[2], 1.0f);
+                buffer.addVertex(sun, 7.5F, 100.0F, 7.5F).setColor(coverColors[0], coverColors[1], coverColors[2], 1.0f);
+                buffer.addVertex(sun, -7.5F, 100.0F, 7.5F).setColor(coverColors[0], coverColors[1], coverColors[2], 1.0f);
+                BufferUploader.drawWithShader(buffer.buildOrThrow());
+
+                buffer = tesselator.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR);
+                buffer.addVertex(moon, -7.5F, 100.0F, -7.5F).setColor(coverColors[0], coverColors[1], coverColors[2], 1.0f);
+                buffer.addVertex(moon, 7.5F, 100.0F, -7.5F).setColor(coverColors[0], coverColors[1], coverColors[2], 1.0f);
+                buffer.addVertex(moon, 7.5F, 100.0F, 7.5F).setColor(coverColors[0], coverColors[1], coverColors[2], 1.0f);
+                buffer.addVertex(moon, -7.5F, 100.0F, 7.5F).setColor(coverColors[0], coverColors[1], coverColors[2], 1.0f);
+                BufferUploader.drawWithShader(buffer.buildOrThrow());
+
+                RenderSystem.enableBlend();
+
+                // Sun With Glow
+
+                RenderSystem.setShaderColor(1f, 1f, 1f, rainAlpha);
+                RenderSystem.setShader(GameRenderer::getPositionTexShader);
+                RenderSystem.setShaderTexture(0, SUN_LOCATION);
+                buffer = tesselator.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX);
+                buffer.addVertex(sun, -30.0F, 100.0F, -30.0F).setUv(0.0F, 0.0F);
+                buffer.addVertex(sun, 30.0F, 100.0F, -30.0F).setUv(1.0F, 0.0F);
+                buffer.addVertex(sun, 30.0F, 100.0F, 30.0F).setUv(1.0F, 1.0F);
+                buffer.addVertex(sun, -30.0F, 100.0F, 30.0F).setUv(0.0F, 1.0F);
+                BufferUploader.drawWithShader(buffer.buildOrThrow());
+
+
+                // Moon With Glow
+                // The moon uses a separate shader color, that alpha's out the moon somewhat when it's during the day, just to make it
+                // seem a little less prominent than in night
+                final float moonAlpha = (0.2f + 0.8f * starAlpha) * rainAlpha;
+
+                final int moonPhase = ClientSolarCalculatorBridge.getMoonPhase();
+                final int moonU = (moonPhase % 4);
+                final int moonV = (moonPhase / 4 % 2);
+
+                RenderSystem.setShaderColor(1f, 1f, 1f, moonAlpha);
+                RenderSystem.setShaderTexture(0, MOON_LOCATION);
+                buffer = tesselator.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX);
+                buffer.addVertex(moon, -30.0F, 100.0F, -30.0F).setUv(moonU / 4.0F, (moonV + 1) / 2.0F);
+                buffer.addVertex(moon, 30.0F, 100.0F, -30.0F).setUv((moonU + 1) / 4.0F, (moonV + 1) / 2.0F);
+                buffer.addVertex(moon, 30.0F, 100.0F, 30.0F).setUv((moonU + 1) / 4.0F, moonV / 2.0F);
+                buffer.addVertex(moon, -30.0F, 100.0F, 30.0F).setUv(moonU / 4.0F, moonV / 2.0F);
+                BufferUploader.drawWithShader(buffer.buildOrThrow());
+
+                RenderSystem.disableBlend();
                 RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
                 RenderSystem.depthMask(true);
             }
@@ -337,7 +376,7 @@ public class LevelRendererExtension extends DimensionSpecialEffects.OverworldEff
         stack.pushPose();
         stack.mulPose(Axis.YP.rotation(pos.azimuth()));
         stack.mulPose(Axis.XN.rotation(pos.zenith()));
-        final Matrix4f pose = stack.last().pose();
+        final Matrix4f pose = new Matrix4f(stack.last().pose());
         stack.popPose();
         return pose;
     }
@@ -347,7 +386,7 @@ public class LevelRendererExtension extends DimensionSpecialEffects.OverworldEff
         stack.pushPose();
         stack.mulPose(Axis.XN.rotation(pos.zenith()));
         stack.mulPose(Axis.YN.rotation(pos.azimuth()));
-        final Matrix4f pose = stack.last().pose();
+        final Matrix4f pose = new Matrix4f(stack.last().pose());
         stack.popPose();
         return pose;
     }
@@ -385,7 +424,7 @@ public class LevelRendererExtension extends DimensionSpecialEffects.OverworldEff
             final ClimateModel model = Climate.get(level);
             final long calendarTick = Calendars.get(level).getCalendarTicks();
             final float climateRain = model.getRain(calendarTick);
-            final float climateRainfall = model.getRainfall(level, cursor);
+            final float climateRainfall = model.getInstantRainfall(level, cursor);
             final float rainIntensity = WeatherHelpers.calculateRealRainIntensity(climateRain, climateRainfall);
             final float currentTick = ticks + partialTick;
 
@@ -399,7 +438,7 @@ public class LevelRendererExtension extends DimensionSpecialEffects.OverworldEff
             // in more intense precipitation, starting at 5 for most storms (but also applying other effects for lighter precipitation)
             //
             // However, we still limit ourselves if the user is not using fancy graphics (boo!)
-            final int blockRadius = Minecraft.useFancyGraphics()
+            final int blockRadius = ClientHelpers.useFancyGraphics()
                 ? (int) Mth.map(rainIntensity, 0f, 1f, 5, 15)
                 : 5;
 
@@ -453,7 +492,7 @@ public class LevelRendererExtension extends DimensionSpecialEffects.OverworldEff
                         final RandomSource random = RandomSource.create(x * x * 3121L + x * 45238971L ^ z * z * 418711L + z * 13761L);
                         cursor.set(x, minY, z);
 
-                        if (model.getTemperature(level, cursor) > 0) // If positive temperature, then raining
+                        if (model.getInstantTemperature(level, cursor) > 0) // If positive temperature, then raining
                         {
                             if (stateFlag != 0)
                             {
@@ -639,7 +678,7 @@ public class LevelRendererExtension extends DimensionSpecialEffects.OverworldEff
     {
         final Minecraft minecraft = Minecraft.getInstance();
         final float rainLevel = ClimateRenderCache.INSTANCE.getRainLevel(0f);
-        final boolean isSnowing = ClimateRenderCache.INSTANCE.getTemperature() < 0;
+        final boolean isSnowing = ClimateRenderCache.INSTANCE.getInstantTemperature() < 0;
         if (rainLevel > 0.0F)
         {
             final RandomSource random = RandomSource.create(ticks * 312987231L);
@@ -652,7 +691,7 @@ public class LevelRendererExtension extends DimensionSpecialEffects.OverworldEff
             // Include all factors that vanilla does (fancy graphics, particle settings, rain level), but also include rain intensity
             final float adjustedRainIntensity = rainLevel
                 * Mth.clampedMap(rainIntensity, 0, 0.3f, 0, 1)
-                * (Minecraft.useFancyGraphics() ? 1f : 0.5f)
+                * (ClientHelpers.useFancyGraphics() ? 1f : 0.5f)
                 * (minecraft.options.particles().get() == ParticleStatus.DECREASED ? 0.7f : 1f);
             final int particleAmount = isSnowing ? 0 : (int) (100f * adjustedRainIntensity * adjustedRainIntensity);
 
@@ -737,7 +776,7 @@ public class LevelRendererExtension extends DimensionSpecialEffects.OverworldEff
         final ClimateModel model = Climate.get(level);
         final long calendarTick = Calendars.get(level).getCalendarTicks();
         final float climateRain = model.getRain(calendarTick);
-        final float climateRainfall = model.getRainfall(level, cameraPos);
+        final float climateRainfall = model.getInstantRainfall(level, cameraPos);
         return WeatherHelpers.calculateRealRainIntensity(climateRain, climateRainfall);
     }
 

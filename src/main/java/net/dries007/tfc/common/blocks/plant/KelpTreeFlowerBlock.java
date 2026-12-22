@@ -92,7 +92,6 @@ public abstract class KelpTreeFlowerBlock extends Block implements IFluidLoggabl
         if (!state.canSurvive(level, currentPos))
         {
             level.scheduleTick(currentPos, this, 1);
-            return Blocks.AIR.defaultBlockState();
         }
         return state;
     }
@@ -291,13 +290,16 @@ public abstract class KelpTreeFlowerBlock extends Block implements IFluidLoggabl
         for (int j = 0; j < i; ++j)
         {
             BlockPos blockpos = branchPos.above(j + 1);
-            if (!allNeighborsEmpty(level, blockpos, null) || blockpos.getY() >= seaLevel - 2)
+            if (!isEmptyWaterBlock(level, blockpos) || !allNeighborsEmpty(level, blockpos, null) || blockpos.getY() >= seaLevel - 2)
             {
                 return any;
             }
             if (blockpos.getY() == seaLevel - 3)
             {
-                placeGrownFlower(level, blockpos, 5, Direction.UP);
+                if (!placeGrownFlower(level, blockpos, 5, Direction.UP))
+                {
+                    return any;
+                }
             }
             else
             {
@@ -352,14 +354,20 @@ public abstract class KelpTreeFlowerBlock extends Block implements IFluidLoggabl
         return true;
     }
 
-    protected void placeGrownFlower(LevelAccessor level, BlockPos pos, int age, Direction facing)
+    protected boolean placeGrownFlower(LevelAccessor level, BlockPos pos, int age, Direction facing)
     {
         Fluid fluid = level.getFluidState(pos).getType();
+        if (!getFluidProperty().canContain(fluid))
+        {
+            return false;
+        }
         final BlockState state = defaultBlockState().setValue(getFluidProperty(), getFluidProperty().keyFor(fluid)).setValue(AGE, age).setValue(FACING, facing);
         if (state.canSurvive(level, pos))
         {
             level.setBlock(pos, state, 2);
+            return true;
         }
+        return false;
     }
 
     protected void placeDeadFlower(LevelAccessor level, BlockPos pos, Direction facing)
@@ -410,16 +418,14 @@ public abstract class KelpTreeFlowerBlock extends Block implements IFluidLoggabl
 
 
     @Override
-    @SuppressWarnings("deprecation")
-    public BlockState rotate(BlockState state, Rotation rot)
+    protected BlockState rotate(BlockState state, Rotation rot)
     {
         return state.setValue(FACING, rot.rotate(state.getValue(FACING)));
     }
 
     @Override
-    @SuppressWarnings("deprecation")
-    public BlockState mirror(BlockState state, Mirror mirror)
+    protected BlockState mirror(BlockState state, Mirror mirror)
     {
-        return state.rotate(mirror.getRotation(state.getValue(FACING)));
+        return rotate(state, mirror.getRotation(state.getValue(FACING)));
     }
 }

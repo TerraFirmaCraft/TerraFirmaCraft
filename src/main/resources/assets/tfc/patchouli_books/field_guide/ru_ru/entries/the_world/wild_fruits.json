@@ -6,16 +6,16 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Множество различных видов диких фруктов можно найти, растущих в мире. Их можно собирать для еды или выращивания с правильным оборудованием. Их можно найти на различных видах кустарников или деревьев. В общем, фрукты можно найти на трех типах растений: $(l:the_world/wild_fruits#fruit_trees)фруктовые деревья$(), $(l:the_world/wild_fruits#tall_bushes)Высокие кусты$() и $(l:the_world/wild_fruits#small_bushes)Низкие кусты$().$(br2)Все плодоносящие растения имеют общий жизненный цикл. Они будут расти, формировать цветы, давать плоды, а затем впадать в состояние покоя в годовом цикле."
+      "text": "В мире можно найти множество растущих диких фруктов. Их можно собирать для еды или выращивания. Дикие фрукты можно найти на трех видах растений: $(l:the_world/wild_fruits#fruit_trees)фруктовые деревья$(), $(l:the_world/wild_fruits#tall_bushes)высокие кусты$() и $(l:the_world/wild_fruits#small_bushes)низкие кусты$().$(br2)Все плодоносящие растения имеют схожий жизненный цикл. Со сменой сезонов они будут расти, формировать цветы, давать плоды, а затем впадать в состояние покоя."
     },
     {
       "type": "patchouli:text",
-      "text": "Плодовые растения сезонны. Во время их холодного сезона эти растения будут выглядеть коричневыми и безжизненными. Весной они становятся зелеными и здоровыми, готовясь производить плоды и расти. Точные сроки этого процесса варьируются в зависимости от фрукта. Плодовые растения также могут умирать: от старости и из-за неподходящих климатических условий."
+      "text": "Плодовые растения сезонны. Во время покоя эти растения будут выглядеть коричневыми и безжизненными. Весной они становятся зелеными и здоровыми, готовясь производить плоды и расти. Точные сроки этой стадии варьируются в зависимости от фрукта. Плодовые растения также могут умирать: от старости или из-за неподходящих климатических условий."
     },
     {
       "type": "patchouli:text",
       "anchor": "fruit_trees",
-      "text": "$(thing)Фруктовые деревья$() растут из маленьких саженцев в большие, цветущие деревья. Ветви фруктовых деревьев – это их сердце, и они будут расти, пока климатические условия подходящие. По мере созревания фруктовых деревьев, они будут покрываться $(thing)листьями$() вокруг своих ветвей. Листья могут цвести и плодоносить в зависимости от сезона.",
+      "text": "$(thing)Фруктовые деревья$() растут из маленьких саженцев в большие цветущие деревья. Ветви фруктовых деревьев — это их сердце, и они будут расти, пока климатические условия оптимальны. По мере созревания фруктовых деревьев, они будут покрываться $(thing)листьями$() вокруг своих ветвей. Листья могут цвести и плодоносить в зависимости от сезона.",
       "title": "Фруктовые деревья"
     },
     {
@@ -28,15 +28,15 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Плодовые деревья начинаются с $(thing)саженцев$(). Саженцы начинают расти, формируя первый элемент дерева, только если сейчас не период покоя для данного фрукта и выполнены климатические требования для этого дерева. Размер готового дерева приблизительно определяется количеством саженцев в исходном блоке саженцев: чем их больше, тем крупнее дерево.$(br)В один блок через $(thing)прививку$() можно добавить дополнительные саженцы. Чтобы привить саженец к другому, нажмите $(item)$(k:key.use)$(), удерживая саженец и $(thing)Нож$() в свободной руке."
+      "text": "Плодовые деревья начинаются с $(thing)саженцев$(). Саженцы начинают расти, формируя первый элемент дерева, если сейчас не период покоя для данного фрукта, и удовлетворены климатические условия этого вида. Размер готового дерева приблизительно определяется количеством саженцев в исходном блоке саженцев: чем их больше, тем крупнее дерево.$(br)В один блок через $(thing)прививку$() можно добавить дополнительные саженцы. Для прививки нажмите $(item)$(k:key.use)$() по саженцу, с новым саженцем и $(thing)ножом$() в руках."
     },
     {
       "type": "patchouli:text",
-      "text": "Чтобы получить саженцы с фруктового дерева, сломайте 'локтевые' блоки (ветвистые блоки, прикрепленные к блоку с одной стороны и сверху) дерева с помощью $(thing)Топора$(). Саженцы также могут быть посажены на эти 'локтевые' секции, если они не слишком высоко на дереве. Это позволяет одному фруктовому дереву выращивать несколько фруктов. Сбор фруктов производится с помощью $(item)$(k:key.use)$(), когда листовой блок несет плод. Это даст один фрукт и вернет растение к его растущей стадии, пока оно не впадет в состояние покоя на зиму."
+      "text": "Чтобы получить саженцы фруктового дерева, сломайте 'локтевые' блоки дерева (блоки ветвей, прикрепленные к стволу со сторон и сверху) $(thing)топором$(). Саженцы могут быть привиты к 'локтевым' секциям, если они не слишком высоко на дереве. Это позволяет одному дереву выращивать несколько фруктов. Созревшие фрукты собираются нажатием $(item)$(k:key.use)$(). Вы получите один фрукт, а растение вернется к стадии роста. Этот цикл будет продолжаться пока дерево не впадет в состояние покоя."
     },
     {
       "type": "patchouli:text",
-      "text": "Правильная $(l:the_world/climate#temperature)температура$() и правильное $(l:mechanics/hydration)увлажнение$() необходимы при посадке плодовых деревьев. Плодовые деревья будут расти и плодоносить только в том случае, если среднегодовая температура у основания дерева (где посажен саженец) находится в пределах допустимого диапазона для этого вида. Аналогично увлажнение определяется среднегодовым количеством осадков и водными источниками, расположенными поблизости от основания дерева."
+      "text": "Плодовым деревьям необходимы подходящие $(l:core_mechanics/climate#temperature)температура$() и $(l:food/hydration)влажность$(). Плодовые деревья будут расти и плодоносить только в том случае, если среднегодовая температура у основания дерева, где посажен саженец, находится в пределах допустимого диапазона для этого вида. Аналогично, влажность определяется среднегодовым количеством осадков и водными источниками, расположенными поблизости от основания дерева."
     },
     {
       "type": "patchouli:empty"
@@ -44,12 +44,12 @@
     {
       "type": "patchouli:text",
       "anchor": "cherry",
-      "text": "$(bold)$(l:the_world/climate#temperature)Температура$(): -5.2 - 14.0 °C$(br)$(bold)$(l:mechanics/hydration)Осадки$(): 100 - 350мм$(br2)Вишневые деревья растут с января по март, начинают цвести в апреле и мае, и приносят плоды в июне.",
-      "title": "Вишневое дерево"
+      "text": "Встречается в регионах с климатом: $(br)$(bold)$(l:core_mechanics/climate#temperature)Температура$(): $(cfg:temperature:-5.2)...$(cfg:temperature:14)$(br)$(bold)$(l:core_mechanics/climate#rainfall)Осадки$(): 100–350 мм$(br2)Условия роста:$(br)$(bold)$(l:core_mechanics/climate#temperature)Температура$(): $(cfg:climate.cherry.temperature)$(br)$(bold)$(l:food/hydration)Влажность$(): $(cfg:climate.cherry.hydration) %$(br2)Вишнёвые деревья растут с января по март, начинают цвести в апреле и мае, приносят плоды в июне.",
+      "title": "Вишнёвое дерево"
     },
     {
       "type": "tfc:multimultiblock",
-      "text": "Пример вишневого дерева.",
+      "text": "Пример вишнёвого дерева.",
       "multiblocks": [
         {
           "pattern": [
@@ -268,12 +268,12 @@
     {
       "type": "patchouli:text",
       "anchor": "green_apple",
-      "text": "$(bold)$(l:the_world/climate#temperature)Температура$(): -10.6 - 10.4 °C$(br)$(bold)$(l:mechanics/hydration)Осадки$(): 130 - 280мм$(br2)Зеленые яблони растут с марта по июль, начинают цвести в августе и сентябре, и приносят плоды в октябре.",
-      "title": "Зеленая яблоня"
+      "text": "Встречается в регионах с климатом: $(br)$(bold)$(l:core_mechanics/climate#temperature)Температура$(): $(cfg:temperature:-10.6)...$(cfg:temperature:10.4)$(br)$(bold)$(l:core_mechanics/climate#rainfall)Осадки$(): 130–280 мм$(br2)Условия роста:$(br)$(bold)$(l:core_mechanics/climate#temperature)Температура$(): $(cfg:climate.green_apple.temperature)$(br)$(bold)$(l:food/hydration)Влажность$(): $(cfg:climate.green_apple.hydration) %$(br2)Зелёные яблони растут с марта по июль, начинают цвести в августе и сентябре, приносят плоды в октябре.",
+      "title": "Зелёная яблоня"
     },
     {
       "type": "tfc:multimultiblock",
-      "text": "Пример зеленого яблоневого дерева.",
+      "text": "Пример зелёного яблоневого дерева.",
       "multiblocks": [
         {
           "pattern": [
@@ -492,7 +492,7 @@
     {
       "type": "patchouli:text",
       "anchor": "lemon",
-      "text": "$(bold)$(l:the_world/climate#temperature)Температура$(): 7.4 - 24.8 °C$(br)$(bold)$(l:mechanics/hydration)Осадки$(): 220 - 440мм$(br2)Лимонные деревья растут с февраля по май, начинают цвести в июне и июле, и приносят плоды в августе.",
+      "text": "Встречается в регионах с климатом: $(br)$(bold)$(l:core_mechanics/climate#temperature)Температура$(): $(cfg:temperature:7.4)...$(cfg:temperature:24.8)$(br)$(bold)$(l:core_mechanics/climate#rainfall)Осадки$(): 220–440 мм$(br2)Условия роста:$(br)$(bold)$(l:core_mechanics/climate#temperature)Температура$(): $(cfg:climate.lemon.temperature)$(br)$(bold)$(l:food/hydration)Влажность$(): $(cfg:climate.lemon.hydration) %$(br2)Лимонные деревья растут с февраля по май, начинают цвести в июне и июле, приносят плоды в августе.",
       "title": "Лимонное дерево"
     },
     {
@@ -716,7 +716,7 @@
     {
       "type": "patchouli:text",
       "anchor": "olive",
-      "text": "$(bold)$(l:the_world/climate#temperature)Температура$(): 2 - 23.0 °C$(br)$(bold)$(l:mechanics/hydration)Осадки$(): 250 - 450мм$(br2)Оливковые деревья растут с марта по июль, начинают цвести в августе и сентябре, и приносят плоды в октябре.$(br2)Оливки можно использовать для производства $(l:mechanics/lamps#olives)Оливкового масла$(), которое может использоваться в качестве топлива для ламп.",
+      "text": "Can be found in regions with: $(br)$(bold)$(l:core_mechanics/climate#temperature)Temperature$(): $(cfg:temperature:2) - $(cfg:temperature:23)$(br)$(bold)$(l:core_mechanics/climate#rainfall)Rainfall$(): 250 - 450mm$(br2)Conditions required for growth:$(br)$(bold)$(l:core_mechanics/climate#temperature)Temperature$(): $(cfg:climate.olive.temperature)$(br)$(bold)$(l:food/hydration)Hydration$(): $(cfg:climate.olive.hydration)%$(br2)Olive trees grow from March to July, start flowering in August and September, and bear fruit in October.$(br2)Olives can be used to produce $(l:mechanics/lamps#olives)Olive Oil$(), which can be used as a fuel for lamps.",
       "title": "Оливковое дерево"
     },
     {
@@ -940,7 +940,7 @@
     {
       "type": "patchouli:text",
       "anchor": "orange",
-      "text": "$(bold)$(l:the_world/climate#temperature)Температура$(): 9.2 - 40 °C$(br)$(bold)$(l:mechanics/hydration)Осадки$(): 300 - 500мм$(br2)Апельсиновые деревья растут с марта по июнь, начинают цвести в июле и августе, и приносят плоды в сентябре.",
+      "text": "Встречается в регионах с климатом: $(br)$(bold)$(l:core_mechanics/climate#temperature)Температура$(): $(cfg:temperature:9.2)...$(cfg:temperature:40)$(br)$(bold)$(l:core_mechanics/climate#rainfall)Осадки$(): 300–500 мм$(br2)Условия роста:$(br)$(bold)$(l:core_mechanics/climate#temperature)Температура$(): $(cfg:climate.orange.temperature)$(br)$(bold)$(l:food/hydration)Влажность$(): $(cfg:climate.orange.hydration) %$(br2)Апельсиновые деревья растут с марта по июнь, начинают цвести в июле и августе, приносят плоды в сентябре.",
       "title": "Апельсиновое дерево"
     },
     {
@@ -1164,7 +1164,7 @@
     {
       "type": "patchouli:text",
       "anchor": "peach",
-      "text": "$(bold)$(l:the_world/climate#temperature)Температура$(): -3.4 - 15.8 °C$(br)$(bold)$(l:mechanics/hydration)Осадки$(): 180 - 470мм$(br2)Персиковые деревья растут с декабря по март, начинают цвести в апреле и мае, и приносят плоды в июне.",
+      "text": "Встречается в регионах с климатом: $(br)$(bold)$(l:core_mechanics/climate#temperature)Температура$(): $(cfg:temperature:-3.4)...$(cfg:temperature:15.8)$(br)$(bold)$(l:core_mechanics/climate#rainfall)Осадки$(): 180–470 мм$(br2)Условия роста:$(br)$(bold)$(l:core_mechanics/climate#temperature)Температура$(): $(cfg:climate.peach.temperature)$(br)$(bold)$(l:food/hydration)Влажность$(): $(cfg:climate.peach.hydration) %$(br2)Персиковые деревья растут с декабря по март, начинают цвести в апреле и мае, приносят плоды в июне.",
       "title": "Персиковое дерево"
     },
     {
@@ -1388,7 +1388,7 @@
     {
       "type": "patchouli:text",
       "anchor": "plum",
-      "text": "$(bold)$(l:the_world/climate#temperature)Температура$(): -7 - 12.2 °C$(br)$(bold)$(l:mechanics/hydration)Осадки$(): 120 - 300мм$(br2)Сливовые деревья растут с января по апрель, начинают цветение в мае и июне, и приносят плоды в июле.",
+      "text": "Встречается в регионах с климатом: $(br)$(bold)$(l:core_mechanics/climate#temperature)Температура$(): $(cfg:temperature:-7)...$(cfg:temperature:12.2)$(br)$(bold)$(l:core_mechanics/climate#rainfall)Осадки$(): 120–300 мм$(br2)Условия роста:$(br)$(bold)$(l:core_mechanics/climate#temperature)Температура$(): $(cfg:climate.plum.temperature)$(br)$(bold)$(l:food/hydration)Влажность$(): $(cfg:climate.plum.hydration) %$(br2)Сливовые деревья растут с января по апрель, начинают цветение в мае и июне, приносят плоды в июле.",
       "title": "Сливовое дерево"
     },
     {
@@ -1612,7 +1612,7 @@
     {
       "type": "patchouli:text",
       "anchor": "red_apple",
-      "text": "$(bold)$(l:the_world/climate#temperature)Температура$(): -10.6 - 10.4 °C$(br)$(bold)$(l:mechanics/hydration)Осадки$(): 190 - 310мм$(br2)Красные яблони растут с марта по июль, начинают цветение в августе и сентябре, и приносят плоды в октябре.",
+      "text": "Встречается в регионах с климатом: $(br)$(bold)$(l:core_mechanics/climate#temperature)Температура$(): $(cfg:temperature:-10.6)...$(cfg:temperature:10.4)$(br)$(bold)$(l:core_mechanics/climate#rainfall)Осадки$(): 190–310 мм$(br2)Условия роста:$(br)$(bold)$(l:core_mechanics/climate#temperature)Температура$(): $(cfg:climate.red_apple.temperature)$(br)$(bold)$(l:food/hydration)Влажность$(): $(cfg:climate.red_apple.hydration) %$(br2)Красные яблони растут с марта по июль, начинают цветение в августе и сентябре, приносят плоды в октябре.",
       "title": "Красная яблоня"
     },
     {
@@ -1836,7 +1836,7 @@
     {
       "type": "patchouli:text",
       "anchor": "banana",
-      "text": "$(bold)$(l:the_world/climate#temperature)Температура$(): 11.0 - 40 °C$(br)$(bold)$(l:mechanics/hydration)Осадки$(): 280 - 500мм$(br2)Бананы – особый вид фруктовых деревьев. Они растут только вертикально, не имеют листьев и плодоносят только на самом верхнем блоке. Саженцы падают с цветущей части растения. После сбора урожая с бананового растения оно погибает и больше не приносит плодов. Его необходимо пересаживать весной.",
+      "text": "Can be found in regions with: $(br)$(bold)$(l:core_mechanics/climate#temperature)Temperature$(): $(cfg:temperature:11) - $(cfg:temperature:40)$(br)$(bold)$(l:core_mechanics/climate#rainfall)Rainfall$(): 280 - 500mm$(br2)Conditions required for growth:$(br)$(bold)$(l:core_mechanics/climate#temperature)Temperature$(): $(cfg:climate.banana.temperature)$(br)$(bold)$(l:food/hydration)Hydration$(): $(cfg:climate.banana.hydration)%$(br2)Bananas grow only vertically, lack leaves, and only fruit at the topmost block. Saplings are dropped from the flowering part of the plant. Once a banana plant is harvested, it dies, and must be replanted in the spring.",
       "title": "Банановое дерево"
     },
     {
@@ -1948,127 +1948,43 @@
           "text": ""
         },
         {
-          "text": "Jan"
+          "text": "Янв"
         },
         {
-          "text": "Feb"
+          "text": "Фев"
         },
         {
-          "text": "Mar"
+          "text": "Мар"
         },
         {
-          "text": "Apr"
+          "text": "Апр"
         },
         {
-          "text": "May"
+          "text": "Май"
         },
         {
-          "text": "Jun"
+          "text": "Июн"
         },
         {
-          "text": "Jul"
+          "text": "Июл"
         },
         {
-          "text": "Aug"
+          "text": "Авг"
         },
         {
-          "text": "Sep"
+          "text": "Сен"
         },
         {
-          "text": "Oct"
+          "text": "Окт"
         },
         {
-          "text": "Nov"
+          "text": "Ноя"
         },
         {
-          "text": "Dec"
+          "text": "Дек"
         },
         {
-          "text": "Cherry"
-        },
-        {
-          "fill": "0x6ab553"
-        },
-        {
-          "fill": "0x6ab553"
-        },
-        {
-          "fill": "0x6ab553"
-        },
-        {
-          "fill": "0xcca0db"
-        },
-        {
-          "fill": "0xcca0db"
-        },
-        {
-          "fill": "0xa217ff"
-        },
-        {
-          "fill": "0xa8986a"
-        },
-        {
-          "fill": "0xa8986a"
-        },
-        {
-          "fill": "0xa8986a"
-        },
-        {
-          "fill": "0xa8986a"
-        },
-        {
-          "fill": "0xa8986a"
-        },
-        {
-          "fill": "0xa8986a"
-        },
-        {
-          "text": "Apple"
-        },
-        {
-          "fill": "0xa8986a"
-        },
-        {
-          "fill": "0xa8986a"
-        },
-        {
-          "fill": "0x6ab553"
-        },
-        {
-          "fill": "0x6ab553"
-        },
-        {
-          "fill": "0x6ab553"
-        },
-        {
-          "fill": "0x6ab553"
-        },
-        {
-          "fill": "0x6ab553"
-        },
-        {
-          "fill": "0xcca0db"
-        },
-        {
-          "fill": "0xcca0db"
-        },
-        {
-          "fill": "0xa217ff"
-        },
-        {
-          "fill": "0xa8986a"
-        },
-        {
-          "fill": "0xa8986a"
-        },
-        {
-          "text": "Lemon"
-        },
-        {
-          "fill": "0xa8986a"
-        },
-        {
-          "fill": "0x6ab553"
+          "text": "Вишня"
         },
         {
           "fill": "0x6ab553"
@@ -2101,7 +2017,13 @@
           "fill": "0xa8986a"
         },
         {
-          "text": "Olive"
+          "fill": "0xa8986a"
+        },
+        {
+          "fill": "0xa8986a"
+        },
+        {
+          "text": "Яблоко"
         },
         {
           "fill": "0xa8986a"
@@ -2140,7 +2062,85 @@
           "fill": "0xa8986a"
         },
         {
-          "text": "Orange"
+          "text": "Лимон"
+        },
+        {
+          "fill": "0xa8986a"
+        },
+        {
+          "fill": "0x6ab553"
+        },
+        {
+          "fill": "0x6ab553"
+        },
+        {
+          "fill": "0x6ab553"
+        },
+        {
+          "fill": "0x6ab553"
+        },
+        {
+          "fill": "0xcca0db"
+        },
+        {
+          "fill": "0xcca0db"
+        },
+        {
+          "fill": "0xa217ff"
+        },
+        {
+          "fill": "0xa8986a"
+        },
+        {
+          "fill": "0xa8986a"
+        },
+        {
+          "fill": "0xa8986a"
+        },
+        {
+          "fill": "0xa8986a"
+        },
+        {
+          "text": "Оливки"
+        },
+        {
+          "fill": "0xa8986a"
+        },
+        {
+          "fill": "0xa8986a"
+        },
+        {
+          "fill": "0x6ab553"
+        },
+        {
+          "fill": "0x6ab553"
+        },
+        {
+          "fill": "0x6ab553"
+        },
+        {
+          "fill": "0x6ab553"
+        },
+        {
+          "fill": "0x6ab553"
+        },
+        {
+          "fill": "0xcca0db"
+        },
+        {
+          "fill": "0xcca0db"
+        },
+        {
+          "fill": "0xa217ff"
+        },
+        {
+          "fill": "0xa8986a"
+        },
+        {
+          "fill": "0xa8986a"
+        },
+        {
+          "text": "Апельсин"
         },
         {
           "fill": "0xa8986a"
@@ -2179,7 +2179,7 @@
           "fill": "0xa8986a"
         },
         {
-          "text": "Peach"
+          "text": "Персик"
         },
         {
           "fill": "0x6ab553"
@@ -2218,7 +2218,7 @@
           "fill": "0x6ab553"
         },
         {
-          "text": "Plum"
+          "text": "Слива"
         },
         {
           "fill": "0x6ab553"
@@ -2257,10 +2257,7 @@
           "fill": "0xa8986a"
         },
         {
-          "text": "Banana"
-        },
-        {
-          "fill": "0xa8986a"
+          "text": "Банан"
         },
         {
           "fill": "0xa8986a"
@@ -2288,6 +2285,9 @@
         },
         {
           "fill": "0xa217ff"
+        },
+        {
+          "fill": "0xa8986a"
         },
         {
           "fill": "0xa8986a"
@@ -2296,23 +2296,23 @@
           "fill": "0xa8986a"
         }
       ],
-      "text": "Календарь плодоношения фруктовых деревьев.",
+      "text": "Календарь созревания фруктовых деревьев.",
       "title": "Фруктовые деревья",
       "legend": [
         {
-          "text": "Dormant",
+          "text": "Спит",
           "color": "0xa8986a"
         },
         {
-          "text": "Healthy",
+          "text": "Растёт",
           "color": "0x6ab553"
         },
         {
-          "text": "Flowering",
+          "text": "Цветёт",
           "color": "0xcca0db"
         },
         {
-          "text": "Fruiting",
+          "text": "Плодоносит",
           "color": "0xa217ff"
         }
       ],
@@ -2331,7 +2331,7 @@
     {
       "type": "patchouli:text",
       "anchor": "tall_bushes",
-      "text": "$(thing)Высокие кусты$() - это фруктовые блоки, которые могут расти во всех направлениях и распространяться. Они делают это, растя ровно вверх до трех блоков в высоту, или размещая $(thing)побеги$() сбоку, которые могут превратиться в полноценные кусты. Со временем кусты перестают распространяться и достигают зрелости. Сбор урожая с этих кустов острым инструментом может привести к выпадению нового куста. Полностью созревшие кусты всегда дают себя при сборе.",
+      "text": "$(thing)Высокие кусты$() — это фруктовые блоки, которые могут разрастаться во всех направлениях. Они растут вверх до трех блоков в высоту, или дают $(thing)побеги$() сбоку, которые могут превратиться в полноценные кусты. Со временем кусты перестают разрастаться и достигают зрелости. Сбор урожая с кустов острым инструментом может привести к выпадению нового побега. Полностью созревшие кусты всегда дают свой побег при сборе острым инструментом.",
       "title": "Высокие кусты"
     },
     {
@@ -2344,21 +2344,21 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Высокие кусты могут распространяться, когда их побеги имеют куда укорениться. На практике это означает, что им нужен твердый блок под ними для размещения нового куста. Создание плоской, открытой территории без травы или другого мусора дает им лучшие шансы на рост."
+      "text": "Высокие кусты могут распространяться, когда их побегам есть где укорениться. На практике это означает, что им нужен твердый блок под ними для размещения нового куста. Создание плоской открытой территории без травы или другого мусора даёт им больше возможностей для роста."
     },
     {
       "type": "patchouli:text",
-      "text": "Кусты, как и фруктовые деревья, учитывают базовый блок растения при определении $(l:mechanics/hydration)увлажнения$() и $(l:the_world/climate#temperature)температуры$(), и растут, пока среднегодовые осадки и температура соответствуют требованиям. $(br)Любой полный блок куста может вырастить ягоды, которые можно собрать с помощью $(item)$(k:key.use)$()."
+      "text": "Кусты, как и фруктовые деревья, учитывают блок в основе растения при определении $(l:food/hydration)влажности$() и $(l:core_mechanics/climate#temperature)температуры$(), и растут, пока среднегодовые осадки и температура соответствуют требованиям. $(br)Любой полноценный блок куста может дать ягоды, которые собираются с помощью $(item)$(k:key.use)$()."
     },
     {
       "type": "patchouli:text",
       "anchor": "blackberry",
-      "text": "$(bold)$(l:the_world/climate#temperature)Температура$(): -5.2 - 19.4 °C$(br)$(bold)$(l:mechanics/hydration)Осадки$(): 24 - 100мм$(br2)Ежевичные кусты растут с февраля по май, начинают цветение в июне и июле, и приносят плоды в августе.$(br2)Их можно найти в местах с небольшим количеством деревьев.",
-      "title": "Ежевичный куст"
+      "text": "Встречается в регионах с климатом: $(br)$(bold)$(l:core_mechanics/climate#temperature)Температура$(): $(cfg:temperature:-5.2)...$(cfg:temperature:19.4)$(br)$(bold)$(l:core_mechanics/climate#rainfall)Осадки$(): 200–500 мм$(br2)Условия роста:$(br)$(bold)$(l:core_mechanics/climate#temperature)Температура$(): $(cfg:climate.blackberry.temperature)$(br)$(bold)$(l:food/hydration)Влажность$(): $(cfg:climate.blackberry.hydration) %$(br2)Кусты ежевики растут с февраля по май, цветут в июне и июле, плодоносят в августе.$(br)Их можно найти в местах с небольшим количеством деревьев.",
+      "title": "Куст ежевики"
     },
     {
       "type": "tfc:multimultiblock",
-      "text": "Пример ежевичного куста.",
+      "text": "Пример куста ежевики.",
       "multiblocks": [
         {
           "pattern": [
@@ -2453,12 +2453,12 @@
     {
       "type": "patchouli:text",
       "anchor": "raspberry",
-      "text": "$(bold)$(l:the_world/climate#temperature)Температура$(): -10.6 - 14.0 °C$(br)$(bold)$(l:mechanics/hydration)Осадки$(): 21 - 100мм$(br2)Малиновые кусты растут с апреля по июль, начинают цветение в августе и сентябре, и приносят плоды в октябре.$(br2)Их можно найти в местах с небольшим количеством деревьев.",
-      "title": "Малиновый куст"
+      "text": "Встречается в регионах с климатом: $(br)$(bold)$(l:core_mechanics/climate#temperature)Температура$(): $(cfg:temperature:-10.6)...$(cfg:temperature:14)$(br)$(bold)$(l:core_mechanics/climate#rainfall)Осадки$(): 180–450 мм$(br2)Условия роста:$(br)$(bold)$(l:core_mechanics/climate#temperature)Температура$(): $(cfg:climate.raspberry.temperature)$(br)$(bold)$(l:food/hydration)Влажность$(): $(cfg:climate.raspberry.hydration) %$(br2)Кусты малины растут с апреля по июль, цветут в августе и сентябре, плодоносят в октябре.$(br)Их можно найти в местах с небольшим количеством деревьев.",
+      "title": "Куст малины"
     },
     {
       "type": "tfc:multimultiblock",
-      "text": "Пример малинового куста.",
+      "text": "Пример куста малины.",
       "multiblocks": [
         {
           "pattern": [
@@ -2553,12 +2553,12 @@
     {
       "type": "patchouli:text",
       "anchor": "blueberry",
-      "text": "$(bold)$(l:the_world/climate#temperature)Температура$(): -8.8 - 8.6 °C$(br)$(bold)$(l:mechanics/hydration)Осадки$(): 18 - 100мм$(br2)Черничные кусты растут с февраля по май, начинают цветение в июне и июле, и приносят плоды в августе.$(br2)Их можно найти в местах с небольшим количеством деревьев.",
-      "title": "Черничный куст"
+      "text": "Встречается в регионах с климатом: $(br)$(bold)$(l:core_mechanics/climate#temperature)Температура$(): $(cfg:temperature:-8.8)...$(cfg:temperature:8.6)$(br)$(bold)$(l:core_mechanics/climate#rainfall)Осадки$(): 150–400 мм$(br2)Условия роста:$(br)$(bold)$(l:core_mechanics/climate#temperature)Температура$(): $(cfg:climate.blueberry.temperature)$(br)$(bold)$(l:food/hydration)Влажность$(): $(cfg:climate.blueberry.hydration)%$(br2)Blueberry bushes grow from March to June, start flowering in July and August, and bear fruit in September.$(br2)They can be found in areas with few trees.",
+      "title": "Куст черники"
     },
     {
       "type": "tfc:multimultiblock",
-      "text": "Пример черничного куста.",
+      "text": "Пример куста черники.",
       "multiblocks": [
         {
           "pattern": [
@@ -2653,12 +2653,12 @@
     {
       "type": "patchouli:text",
       "anchor": "elderberry",
-      "text": "$(bold)$(l:the_world/climate#temperature)Температура$(): -5.2 - 15.8 °C$(br)$(bold)$(l:mechanics/hydration)Осадки$(): 14 - 100мм$(br2)Бузинные кусты растут с февраля по май, начинают цветение в июне и июле, и приносят плоды в августе.$(br2)Их можно найти в местах с небольшим количеством деревьев.",
-      "title": "Бузинный куст"
+      "text": "Встречается в регионах с климатом: $(br)$(bold)$(l:core_mechanics/climate#temperature)Температура$(): $(cfg:temperature:-5.2)...$(cfg:temperature:15.8)$(br)$(bold)$(l:core_mechanics/climate#rainfall)Осадки$(): 120–380 мм$(br2)Условия роста:$(br)$(bold)$(l:core_mechanics/climate#temperature)Температура$(): $(cfg:climate.elderberry.temperature)$(br)$(bold)$(l:food/hydration)Влажность$(): $(cfg:climate.elderberry.hydration)%$(br2)Elderberry bushes grow from March to June, start flowering in July and August, and bear fruit in September.$(br2)They can be found in areas with few trees.",
+      "title": "Куст бузины"
     },
     {
       "type": "tfc:multimultiblock",
-      "text": "Пример бузинного куста.",
+      "text": "Пример куста бузины.",
       "multiblocks": [
         {
           "pattern": [
@@ -2751,14 +2751,245 @@
       ]
     },
     {
+      "type": "tfc:table",
+      "strings": [
+        {
+          "text": ""
+        },
+        {
+          "text": "Янв"
+        },
+        {
+          "text": "Фев"
+        },
+        {
+          "text": "Мар"
+        },
+        {
+          "text": "Апр"
+        },
+        {
+          "text": "Май"
+        },
+        {
+          "text": "Июн"
+        },
+        {
+          "text": "Июл"
+        },
+        {
+          "text": "Авг"
+        },
+        {
+          "text": "Сен"
+        },
+        {
+          "text": "Окт"
+        },
+        {
+          "text": "Ноя"
+        },
+        {
+          "text": "Дек"
+        },
+        {
+          "text": "Ежевика"
+        },
+        {
+          "fill": "0xa8986a"
+        },
+        {
+          "fill": "0x6ab553"
+        },
+        {
+          "fill": "0x6ab553"
+        },
+        {
+          "fill": "0x6ab553"
+        },
+        {
+          "fill": "0x6ab553"
+        },
+        {
+          "fill": "0xcca0db"
+        },
+        {
+          "fill": "0xcca0db"
+        },
+        {
+          "fill": "0xa217ff"
+        },
+        {
+          "fill": "0xa8986a"
+        },
+        {
+          "fill": "0xa8986a"
+        },
+        {
+          "fill": "0xa8986a"
+        },
+        {
+          "fill": "0xa8986a"
+        },
+        {
+          "text": "Малина"
+        },
+        {
+          "fill": "0xa8986a"
+        },
+        {
+          "fill": "0xa8986a"
+        },
+        {
+          "fill": "0xa8986a"
+        },
+        {
+          "fill": "0x6ab553"
+        },
+        {
+          "fill": "0x6ab553"
+        },
+        {
+          "fill": "0x6ab553"
+        },
+        {
+          "fill": "0x6ab553"
+        },
+        {
+          "fill": "0xcca0db"
+        },
+        {
+          "fill": "0xcca0db"
+        },
+        {
+          "fill": "0xa217ff"
+        },
+        {
+          "fill": "0xa8986a"
+        },
+        {
+          "fill": "0xa8986a"
+        },
+        {
+          "text": "Черника"
+        },
+        {
+          "fill": "0xa8986a"
+        },
+        {
+          "fill": "0x6ab553"
+        },
+        {
+          "fill": "0x6ab553"
+        },
+        {
+          "fill": "0x6ab553"
+        },
+        {
+          "fill": "0x6ab553"
+        },
+        {
+          "fill": "0xcca0db"
+        },
+        {
+          "fill": "0xcca0db"
+        },
+        {
+          "fill": "0xa217ff"
+        },
+        {
+          "fill": "0xa8986a"
+        },
+        {
+          "fill": "0xa8986a"
+        },
+        {
+          "fill": "0xa8986a"
+        },
+        {
+          "fill": "0xa8986a"
+        },
+        {
+          "text": "Бузина"
+        },
+        {
+          "fill": "0xa8986a"
+        },
+        {
+          "fill": "0x6ab553"
+        },
+        {
+          "fill": "0x6ab553"
+        },
+        {
+          "fill": "0x6ab553"
+        },
+        {
+          "fill": "0x6ab553"
+        },
+        {
+          "fill": "0xcca0db"
+        },
+        {
+          "fill": "0xcca0db"
+        },
+        {
+          "fill": "0xa217ff"
+        },
+        {
+          "fill": "0xa8986a"
+        },
+        {
+          "fill": "0xa8986a"
+        },
+        {
+          "fill": "0xa8986a"
+        },
+        {
+          "fill": "0xa8986a"
+        }
+      ],
+      "text": "Календарь созревания высоких кустов.",
+      "title": "Высокие ягодные кусты",
+      "legend": [
+        {
+          "text": "Спит",
+          "color": "0xa8986a"
+        },
+        {
+          "text": "Растёт",
+          "color": "0x6ab553"
+        },
+        {
+          "text": "Цветёт",
+          "color": "0xcca0db"
+        },
+        {
+          "text": "Плодоносит",
+          "color": "0xa217ff"
+        }
+      ],
+      "columns": 12,
+      "first_column_width": 45,
+      "column_width": 15,
+      "row_height": 10,
+      "left_buffer": 5,
+      "top_buffer": 11,
+      "draw_background": true
+    },
+    {
+      "type": "patchouli:empty",
+      "draw_filler": false
+    },
+    {
       "type": "patchouli:text",
       "anchor": "small_bushes",
-      "text": "$(thing)Низкие кусты$() - это вид низкорослых фруктовых блоков, которые встречаются в лесах. Низкие кусты иногда распространяются на соседние блоки, если поблизости нет слишком много других кустов.$(br2)Низкие кусты проходят через три размера, и когда они выросли, их собирают просто с помощью $(item)$(k:key.use)$().",
+      "text": "$(thing)Низкие кусты$() — это стелящиеся фруктовые блоки, которые встречаются в лесах. Низкие кусты иногда разрастаются на соседние блоки, если поблизости не слишком много других кустов.$(br2)Низкие кусты проходят через три стадии роста, и полностью созревший куст может дать ягоды, которые собираются с помощью $(item)$(k:key.use)$().",
       "title": "Низкие кусты"
     },
     {
       "type": "tfc:multimultiblock",
-      "text": "Три разных размера здорового низкого куста",
+      "text": "Три разных размера низкого куста",
       "multiblocks": [
         {
           "pattern": [
@@ -2804,12 +3035,12 @@
     {
       "type": "patchouli:text",
       "anchor": "bunchberry",
-      "text": "$(bold)$(l:the_world/climate#temperature)Температура$(): -14.2 - 1.4 °C$(br)$(bold)$(l:mechanics/hydration)Увлажнённость$(): 33 - 100 %$(br2)Кусты брусники растут с мая по июль, начинают цветение в августе и сентябре, и приносят плоды в октябре.$(br2)Их можно найти в лесах.",
-      "title": "Куст брусники"
+      "text": "Встречается в регионах с климатом: $(br)$(bold)$(l:core_mechanics/climate#temperature)Температура$(): $(cfg:temperature:-14.2)...$(cfg:temperature:1.4)$(br)$(bold)$(l:core_mechanics/climate#rainfall)Осадки$(): 280–500 мм$(br2)Условия роста:$(br)$(bold)$(l:core_mechanics/climate#temperature)Температура$(): $(cfg:climate.bunchberry.temperature)$(br)$(bold)$(l:food/hydration)Влажность$(): $(cfg:climate.bunchberry.hydration) %$(br2)Кусты кизила растут с мая по июль, цветут в августе и сентябре, плодоносят в октябре.$(br)Их можно найти в лесах.",
+      "title": "Куст кизила"
     },
     {
       "type": "tfc:multimultiblock",
-      "text": "Стадии куста брусники по месяцам.",
+      "text": "Стадии роста куста кизила по месяцам.",
       "multiblocks": [
         {
           "pattern": [
@@ -2868,12 +3099,12 @@
     {
       "type": "patchouli:text",
       "anchor": "gooseberry",
-      "text": "$(bold)$(l:the_world/climate#temperature)Температура$(): -7 - 12.2 °C$(br)$(bold)$(l:mechanics/hydration)Увлажнённость$(): 24 - 100 %$(br2)Кусты крыжовника растут с апреля по июль, начинают цветение в августе и сентябре, и приносят плоды в октябре.$(br2)Их можно найти в лесах.",
+      "text": "Встречается в регионах с климатом: $(br)$(bold)$(l:core_mechanics/climate#temperature)Температура$(): $(cfg:temperature:-7)...$(cfg:temperature:12.2)$(br)$(bold)$(l:core_mechanics/climate#rainfall)Осадки$(): 200–500 мм$(br2)Условия роста:$(br)$(bold)$(l:core_mechanics/climate#temperature)Температура$(): $(cfg:climate.gooseberry.temperature)$(br)$(bold)$(l:food/hydration)Влажность$(): $(cfg:climate.gooseberry.hydration) %$(br2)Кусты крыжовника растут с апреля по июль, цветут в августе и сентябре, плодоносят в октябре.$(br)Их можно найти в лесах.",
       "title": "Куст крыжовника"
     },
     {
       "type": "tfc:multimultiblock",
-      "text": "Стадии куста крыжовника по месяцам.",
+      "text": "Стадии роста куста крыжовника по месяцам.",
       "multiblocks": [
         {
           "pattern": [
@@ -2932,12 +3163,12 @@
     {
       "type": "patchouli:text",
       "anchor": "snowberry",
-      "text": "$(bold)$(l:the_world/climate#temperature)Температура$(): -10.6 - 5 °C$(br)$(bold)$(l:mechanics/hydration)Увлажнённость$(): 24 - 100 %$(br2)Кусты черники растут с марта по июнь, начинают цветение в июле и августе, и приносят плоды в сентябре.$(br2)Их можно найти в лесах.",
-      "title": "Куст черники"
+      "text": "Встречается в регионах с климатом: $(br)$(bold)$(l:core_mechanics/climate#temperature)Температура$(): $(cfg:temperature:-10.6)...$(cfg:temperature:5)$(br)$(bold)$(l:core_mechanics/climate#rainfall)Осадки$(): 200–500 мм$(br2)Условия роста:$(br)$(bold)$(l:core_mechanics/climate#temperature)Температура$(): $(cfg:climate.snowberry.temperature)$(br)$(bold)$(l:food/hydration)Влажность$(): $(cfg:climate.snowberry.hydration) %$(br2)Кусты волчьей ягоды растут с марта по июнь, цветут в июле и августе, плодоносят в сентябре.$(br)Их можно найти в лесах.",
+      "title": "Куст волчьей ягоды"
     },
     {
       "type": "tfc:multimultiblock",
-      "text": "Стадии куста черники по месяцам.",
+      "text": "Стадии роста куста волчьей ягоды по месяцам.",
       "multiblocks": [
         {
           "pattern": [
@@ -2996,12 +3227,12 @@
     {
       "type": "patchouli:text",
       "anchor": "cloudberry",
-      "text": "$(bold)$(l:the_world/climate#temperature)Температура$(): -14.2 - 6.8 °C$(br)$(bold)$(l:mechanics/hydration)Увлажнённость$(): 9 - 100 %$(br2)Кусты морошки растут с февраля по маю, начинают цветение в июне и августе, и приносят плоды в сентябре.$(br2)Их можно найти в лесах.",
+      "text": "Встречается в регионах с климатом: $(br)$(bold)$(l:core_mechanics/climate#temperature)Температура$(): $(cfg:temperature:-14.2)...$(cfg:temperature:6.8)$(br)$(bold)$(l:core_mechanics/climate#rainfall)Осадки$(): 80–320 мм$(br2)Условия роста:$(br)$(bold)$(l:core_mechanics/climate#temperature)Температура$(): $(cfg:climate.cloudberry.temperature)$(br)$(bold)$(l:food/hydration)Влажность$(): $(cfg:climate.cloudberry.hydration) %$(br2)Кусты морошки растут с февраля по май, цветут в июне и августе, плодоносят в сентябре.$(br)Их можно найти в лесах.",
       "title": "Куст морошки"
     },
     {
       "type": "tfc:multimultiblock",
-      "text": "Стадии куста морошки по месяцам.",
+      "text": "Стадии роста куста морошки по месяцам.",
       "multiblocks": [
         {
           "pattern": [
@@ -3060,12 +3291,12 @@
     {
       "type": "patchouli:text",
       "anchor": "strawberry",
-      "text": "$(bold)$(l:the_world/climate#temperature)Температура$(): -1.6 - 17.6 °C$(br)$(bold)$(l:mechanics/hydration)Увлажнённость$(): 16 - 100 %$(br2)Кусты клубники растут с октября по декабрь, начинают цветение в январе и феврале, и приносят плоды в марте.$(br2)Их можно найти в лесах.",
+      "text": "Встречается в регионах с климатом: $(br)$(bold)$(l:core_mechanics/climate#temperature)Температура$(): $(cfg:temperature:-1.6)...$(cfg:temperature:17.6)$(br)$(bold)$(l:core_mechanics/climate#rainfall)Осадки$(): 140–400 мм$(br2)Условия роста:$(br)$(bold)$(l:core_mechanics/climate#temperature)Температура$(): $(cfg:climate.strawberry.temperature)$(br)$(bold)$(l:food/hydration)Влажность$(): $(cfg:climate.strawberry.hydration) %$(br)Кусты клубники растут с октября по декабрь, цветут в январе и феврале, плодоносят в марте.$(br2)Их можно найти в лесах.",
       "title": "Куст клубники"
     },
     {
       "type": "tfc:multimultiblock",
-      "text": "Стадии куста клубники по месяцам.",
+      "text": "Стадии роста куста клубники по месяцам.",
       "multiblocks": [
         {
           "pattern": [
@@ -3124,12 +3355,12 @@
     {
       "type": "patchouli:text",
       "anchor": "wintergreen_berry",
-      "text": "$(bold)$(l:the_world/climate#temperature)Температура$(): -8.8 - 6.8 °C$(br)$(bold)$(l:mechanics/hydration)Увлажнённость$(): 12 - 100 %$(br2)Кусты черники зимнего сорта растут с мая по сентябрь, начинают цветение в октябре и ноябре, и приносят плоды в декабре.$(br2)Их можно найти в лесах.",
-      "title": "Куст черники зимнего сорта"
+      "text": "Встречается в регионах с климатом: $(br)$(bold)$(l:core_mechanics/climate#temperature)Температура$(): $(cfg:temperature:-8.8)...$(cfg:temperature:6.8)$(br)$(bold)$(l:core_mechanics/climate#rainfall)Осадки$(): 100–370 мм$(br2)Условия роста:$(br)$(bold)$(l:core_mechanics/climate#temperature)Температура$(): $(cfg:climate.wintergreen_berry.temperature)$(br)$(bold)$(l:food/hydration)Влажность$(): $(cfg:climate.wintergreen_berry.hydration) %$(br2)Кусты брусники растут с мая по сентябрь, цветут в октябре и ноябре, плодоносят в декабре.$(br)Их можно найти в лесах.",
+      "title": "Куст брусники"
     },
     {
       "type": "tfc:multimultiblock",
-      "text": "Стадии куста черники зимнего сорта по месяцам.",
+      "text": "Стадии роста куста брусники по месяцам.",
       "multiblocks": [
         {
           "pattern": [
@@ -3188,12 +3419,12 @@
     {
       "type": "patchouli:text",
       "anchor": "cranberry",
-      "text": "$(bold)$(l:the_world/climate#temperature)Температура$(): -14.2 - 8.6 °C$(br)$(bold)$(l:mechanics/hydration)Увлажнённость$(): 30 - 100 %$(br2)Кусты клюквы растут с марта по июнь, начинают цветение в июле и августе, и приносят плоды в сентябре.$(br2)Их можно найти в лесах. В отличие от большинства низких кустов, клюквенные кусты выращиваются под водой.",
+      "text": "Встречается в регионах с климатом: $(br)$(bold)$(l:core_mechanics/climate#temperature)Температура$(): $(cfg:temperature:-14.2)...$(cfg:temperature:8.6)$(br)$(bold)$(l:core_mechanics/climate#rainfall)Осадки$(): 250–500 мм$(br2)Условия роста:$(br)$(bold)$(l:core_mechanics/climate#temperature)Температура$(): $(cfg:climate.cranberry.temperature)$(br)$(bold)$(l:food/hydration)Влажность$(): $(cfg:climate.cranberry.hydration) %$(br2)Кусты клюквы растут с марта по июнь, цветут в июле и августе, плодоносят в сентябре.$(br)Их можно найти в лесах. В отличие от большинства низких кустов, кусты клюквы выращиваются под водой.",
       "title": "Куст клюквы"
     },
     {
       "type": "tfc:multimultiblock",
-      "text": "Стадии куста клюквы по месяцам.",
+      "text": "Стадии роста куста клюквы по месяцам.",
       "multiblocks": [
         {
           "pattern": [
@@ -3256,82 +3487,43 @@
           "text": ""
         },
         {
-          "text": "Jan"
+          "text": "Янв"
         },
         {
-          "text": "Feb"
+          "text": "Фев"
         },
         {
-          "text": "Mar"
+          "text": "Мар"
         },
         {
-          "text": "Apr"
+          "text": "Апр"
         },
         {
-          "text": "May"
+          "text": "Май"
         },
         {
-          "text": "Jun"
+          "text": "Июн"
         },
         {
-          "text": "Jul"
+          "text": "Июл"
         },
         {
-          "text": "Aug"
+          "text": "Авг"
         },
         {
-          "text": "Sep"
+          "text": "Сен"
         },
         {
-          "text": "Oct"
+          "text": "Окт"
         },
         {
-          "text": "Nov"
+          "text": "Ноя"
         },
         {
-          "text": "Dec"
+          "text": "Дек"
         },
         {
-          "text": "Snowberry"
-        },
-        {
-          "fill": "0xa8986a"
-        },
-        {
-          "fill": "0xa8986a"
-        },
-        {
-          "fill": "0x6ab553"
-        },
-        {
-          "fill": "0x6ab553"
-        },
-        {
-          "fill": "0x6ab553"
-        },
-        {
-          "fill": "0x6ab553"
-        },
-        {
-          "fill": "0xcca0db"
-        },
-        {
-          "fill": "0xcca0db"
-        },
-        {
-          "fill": "0xa217ff"
-        },
-        {
-          "fill": "0xa8986a"
-        },
-        {
-          "fill": "0xa8986a"
-        },
-        {
-          "fill": "0xa8986a"
-        },
-        {
-          "text": "Bunchberry"
+          "text": "Кизил"
         },
         {
           "fill": "0xa8986a"
@@ -3370,7 +3562,7 @@
           "fill": "0xa8986a"
         },
         {
-          "text": "Gooseberry"
+          "text": "Крыжовник"
         },
         {
           "fill": "0xa8986a"
@@ -3409,7 +3601,46 @@
           "fill": "0xa8986a"
         },
         {
-          "text": "Cloudberry"
+          "text": "Волчья"
+        },
+        {
+          "fill": "0xa8986a"
+        },
+        {
+          "fill": "0xa8986a"
+        },
+        {
+          "fill": "0x6ab553"
+        },
+        {
+          "fill": "0x6ab553"
+        },
+        {
+          "fill": "0x6ab553"
+        },
+        {
+          "fill": "0x6ab553"
+        },
+        {
+          "fill": "0xcca0db"
+        },
+        {
+          "fill": "0xcca0db"
+        },
+        {
+          "fill": "0xa217ff"
+        },
+        {
+          "fill": "0xa8986a"
+        },
+        {
+          "fill": "0xa8986a"
+        },
+        {
+          "fill": "0xa8986a"
+        },
+        {
+          "text": "Морошка"
         },
         {
           "fill": "0xa8986a"
@@ -3448,7 +3679,7 @@
           "fill": "0xa8986a"
         },
         {
-          "text": "Strawberry"
+          "text": "Клубника"
         },
         {
           "fill": "0xcca0db"
@@ -3487,7 +3718,10 @@
           "fill": "0x6ab553"
         },
         {
-          "text": "Wintergreen"
+          "text": "Брусника"
+        },
+        {
+          "fill": "0xa8986a"
         },
         {
           "fill": "0xa8986a"
@@ -3523,10 +3757,7 @@
           "fill": "0xa217ff"
         },
         {
-          "fill": "0xa8986a"
-        },
-        {
-          "text": "Cranberry"
+          "text": "Клюква"
         },
         {
           "fill": "0xa8986a"
@@ -3565,23 +3796,23 @@
           "fill": "0xa8986a"
         }
       ],
-      "text": "Календарь плодоношения ягодных кустов.",
-      "title": "Ягодные кусты",
+      "text": "Календарь созревания низких кустов.",
+      "title": "Низкие ягодные кусты",
       "legend": [
         {
-          "text": "Dormant",
+          "text": "Спит",
           "color": "0xa8986a"
         },
         {
-          "text": "Healthy",
+          "text": "Растёт",
           "color": "0x6ab553"
         },
         {
-          "text": "Flowering",
+          "text": "Цветёт",
           "color": "0xcca0db"
         },
         {
-          "text": "Fruiting",
+          "text": "Плодоносит",
           "color": "0xa217ff"
         }
       ],
@@ -3599,7 +3830,7 @@
     }
   ],
   "read_by_default": true,
-  "sortnum": 5,
+  "sortnum": 4,
   "extra_recipe_mappings": {
     "tfc:food/cherry": 8,
     "tfc:plant/cherry_sapling": 8,
@@ -3627,19 +3858,19 @@
     "tfc:plant/blueberry_bush": 36,
     "tfc:food/elderberry": 38,
     "tfc:plant/elderberry_bush": 38,
-    "tfc:food/bunchberry": 42,
-    "tfc:plant/bunchberry_bush": 42,
-    "tfc:food/gooseberry": 44,
-    "tfc:plant/gooseberry_bush": 44,
-    "tfc:food/snowberry": 46,
-    "tfc:plant/snowberry_bush": 46,
-    "tfc:food/cloudberry": 48,
-    "tfc:plant/cloudberry_bush": 48,
-    "tfc:food/strawberry": 50,
-    "tfc:plant/strawberry_bush": 50,
-    "tfc:food/wintergreen_berry": 52,
-    "tfc:plant/wintergreen_berry_bush": 52,
-    "tfc:food/cranberry": 54,
-    "tfc:plant/cranberry_bush": 54
+    "tfc:food/bunchberry": 44,
+    "tfc:plant/bunchberry_bush": 44,
+    "tfc:food/gooseberry": 46,
+    "tfc:plant/gooseberry_bush": 46,
+    "tfc:food/snowberry": 48,
+    "tfc:plant/snowberry_bush": 48,
+    "tfc:food/cloudberry": 50,
+    "tfc:plant/cloudberry_bush": 50,
+    "tfc:food/strawberry": 52,
+    "tfc:plant/strawberry_bush": 52,
+    "tfc:food/wintergreen_berry": 54,
+    "tfc:plant/wintergreen_berry_bush": 54,
+    "tfc:food/cranberry": 56,
+    "tfc:plant/cranberry_bush": 56
   }
 }

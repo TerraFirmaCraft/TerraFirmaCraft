@@ -28,8 +28,6 @@ import net.dries007.tfc.common.recipes.HeatingRecipe;
 import net.dries007.tfc.config.TFCConfig;
 import net.dries007.tfc.util.Helpers;
 
-import static net.dries007.tfc.TerraFirmaCraft.*;
-
 public class FirepitBlockEntity extends AbstractFirepitBlockEntity<ItemStackHandler>
 {
     public static final int SLOT_ITEM_INPUT = 4; // item to be cooked
@@ -55,6 +53,12 @@ public class FirepitBlockEntity extends AbstractFirepitBlockEntity<ItemStackHand
     public AbstractContainerMenu createMenu(int windowID, Inventory playerInv, Player player)
     {
         return FirepitContainer.create(this, playerInv, windowID);
+    }
+
+    @Override
+    public Component getDisplayName()
+    {
+        return customName == null ? this.getBlockState().getBlock().getName() : customName;
     }
 
     @Override

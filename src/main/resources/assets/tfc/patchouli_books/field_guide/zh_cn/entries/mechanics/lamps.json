@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Lamps are a long term source of light. They burn liquid fuel. Lamps retain their fuel content when broken. Using a bucket, $(item)$(k:key.use)$() on a lamp to add fuel to it. It can then be lit with a $(thing)firestarter$() or anything capable of lighting fires. $(thing)Olive Oil$() and $(thing)Tallow$() are lamp fuels. Shooting a lit lamp with an arrow can cause a fire."
+      "text": "Lamps are a long term source of light. They burn liquid fuel. Lamps retain their fuel content when broken. Using a bucket, $(item)$(k:key.use)$() on a lamp to add fuel to it. It can then be lit with a $(thing)firestarter$() or anything capable of lighting fires. $(thing)Olive Oil$(), $(thing)Canola Oil$(), and $(thing)Tallow$() are lamp fuels. Shooting a lit lamp with an arrow can cause a fire. Lamps react to redstone signals."
     },
     {
       "type": "patchouli:multiblock",
@@ -28,13 +28,13 @@
         }
       },
       "name": "灯",
-      "text": "A lit lamp hanging from a chain.",
+      "text": "一盏悬挂在链子上的点亮的灯。",
       "enable_visualize": false
     },
     {
       "type": "patchouli:crafting",
       "recipe": "tfc:crafting/metal/lamp/bronze",
-      "text": "Lamps are smithed in the $(l:mechanics/anvils)Anvil$() and crafted with $(l:mechanics/glassworking_applications#lamp_glass)Lamp Glass$() to be completed."
+      "text": "灯在$(l:metalworking/anvils)砧$()上锻造，并与$(l:crafting/glassworking_applications#lamp_glass)灯罩$()合成完成制作。"
     },
     {
       "type": "tfc:quern_recipe",
@@ -49,36 +49,50 @@
     },
     {
       "type": "patchouli:text",
-      "text": "在$(l:mechanics/pot)锅$()里用$(thing)水$()煮$(thing)橄榄糊$()可以得到$(thing)毛橄榄油$(). 把它和$(thing)黄麻网$()一起密封在$(l:mechanics/barrels)大桶$()里可以得到$(thing)橄榄油$(). 每单位橄榄油的燃烧时间是 8 游戏内小时。"
+      "text": "在$(l:food/pot)锅$()里用$(thing)水$()煮$(thing)橄榄糊$()可以得到$(thing)橄榄油水$(). 把它和$(thing)黄麻网$()一起密封在$(l:crafting/barrels)大桶$()里可以得到$(thing)橄榄油$(). 每单位橄榄油的燃烧时间是 6 游戏内小时。"
     },
     {
       "type": "patchouli:text",
       "anchor": "tallow",
-      "text": "另一种较弱的燃料是$(thing)蜡脂$()。要制作蜡脂，在$(l:mechanics/pot)陶锅$()中用淡水中煮 5 份$(thing)鲸脂$()。每单位蜡脂的燃烧时间只有不到 2 游戏内小时。蜡脂可以用于制作$(l:mechanics/lighting#candles)蜡烛$()。"
+      "text": "另一种较弱的燃料是$(thing)蜡脂$()。要制作蜡脂，在$(l:food/pot)陶锅$()中用淡水中煮 5 份$(thing)鲸脂$()。每单位蜡脂的燃烧时间为 2 游戏内小时。蜡脂可以用于制作$(l:core_mechanics/lighting#candles)蜡烛$()。"
     },
     {
-      "type": "patchouli:multiblock",
-      "multiblock": {
-        "pattern": [
-          [
-            "X"
-          ],
-          [
-            "0"
-          ]
-        ],
-        "mapping": {
-          "X": "tfc:metal/lamp/blue_steel[lit=true]"
-        }
-      },
+      "type": "tfc:multimultiblock",
       "name": "熔岩灯",
-      "text": "熔岩灯是一种$(thing)永久光源$()。不过，只有$(l:mechanics/steel#blue_steel)蓝钢$()灯才能盛装熔岩。",
-      "enable_visualize": false
+      "text": "熔岩可以永久燃烧，但只能装在$(l:metalworking/steel#blue_steel)蓝钢$()或$(l:metalworking/steel#red_steel)红钢$()灯中。",
+      "multiblocks": [
+        {
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ],
+          "mapping": {
+            "X": "tfc:metal/lamp/blue_steel[lit=true]"
+          }
+        },
+        {
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ],
+          "mapping": {
+            "X": "tfc:metal/lamp/red_steel[lit=true]"
+          }
+        }
+      ]
     },
     {
       "type": "tfc:anvil_recipe",
       "recipe": "tfc:anvil/metal/chain/black_steel",
-      "text": "$(thing)链子$()可以用来挂灯，在$(l:mechanics/anvils)砧$()上就能锻造。"
+      "text": "$(thing)链子$()可以用来挂灯，在$(l:metalworking/anvils)砧$()上就能锻造。"
     }
   ],
   "read_by_default": true,

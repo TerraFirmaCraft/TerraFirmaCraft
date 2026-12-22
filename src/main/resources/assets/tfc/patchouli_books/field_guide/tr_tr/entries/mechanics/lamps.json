@@ -1,0 +1,102 @@
+{
+  "__comment__": "This file was automatically created by mcresources",
+  "name": "Lambalar",
+  "category": "tfc:mechanics",
+  "icon": "tfc:metal/lamp/bismuth_bronze",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Lamps are a long term source of light. They burn liquid fuel. Lamps retain their fuel content when broken. Using a bucket, $(item)$(k:key.use)$() on a lamp to add fuel to it. It can then be lit with a $(thing)firestarter$() or anything capable of lighting fires. $(thing)Olive Oil$(), $(thing)Canola Oil$(), and $(thing)Tallow$() are lamp fuels. Shooting a lit lamp with an arrow can cause a fire. Lamps react to redstone signals."
+    },
+    {
+      "type": "patchouli:multiblock",
+      "multiblock": {
+        "pattern": [
+          [
+            "X"
+          ],
+          [
+            "Y"
+          ],
+          [
+            "0"
+          ]
+        ],
+        "mapping": {
+          "X": "tfc:metal/chain/copper[axis=y]",
+          "Y": "tfc:metal/lamp/copper[hanging=true,lit=true]"
+        }
+      },
+      "name": "Lambalar",
+      "text": "Zincirden sarkan yanan bir lamba.",
+      "enable_visualize": false
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "tfc:crafting/metal/lamp/bronze",
+      "text": "Lambalar $(l:metalworking/anvils)Örs$() üzerinde dövülür ve tamamlanmaları için $(l:crafting/glassworking_applications#lamp_glass)Lamba Camı$() ile üretilirler."
+    },
+    {
+      "type": "tfc:quern_recipe",
+      "anchor": "olives",
+      "recipe": "tfc:quern/olive_paste",
+      "text": "Bir lamba yakıtı $(thing)Zeytinyağı$()dır. Üretiminin ilk adımı zeytin ezmesi yapmaktır."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "tfc:crafting/jute_net",
+      "text": "Ayrıca bir jüt ağa ihtiyacınız olacak."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(thing)Zeytin Ezmesi$()ni $(thing)Su$() ile bir $(l:food/pot)Tencere$() içinde kaynatarak $(thing)Zeytinyağlı Su$() elde edin. Bunu $(thing)Jüt Ağ$()ınızla birlikte bir $(l:crafting/barrels)Fıçı$() içinde mühürleyerek $(thing)Zeytinyağı$() üretin. Zeytinyağı, her bir sıvı birimi için oyun içi 6 saat boyunca yanar."
+    },
+    {
+      "type": "patchouli:text",
+      "anchor": "tallow",
+      "text": "Bir diğer lamba yakıtı $(thing)İç Yağı$()dır. Bunu yapmak için 5 adet $(thing)Balina Yağı$()nı, su dolu bir $(l:food/pot)Tencere$() içinde pişirin. İç yağı, birim başına oyun içi 2 saat boyunca yanar. $(l:core_mechanics/lighting#candles)Mumlar$() yapmak için kullanılabilir."
+    },
+    {
+      "type": "tfc:multimultiblock",
+      "name": "Lav Lambaları",
+      "text": "Lava will keep burning forever, but can only be held in a $(l:metalworking/steel#blue_steel)Blue Steel$() or $(l:metalworking/steel#red_steel)Red Steel$() lamp.",
+      "multiblocks": [
+        {
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ],
+          "mapping": {
+            "X": "tfc:metal/lamp/blue_steel[lit=true]"
+          }
+        },
+        {
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ],
+          "mapping": {
+            "X": "tfc:metal/lamp/red_steel[lit=true]"
+          }
+        }
+      ]
+    },
+    {
+      "type": "tfc:anvil_recipe",
+      "recipe": "tfc:anvil/metal/chain/black_steel",
+      "text": "$(thing)Zincirler$(), lambalarınızı asmak için harika bir yoldur ve bir $(l:metalworking/anvils)Örs$() üzerinde dövülebilirler."
+    }
+  ],
+  "read_by_default": true,
+  "extra_recipe_mappings": {
+    "tag:tfc:lamps": 1
+  }
+}

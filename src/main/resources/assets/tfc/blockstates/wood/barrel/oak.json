@@ -1,77 +1,110 @@
 {
   "__comment__": "This file was automatically created by mcresources",
-  "variants": {
-    "facing=up,rack=true,sealed=true": {
-      "model": "tfc:block/wood/barrel_sealed/oak"
+  "multipart": [
+    {
+      "when": {
+        "facing": "up",
+        "sealed": "true"
+      },
+      "apply": {
+        "model": "tfc:block/wood/barrel_sealed/oak"
+      }
     },
-    "facing=up,rack=true,sealed=false": {
-      "model": "tfc:block/wood/barrel/oak"
+    {
+      "when": {
+        "facing": "up",
+        "sealed": "false"
+      },
+      "apply": {
+        "model": "tfc:block/wood/barrel/oak"
+      }
     },
-    "facing=up,rack=false,sealed=true": {
-      "model": "tfc:block/wood/barrel_sealed/oak"
+    {
+      "when": {
+        "facing": "east",
+        "sealed": "true"
+      },
+      "apply": {
+        "model": "tfc:block/wood/barrel_sealed/oak_side"
+      }
     },
-    "facing=up,rack=false,sealed=false": {
-      "model": "tfc:block/wood/barrel/oak"
+    {
+      "when": {
+        "facing": "east",
+        "sealed": "false"
+      },
+      "apply": {
+        "model": "tfc:block/wood/barrel/oak_side"
+      }
     },
-    "facing=east,rack=true,sealed=true": {
-      "model": "tfc:block/wood/barrel_sealed/oak_side_rack"
+    {
+      "when": {
+        "facing": "west",
+        "sealed": "true"
+      },
+      "apply": {
+        "model": "tfc:block/wood/barrel_sealed/oak_side",
+        "y": 180
+      }
     },
-    "facing=east,rack=true,sealed=false": {
-      "model": "tfc:block/wood/barrel/oak_side_rack"
+    {
+      "when": {
+        "facing": "west",
+        "sealed": "false"
+      },
+      "apply": {
+        "model": "tfc:block/wood/barrel/oak_side",
+        "y": 180
+      }
     },
-    "facing=east,rack=false,sealed=true": {
-      "model": "tfc:block/wood/barrel_sealed/oak_side"
+    {
+      "when": {
+        "facing": "south",
+        "sealed": "true"
+      },
+      "apply": {
+        "model": "tfc:block/wood/barrel_sealed/oak_side",
+        "y": 90
+      }
     },
-    "facing=east,rack=false,sealed=false": {
-      "model": "tfc:block/wood/barrel/oak_side"
+    {
+      "when": {
+        "facing": "south",
+        "sealed": "false"
+      },
+      "apply": {
+        "model": "tfc:block/wood/barrel/oak_side",
+        "y": 90
+      }
     },
-    "facing=west,rack=true,sealed=true": {
-      "model": "tfc:block/wood/barrel_sealed/oak_side_rack",
-      "y": 180
+    {
+      "when": {
+        "facing": "north",
+        "sealed": "true"
+      },
+      "apply": {
+        "model": "tfc:block/wood/barrel_sealed/oak_side",
+        "y": 270
+      }
     },
-    "facing=west,rack=true,sealed=false": {
-      "model": "tfc:block/wood/barrel/oak_side_rack",
-      "y": 180
+    {
+      "when": {
+        "facing": "north",
+        "sealed": "false"
+      },
+      "apply": {
+        "model": "tfc:block/wood/barrel/oak_side",
+        "y": 270
+      }
     },
-    "facing=west,rack=false,sealed=true": {
-      "model": "tfc:block/wood/barrel_sealed/oak_side",
-      "y": 180
-    },
-    "facing=west,rack=false,sealed=false": {
-      "model": "tfc:block/wood/barrel/oak_side",
-      "y": 180
-    },
-    "facing=south,rack=true,sealed=true": {
-      "model": "tfc:block/wood/barrel_sealed/oak_side_rack",
-      "y": 90
-    },
-    "facing=south,rack=true,sealed=false": {
-      "model": "tfc:block/wood/barrel/oak_side_rack",
-      "y": 90
-    },
-    "facing=south,rack=false,sealed=true": {
-      "model": "tfc:block/wood/barrel_sealed/oak_side",
-      "y": 90
-    },
-    "facing=south,rack=false,sealed=false": {
-      "model": "tfc:block/wood/barrel/oak_side",
-      "y": 90
-    },
-    "facing=north,rack=true,sealed=true": {
-      "model": "tfc:block/wood/barrel_sealed/oak_side_rack",
-      "y": 270
-    },
-    "facing=north,rack=true,sealed=false": {
-      "model": "tfc:block/wood/barrel/oak_side_rack",
-      "y": 270
-    },
-    "facing=north,rack=false,sealed=true": {
-      "model": "tfc:block/wood/barrel_sealed/oak_side",
-      "y": 270
-    },
-    "facing=north,rack=false,sealed=false": {
-      "model": "tfc:block/wood/barrel/oak_side",
-      "y": 270
+    {
+      "when": {
+        "facing": "north|east|south|west",
+        "rack": "true"
+      },
+      "apply": {
+        "model": "tfc:block/barrel_rack"
+      }
     }
-  }
+  ]
 }

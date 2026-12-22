@@ -69,6 +69,16 @@ public class BloomBlock extends ExtendedBlock implements EntityBlockExtension
     }
 
     @Override
+    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean isMoving)
+    {
+        if (level.getBlockEntity(pos) instanceof BloomBlockEntity bloom && newState.getBlock() != this)
+        {
+            popResource(level, pos, bloom.getItem().copyWithCount(bloom.getCount()));
+        }
+        super.onRemove(state, level, pos, newState, isMoving);
+    }
+
+    @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context)
     {
         return SHAPE_BY_LAYER[state.getValue(LAYERS)];
