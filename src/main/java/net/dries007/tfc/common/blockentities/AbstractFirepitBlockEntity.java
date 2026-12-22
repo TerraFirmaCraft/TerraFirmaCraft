@@ -7,6 +7,7 @@
 package net.dries007.tfc.common.blockentities;
 
 import java.util.List;
+import com.mojang.math.Axis;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -23,12 +24,15 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.util.INBTSerializable;
 import net.neoforged.neoforge.items.IItemHandlerModifiable;
 
 import net.dries007.tfc.client.particle.TFCParticles;
 import net.dries007.tfc.common.TFCTags;
+import net.dries007.tfc.common.blocks.TFCBlocks;
 import net.dries007.tfc.common.blocks.devices.FirepitBlock;
 import net.dries007.tfc.common.component.heat.HeatCapability;
 import net.dries007.tfc.common.items.Powder;
@@ -120,6 +124,7 @@ public abstract class AbstractFirepitBlockEntity<C extends IItemHandlerModifiabl
 
     public static void clientTick(Level level, BlockPos pos, BlockState state, AbstractFirepitBlockEntity<?> firepit)
     {
+        Vec3 position = pos.getCenter();
         if (state.getValue(FirepitBlock.LIT))
         {
             if (firepit.burnTicks > 0)
@@ -132,6 +137,20 @@ public abstract class AbstractFirepitBlockEntity<C extends IItemHandlerModifiabl
             firepit.airTicks--;
         }
 
+        if (firepit.getBlockState().is(TFCBlocks.STOVE.get()) || firepit.getBlockState().is(TFCBlocks.STOVE.get()))
+        {
+            Direction direction = firepit.getBlockState().getValue(BlockStateProperties.HORIZONTAL_FACING);
+            switch (direction)
+            {
+                case NORTH -> position = position.add(0, 0, 0.5f);
+                case SOUTH -> position = position.add(0, 0, -0.5f);
+                case EAST -> position = position.add(-0.5f, 0, 0);
+                case WEST -> position = position.add(0.5f, 0, 0);
+            }
+
+            position = position.add(0, 0.25, 0);
+        }
+
         // Modified from CampfireBlockEntity.particleTick
         final RandomSource random = level.getRandom();
         final int smoke = state.getValue(FirepitBlock.SMOKE_LEVEL); // 0 -> 4
@@ -140,9 +159,9 @@ public abstract class AbstractFirepitBlockEntity<C extends IItemHandlerModifiabl
             state.getValue(FirepitBlock.LIT) &&
             random.nextInt(9 - smoke) == 0)
         {
-            final double x = pos.getX() + 0.5;
-            final double y = pos.getY() + block.getParticleHeightOffset();
-            final double z = pos.getZ() + 0.5;
+            final double x = position.x();
+            final double y = position.y() + block.getParticleHeightOffset();
+            final double z = position.z();
             for (int i = 0; i < 1 + random.nextInt(3); i++)
             {
                 level.addAlwaysVisibleParticle(TFCParticles.SMOKES.get(smoke).get(), x + Helpers.triangle(random) * 0.5f, y + random.nextDouble(), z + Helpers.triangle(random) * 0.5f, 0, 0.07D, 0);
@@ -347,12 +366,12 @@ public abstract class AbstractFirepitBlockEntity<C extends IItemHandlerModifiabl
     public boolean isItemValid(int slot, ItemStack stack)
     {
         return switch (slot)
-            {
-                case SLOT_FUEL_INPUT -> Fuel.get(stack) != null && Helpers.isItem(stack.getItem(), TFCTags.Items.FIREPIT_FUEL);
-                case FirepitBlockEntity.SLOT_ITEM_INPUT -> HeatCapability.has(stack);
-                case FirepitBlockEntity.SLOT_OUTPUT_1, FirepitBlockEntity.SLOT_OUTPUT_2 -> true;
-                default -> false;
-            };
+        {
+            case SLOT_FUEL_INPUT -> Fuel.get(stack) != null && Helpers.isItem(stack.getItem(), TFCTags.Items.FIREPIT_FUEL);
+            case FirepitBlockEntity.SLOT_ITEM_INPUT -> HeatCapability.has(stack);
+            case FirepitBlockEntity.SLOT_OUTPUT_1, FirepitBlockEntity.SLOT_OUTPUT_2 -> true;
+            default -> false;
+        };
     }
 
     public float getTemperature()
