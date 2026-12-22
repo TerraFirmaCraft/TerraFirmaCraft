@@ -201,13 +201,13 @@ public class PlayerInventoryTabButton extends Button
                     }
                     else
                     {
-                        tempIcon = "❄ ";
+                        tempIcon = "\u2744 ";
                     }
 
                     // Rain icon changes from an umbrella to a cactus when below 200mm.
                     if (getAvgRain >= 200)
                     {
-                        rainIcon = "☔ ";
+                        rainIcon = "\u2614 ";
                     }
                     else
                     {

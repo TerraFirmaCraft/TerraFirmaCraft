@@ -44,7 +44,7 @@ public class StoveBlock extends FirepitBlock
     public StoveBlock(ExtendedProperties properties)
     {
         super(properties, BASE_SHAPE);
-        registerDefaultState(getStateDefinition().any().setValue(LIT, false).setValue(SMOKE_LEVEL, 0).setValue(AXIS, Direction.Axis.X).setValue(FACING, Direction.NORTH));
+        registerDefaultState(getStateDefinition().any().setValue(LIT, false).setValue(SMOKE_LEVEL, 0).setValue(FACING, Direction.NORTH));
     }
 
     @Nullable
@@ -53,7 +53,7 @@ public class StoveBlock extends FirepitBlock
         final BlockState state = super.getStateForPlacement(context);
         if (state != null)
         {
-            return this.defaultBlockState().setValue(FACING, context.getHorizontalDirection().getOpposite()).setValue(AXIS, context.getHorizontalDirection().getAxis());
+            return this.defaultBlockState().setValue(FACING, context.getHorizontalDirection().getOpposite());
         }
         return null;
     }
@@ -61,7 +61,6 @@ public class StoveBlock extends FirepitBlock
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder)
     {
-        builder.add(FACING);
         super.createBlockStateDefinition(builder);
     }
 

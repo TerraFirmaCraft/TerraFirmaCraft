@@ -186,11 +186,11 @@ public class FirepitBlock extends BottomSupportedDeviceBlock implements IGhostBl
     {
         if (Helpers.isItem(item, TFCItems.POT.get()))
         {
-            return TFCBlocks.POT.get().defaultBlockState().setValue(LIT, lookState.getValue(LIT)).setValue(AXIS, level.getBlockState(pos).getValue(AXIS));
+            return TFCBlocks.POT.get().defaultBlockState().setValue(LIT, lookState.getValue(LIT)).setValue(FACING, level.getBlockState(pos).getValue(FACING));
         }
         else if (Helpers.isItem(item, TFCItems.WROUGHT_IRON_GRILL.get()))
         {
-            return TFCBlocks.GRILL.get().defaultBlockState().setValue(LIT, lookState.getValue(LIT)).setValue(AXIS, level.getBlockState(pos).getValue(AXIS));
+            return TFCBlocks.GRILL.get().defaultBlockState().setValue(LIT, lookState.getValue(LIT)).setValue(FACING, level.getBlockState(pos).getValue(FACING));
         }
         return null;
     }

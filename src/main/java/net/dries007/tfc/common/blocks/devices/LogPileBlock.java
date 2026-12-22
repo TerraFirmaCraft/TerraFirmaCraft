@@ -89,7 +89,7 @@ public class LogPileBlock extends DeviceBlock implements IForgeBlockExtension, E
     });
 
     private static final VoxelShape[][] BASED_SHAPES_BY_DIR_BY_COUNT = Util.make(new VoxelShape[2][3], shapes -> {
-        final VoxelShape baseBox = Block.box(0.25, 0, 0.25, 15.75, 1, 15.75);
+        final VoxelShape baseBox = Block.box(0.01, 0, 0.01, 15.99, 0.01, 15.99);
         for (int i = 0; i < 3; i++)
         {
             for (int dir = 0; dir < 2; dir++)
@@ -145,14 +145,9 @@ public class LogPileBlock extends DeviceBlock implements IForgeBlockExtension, E
     {
         if (!player.isShiftKeyDown() && level.getBlockEntity(pos) instanceof LogPileBlockEntity logPile)
         {
-            if (Helpers.isItem(stack.getItem(), TFCTags.Items.LOG_PILE_LOGS))
-            {
-                insertAndPushUp(stack, state, level, pos, logPile, false);
-            }
-
             // convert logpile block into firepit starter
 
-            else if (Helpers.isItem(stack.getItem(), TFCTags.Items.STONES_LOOSE))
+            if (Helpers.isItem(stack.getItem(), TFCTags.Items.STONES_LOOSE))
             {
                 if (!level.isClientSide)
                 {
@@ -189,17 +184,16 @@ public class LogPileBlock extends DeviceBlock implements IForgeBlockExtension, E
                 return ItemInteractionResult.sidedSuccess(level.isClientSide);
 
             }
-            else if (stack.isEmpty())
+            else
             {
-                extractFromTop(level, pos, player, false);
+                long currentTick = Calendars.get().getTicks();
+
+                extractFromTop(level, pos, player, !logPile.isLastClickPlacement() && logPile.checkDoubleClick(currentTick));
+                logPile.setLastClickTick(currentTick);
+                logPile.setLastClickPlacement(false);
+
+                return ItemInteractionResult.sidedSuccess(level.isClientSide);
             }
-            long currentTick = Calendars.get().getTicks();
-
-            extractFromTop(level, pos, player, !logPile.isLastClickPlacement() && logPile.checkDoubleClick(currentTick));
-            logPile.setLastClickTick(currentTick);
-            logPile.setLastClickPlacement(false);
-
-            return ItemInteractionResult.sidedSuccess(level.isClientSide);
         }
         return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
     }
@@ -313,8 +307,9 @@ public class LogPileBlock extends DeviceBlock implements IForgeBlockExtension, E
         {
             return SHAPE_1;
         }
-        count--;
-        if (axis == Direction.Axis.X)
+        final int dir = axis == Direction.Axis.X ? 0 : 1;
+        final int i = count - 1;
+        if (based && count < 4)
         {
             return BASED_SHAPES_BY_DIR_BY_COUNT[dir][i];
         }

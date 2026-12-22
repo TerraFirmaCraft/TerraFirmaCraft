@@ -80,8 +80,17 @@ public class FirepitBlockEntityRenderer<T extends AbstractFirepitBlockEntity<?>>
         {
             poseStack.pushPose();
             poseStack.mulPose(Axis.XP.rotationDegrees(90));
-            poseStack.translate(0.55, 0.1, -0.08);
+
+            if (firepit.getBlockState().is(TFCBlocks.STOVE.get()) || firepit.getBlockState().is(TFCBlocks.STOVE_POT.get()))
+            {
+                poseStack.translate(0.5, 0.4, -0.765);
+            }
+            else
+            {
+                poseStack.translate(0.55, 0.1, -0.08);
+            }
             poseStack.scale(0.4f, 0.4f, 0.4f);
+
 
             Minecraft.getInstance().getItemRenderer().renderStatic(cookables, ItemDisplayContext.FIXED, combinedLight, combinedOverlay, poseStack, bufferSource, firepit.getLevel(), 0);
             poseStack.popPose();
@@ -94,19 +103,14 @@ public class FirepitBlockEntityRenderer<T extends AbstractFirepitBlockEntity<?>>
             if (!logs.isEmpty())
             {
                 poseStack.pushPose();
-                poseStack.translate(0.5f, 0.5f, 0.5f);
-                poseStack.translate(-0.5f, -0.5f, -0.5f);
-                poseStack.translate(0, 0, 0.125f);
-                if (firepit.getBlockState().getValue(FirepitBlock.AXIS) == Direction.Axis.Z)
-                {
-                    poseStack.translate(0.5f, 0.5f, 0.5f);
-                    poseStack.mulPose(Axis.YP.rotationDegrees(90f));
-                    poseStack.translate(-0.5f, -0.5f, -0.5f);
-                }
 
                 if (firepit.getBlockState().is(TFCBlocks.STOVE.get()) || firepit.getBlockState().is(TFCBlocks.STOVE_POT.get()))
                 {
                     poseStack.translate(0, 0.1875d, 0);
+                }
+                else
+                {
+                    poseStack.translate(0, 0, 0.125);
                 }
 
                 AbstractFirepitBlockEntity.BurnStage stage = firepit.getBurnStage(i);

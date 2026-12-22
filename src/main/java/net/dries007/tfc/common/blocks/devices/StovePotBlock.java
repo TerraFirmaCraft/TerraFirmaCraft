@@ -47,7 +47,7 @@ public class StovePotBlock extends PotBlock
     public StovePotBlock(ExtendedProperties properties)
     {
         super(properties, POT_SHAPE);
-        registerDefaultState(getStateDefinition().any().setValue(LIT, false).setValue(SMOKE_LEVEL, 0).setValue(AXIS, Direction.Axis.X).setValue(FACING, Direction.NORTH));
+        registerDefaultState(getStateDefinition().any().setValue(LIT, false).setValue(SMOKE_LEVEL, 0).setValue(FACING, Direction.NORTH));
     }
 
     public BlockState getStateForPlacement(BlockPlaceContext context)
@@ -58,7 +58,6 @@ public class StovePotBlock extends PotBlock
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder)
     {
-        builder.add(FACING);
         super.createBlockStateDefinition(builder);
     }
 
