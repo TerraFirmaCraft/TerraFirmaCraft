@@ -137,7 +137,7 @@ public abstract class AbstractFirepitBlockEntity<C extends IItemHandlerModifiabl
             firepit.airTicks--;
         }
 
-        if (firepit.getBlockState().is(TFCBlocks.STOVE.get()) || firepit.getBlockState().is(TFCBlocks.STOVE.get()))
+        if (firepit.getBlockState().is(TFCBlocks.STOVE.get()) || firepit.getBlockState().is(TFCBlocks.STOVE_POT.get()))
         {
             Direction direction = firepit.getBlockState().getValue(BlockStateProperties.HORIZONTAL_FACING);
             switch (direction)
