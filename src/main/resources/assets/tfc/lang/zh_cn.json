@@ -1788,6 +1788,7 @@
   "tfc.block_entity.lamp": "灯",
   "tfc.block_entity.berry_bush": "浆果丛",
   "tfc.block_entity.crop": "作物",
+  "tfc.block_entity.firepit_starter": "Firepit Starter",
   "tfc.block_entity.firepit": "篝火",
   "tfc.block_entity.pot": "锅",
   "tfc.block_entity.grill": "烤架",

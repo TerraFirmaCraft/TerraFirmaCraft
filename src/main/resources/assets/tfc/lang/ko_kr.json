@@ -1780,6 +1780,7 @@
   "tfc.block_entity.lamp": "램프",
   "tfc.block_entity.berry_bush": "베리 덤불",
   "tfc.block_entity.crop": "작물",
+  "tfc.block_entity.firepit_starter": "Firepit Starter",
   "tfc.block_entity.firepit": "모닥불",
   "tfc.block_entity.pot": "냄비",
   "tfc.block_entity.grill": "석쇠",

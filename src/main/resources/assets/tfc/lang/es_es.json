@@ -1779,6 +1779,7 @@
   "tfc.block_entity.lamp": "Lámpara",
   "tfc.block_entity.berry_bush": "Arbusto de bayas",
   "tfc.block_entity.crop": "Recortar",
+  "tfc.block_entity.firepit_starter": "Firepit Starter",
   "tfc.block_entity.firepit": "Hoguera",
   "tfc.block_entity.pot": "Olla",
   "tfc.block_entity.grill": "Parrilla",

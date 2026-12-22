@@ -1,39 +1,47 @@
 {
   "__comment__": "This file was automatically created by mcresources",
-  "multipart": [
-    {
-      "when": {
-        "axis": "x"
-      },
-      "apply": {
-        "model": "tfc:block/log_pile/log_pile_1",
-        "y": 90
-      }
+  "variants": {
+    "count=1,axis=x": {
+      "model": "tfc:block/firepit_starter_1",
+      "y": 90
     },
-    {
-      "when": {
-        "axis": "z"
-      },
-      "apply": {
-        "model": "tfc:block/log_pile/log_pile_1"
-      }
+    "count=1,axis=z": {
+      "model": "tfc:block/firepit_starter_1"
     },
-    {
-      "when": {
-        "axis": "x"
-      },
-      "apply": {
-        "model": "tfc:block/firepit_unlit"
-      }
+    "count=2,axis=x": {
+      "model": "tfc:block/firepit_starter_2",
+      "y": 90
     },
-    {
-      "when": {
-        "axis": "z"
-      },
-      "apply": {
-        "model": "tfc:block/firepit_unlit",
-        "y": 90
-      }
+    "count=2,axis=z": {
+      "model": "tfc:block/firepit_starter_2"
+    },
+    "count=3,axis=x": {
+      "model": "tfc:block/firepit_starter_3",
+      "y": 90
+    },
+    "count=3,axis=z": {
+      "model": "tfc:block/firepit_starter_3"
+    },
+    "count=4,axis=x": {
+      "model": "tfc:block/firepit_starter_4",
+      "y": 90
+    },
+    "count=4,axis=z": {
+      "model": "tfc:block/firepit_starter_4"
+    },
+    "count=5,axis=x": {
+      "model": "tfc:block/firepit_starter_5",
+      "y": 90
+    },
+    "count=5,axis=z": {
+      "model": "tfc:block/firepit_starter_5"
+    },
+    "count=6,axis=x": {
+      "model": "tfc:block/firepit_starter_6",
+      "y": 90
+    },
+    "count=6,axis=z": {
+      "model": "tfc:block/firepit_starter_6"
     }
-  ]
+  }
 }

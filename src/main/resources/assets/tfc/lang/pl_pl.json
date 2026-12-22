@@ -1779,6 +1779,7 @@
   "tfc.block_entity.lamp": "Lampa",
   "tfc.block_entity.berry_bush": "Krzew owocowy",
   "tfc.block_entity.crop": "Plon",
+  "tfc.block_entity.firepit_starter": "Firepit Starter",
   "tfc.block_entity.firepit": "Ognisko",
   "tfc.block_entity.pot": "Garnek",
   "tfc.block_entity.grill": "Grill",

@@ -658,9 +658,11 @@ public final class ForgeEventHandler
                     if (level.random.nextFloat() < 0.7f + kindlingModifier)
                     {
                         ItemStack initialLog = fireStarter.getInventory().extractItem(0, 1, false);
-                        fireStarter.getInventory().extractItem(1,1,false);
-                        fireStarter.getInventory().extractItem(2,1,false);
-                        fireStarter.getInventory().extractItem(3,1,false);
+                        for (int i = 1; i < 7; i++)
+                        {
+                            fireStarter.getInventory().extractItem(i, 1, false);
+                        }
+
                         initialLog.setCount(1);
 
                         final BlockState firepitState = Helpers.copyProperties(TFCBlocks.FIREPIT.get().defaultBlockState(), state);
@@ -859,7 +861,7 @@ public final class ForgeEventHandler
     public static void onLivingHurt(LivingIncomingDamageEvent event)
     {
         float amount = event.getAmount();
-        
+
         // Vanilla kill command uses Float.MAX_VALUE, possibly others
         if (amount == Float.MAX_VALUE)
         {

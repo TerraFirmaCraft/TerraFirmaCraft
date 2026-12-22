@@ -600,12 +600,20 @@ def generate(rm: ResourceManager):
         block.with_lang(lang('%s bell', bell)).with_block_loot('tfc:%s' % bell_name)
         rm.item_model('tfc:%s' % bell_name, 'tfc:item/%s' % bell_name)
 
-    rm.blockstate_multipart('firepit_starter',
-        ({'axis': 'x'}, {'model': 'tfc:block/log_pile/log_pile_1', 'y': 90}),
-        ({'axis': 'z'}, {'model': 'tfc:block/log_pile/log_pile_1'}),
-        ({'axis': 'x'}, {'model': 'tfc:block/firepit_unlit'}),
-        ({'axis': 'z'}, {'model': 'tfc:block/firepit_unlit', 'y': 90})
-    ).with_lang(lang('Firepit Starter')).with_block_loot('minecraft:air')
+    rm.blockstate('firepit_starter', variants={
+        'count=1,axis=x': {'model': 'tfc:block/firepit_starter_1', 'y': 90},
+        'count=1,axis=z': {'model': 'tfc:block/firepit_starter_1'},
+        'count=2,axis=x': {'model': 'tfc:block/firepit_starter_2', 'y': 90},
+        'count=2,axis=z': {'model': 'tfc:block/firepit_starter_2'},
+        'count=3,axis=x': {'model': 'tfc:block/firepit_starter_3', 'y': 90},
+        'count=3,axis=z': {'model': 'tfc:block/firepit_starter_3'},
+        'count=4,axis=x': {'model': 'tfc:block/firepit_starter_4', 'y': 90},
+        'count=4,axis=z': {'model': 'tfc:block/firepit_starter_4'},
+        'count=5,axis=x': {'model': 'tfc:block/firepit_starter_5', 'y': 90},
+        'count=5,axis=z': {'model': 'tfc:block/firepit_starter_5'},
+        'count=6,axis=x': {'model': 'tfc:block/firepit_starter_6', 'y': 90},
+        'count=6,axis=z': {'model': 'tfc:block/firepit_starter_6'},
+    }).with_lang(lang('Firepit Starter')).with_block_loot('minecraft:air')
     rm.item_model('firepit_starter', 'tfc:item/firepit')
 
     rm.blockstate('firepit', variants={

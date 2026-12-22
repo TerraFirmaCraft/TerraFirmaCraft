@@ -1780,6 +1780,7 @@
   "tfc.block_entity.lamp": "Lampe",
   "tfc.block_entity.berry_bush": "Beeren Busch",
   "tfc.block_entity.crop": "Kulturpflanze",
+  "tfc.block_entity.firepit_starter": "Firepit Starter",
   "tfc.block_entity.firepit": "Feuerstelle",
   "tfc.block_entity.pot": "Keramiktopf",
   "tfc.block_entity.grill": "Grill",

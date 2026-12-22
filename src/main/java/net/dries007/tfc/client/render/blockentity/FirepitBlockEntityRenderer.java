@@ -60,8 +60,13 @@ public class FirepitBlockEntityRenderer<T extends AbstractFirepitBlockEntity<?>>
                 if (firepit.getBlockState().getValue(FirepitBlock.AXIS) == Direction.Axis.Z)
                 {
                     poseStack.translate(0.5f, 0.5f, 0.5f);
-                    poseStack.mulPose(Axis.YP.rotationDegrees(90f));
+                    poseStack.mulPose(Axis.YP.rotationDegrees(-90f));
                     poseStack.translate(-0.5f, -0.5f, -0.5f);
+                    poseStack.translate(0, 0, 0.125f);
+                }
+                else
+                {
+                    poseStack.translate(0, 0, 0.125f);
                 }
                 AbstractFirepitBlockEntity.BurnStage stage = firepit.getBurnStage(i);
                 final BakedModel baked = mc.getModelManager().getModel(BURN_STAGE_MODELS.get(stage).get(i));
@@ -74,14 +79,13 @@ public class FirepitBlockEntityRenderer<T extends AbstractFirepitBlockEntity<?>>
         if (!item.isEmpty())
         {
             poseStack.pushPose();
-            poseStack.scale(0.5f, 0.5f, 0.5f);
-            poseStack.mulPose(Axis.YP.rotationDegrees(90));
+            poseStack.mulPose(Axis.XP.rotationDegrees(90));
+            poseStack.mulPose(Axis.YP.rotationDegrees(180));
+            poseStack.translate(-0.8, 0.57, 0.08);
+            poseStack.scale(0.4f, 0.4f, 0.4f);
 
-            poseStack.mulPose(Axis.XP.rotationDegrees(-22.5F));
 
-            poseStack.mulPose(Axis.ZP.rotationDegrees(0));
 
-            poseStack.translate(-1, 1.8f, 1.9);
 
             Minecraft.getInstance().getItemRenderer().renderStatic(item, ItemDisplayContext.FIXED, combinedLight, combinedOverlay, poseStack, bufferSource, firepit.getLevel(), 0);
             poseStack.popPose();

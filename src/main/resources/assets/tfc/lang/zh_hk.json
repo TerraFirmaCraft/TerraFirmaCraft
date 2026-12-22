@@ -1786,6 +1786,7 @@
   "tfc.block_entity.lamp": "燈",
   "tfc.block_entity.berry_bush": "漿果叢",
   "tfc.block_entity.crop": "作物",
+  "tfc.block_entity.firepit_starter": "Firepit Starter",
   "tfc.block_entity.firepit": "篝火",
   "tfc.block_entity.pot": "鍋",
   "tfc.block_entity.grill": "烤架",

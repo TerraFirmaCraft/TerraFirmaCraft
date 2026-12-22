@@ -1779,6 +1779,7 @@
   "tfc.block_entity.lamp": "Lamp",
   "tfc.block_entity.berry_bush": "Berry Bush",
   "tfc.block_entity.crop": "Crop",
+  "tfc.block_entity.firepit_starter": "Firepit Starter",
   "tfc.block_entity.firepit": "Firepit",
   "tfc.block_entity.pot": "Pot",
   "tfc.block_entity.grill": "Grill",

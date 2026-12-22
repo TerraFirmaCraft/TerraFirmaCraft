@@ -1,0 +1,108 @@
+{
+	"format_version": "1.21.6",
+	"credit": "Made with Blockbench",
+	"textures": {
+		"0": "tfc:block/log_pile_front",
+		"1": "tfc:block/log_pile_side",
+		"2": "tfc:block/devices/firepit/rocks",
+		"particle": "tfc:block/log_pile_front"
+	},
+	"elements": [
+		{
+			"from": [0, 0.01, 6],
+			"to": [16, 4.01, 10],
+			"rotation": {"angle": 45, "axis": "y", "origin": [8, 2.01, 8]},
+			"faces": {
+				"north": {"uv": [12, 0, 16, 16], "rotation": 90, "texture": "#1"},
+				"east": {"uv": [12, 12, 16, 16], "texture": "#0"},
+				"south": {"uv": [12, 0, 16, 16], "rotation": 90, "texture": "#1"},
+				"west": {"uv": [0, 12, 4, 16], "texture": "#0"},
+				"up": {"uv": [12, 0, 16, 16], "rotation": 270, "texture": "#1"},
+				"down": {"uv": [12, 0, 16, 16], "rotation": 90, "texture": "#1"}
+			}
+		},
+		{
+			"from": [11, 0, 13],
+			"to": [13, 1, 15],
+			"rotation": {"angle": 0, "axis": "y", "origin": [11, 0, 12]},
+			"faces": {
+				"north": {"uv": [0, 15, 2, 16], "texture": "#2"},
+				"east": {"uv": [3, 15, 6, 16], "texture": "#2"},
+				"south": {"uv": [12, 15, 14, 16], "texture": "#2"},
+				"west": {"uv": [7, 15, 10, 16], "texture": "#2"},
+				"up": {"uv": [12, 7, 14, 10], "texture": "#2"},
+				"down": {"uv": [12, 3, 14, 6], "texture": "#2"}
+			}
+		},
+		{
+			"from": [13, 1, 10],
+			"to": [15, 2, 13],
+			"rotation": {"angle": 0, "axis": "y", "origin": [13, 0, 10]},
+			"faces": {
+				"north": {"uv": [1, 14, 3, 15], "texture": "#2"},
+				"east": {"uv": [4, 14, 7, 15], "texture": "#2"},
+				"south": {"uv": [13, 14, 15, 15], "texture": "#2"},
+				"west": {"uv": [8, 14, 11, 15], "texture": "#2"},
+				"up": {"uv": [13, 8, 15, 11], "texture": "#2"},
+				"down": {"uv": [13, 4, 15, 7], "texture": "#2"}
+			}
+		},
+		{
+			"from": [13, 0, 8],
+			"to": [16, 1, 11],
+			"rotation": {"angle": 0, "axis": "y", "origin": [13, 0, 10]},
+			"faces": {
+				"north": {"uv": [0, 15, 3, 16], "texture": "#2"},
+				"east": {"uv": [3, 15, 6, 16], "texture": "#2"},
+				"south": {"uv": [12, 15, 15, 16], "texture": "#2"},
+				"west": {"uv": [7, 15, 10, 16], "texture": "#2"},
+				"up": {"uv": [12, 7, 15, 10], "texture": "#2"},
+				"down": {"uv": [12, 3, 15, 6], "texture": "#2"}
+			}
+		},
+		{
+			"from": [14, 0, 6],
+			"to": [15, 1, 8],
+			"rotation": {"angle": 0, "axis": "y", "origin": [13, 0, 10]},
+			"faces": {
+				"north": {"uv": [0, 15, 1, 16], "texture": "#2"},
+				"east": {"uv": [3, 15, 5, 16], "texture": "#2"},
+				"south": {"uv": [12, 15, 13, 16], "texture": "#2"},
+				"west": {"uv": [7, 15, 9, 16], "texture": "#2"},
+				"up": {"uv": [12, 7, 13, 9], "texture": "#2"},
+				"down": {"uv": [12, 3, 13, 5], "texture": "#2"}
+			}
+		},
+		{
+			"from": [13, 0, 11],
+			"to": [15, 1, 14],
+			"rotation": {"angle": 0, "axis": "y", "origin": [13, 0, 10]},
+			"faces": {
+				"north": {"uv": [0, 15, 2, 16], "texture": "#2"},
+				"east": {"uv": [3, 15, 6, 16], "texture": "#2"},
+				"south": {"uv": [12, 15, 14, 16], "texture": "#2"},
+				"west": {"uv": [7, 15, 10, 16], "texture": "#2"},
+				"up": {"uv": [12, 7, 14, 10], "texture": "#2"},
+				"down": {"uv": [12, 3, 14, 6], "texture": "#2"}
+			}
+		}
+	],
+	"groups": [
+		0,
+		{
+			"name": "stones",
+			"origin": [2, 0, 7],
+			"scope": 0,
+			"color": 0,
+			"children": [
+				{
+					"name": "group",
+					"origin": [13, 0, 10],
+					"scope": 0,
+					"color": 0,
+					"children": [1, 2, 3, 4, 5]
+				}
+			]
+		}
+	]
+}

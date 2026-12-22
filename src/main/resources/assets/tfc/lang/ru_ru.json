@@ -1784,6 +1784,7 @@
   "tfc.block_entity.lamp": "Фонарь",
   "tfc.block_entity.berry_bush": "Куст",
   "tfc.block_entity.crop": "Растение",
+  "tfc.block_entity.firepit_starter": "Firepit Starter",
   "tfc.block_entity.firepit": "Костёр",
   "tfc.block_entity.pot": "Горшок на костре",
   "tfc.block_entity.grill": "Гриль на костре",

@@ -76,7 +76,10 @@ public class FirepitStarterBlock extends DeviceBlock implements IForgeBlockExten
                 if (Helpers.insertOne(firepitStarter, stack))
                 {
                     Helpers.playPlaceSound(null, level, pos, state);
-                    stack.shrink(1);
+                    if (!player.isCreative())
+                    {
+                        stack.shrink(1);
+                    }
                     firepitStarter.setAndUpdateSlots(-1);
                 }
             }
@@ -85,7 +88,10 @@ public class FirepitStarterBlock extends DeviceBlock implements IForgeBlockExten
                 if (Helpers.insertOne(firepitStarter, stack))
                 {
                     Helpers.playPlaceSound(null, level, pos, state);
-                    stack.shrink(1);
+                    if (!player.isCreative())
+                    {
+                        stack.shrink(1);
+                    }
                     firepitStarter.setAndUpdateSlots(-1);
                 }
             }

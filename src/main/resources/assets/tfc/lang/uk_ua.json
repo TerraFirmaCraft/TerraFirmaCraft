@@ -1787,6 +1787,7 @@
   "tfc.block_entity.lamp": "Ліхтар",
   "tfc.block_entity.berry_bush": "Кущ",
   "tfc.block_entity.crop": "Рослина",
+  "tfc.block_entity.firepit_starter": "Firepit Starter",
   "tfc.block_entity.firepit": "Багаття",
   "tfc.block_entity.pot": "Казан на багатті",
   "tfc.block_entity.grill": "Гриль на багатті",

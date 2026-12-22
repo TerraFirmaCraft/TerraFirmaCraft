@@ -1779,6 +1779,7 @@
   "tfc.block_entity.lamp": "ランタン",
   "tfc.block_entity.berry_bush": "ベリーの低木",
   "tfc.block_entity.crop": "作物",
+  "tfc.block_entity.firepit_starter": "Firepit Starter",
   "tfc.block_entity.firepit": "焚き火",
   "tfc.block_entity.pot": "鍋",
   "tfc.block_entity.grill": "グリル",
