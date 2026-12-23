@@ -100,6 +100,7 @@ public class TFCBlockStateProperties
     public static final BooleanProperty SEALED = BooleanProperty.create("sealed");
     public static final BooleanProperty DRIED = BooleanProperty.create("dried");
     public static final BooleanProperty HAS_HANDSTONE = BooleanProperty.create("has_handstone");
+    public static final BooleanProperty HAS_FLUE = BooleanProperty.create("has_flue");
     public static final BooleanProperty RACK = BooleanProperty.create("rack");
     public static final BooleanProperty POWERED = BooleanProperty.create("powered");
     public static final BooleanProperty WAXED = BooleanProperty.create("waxed");

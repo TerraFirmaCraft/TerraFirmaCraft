@@ -12,6 +12,7 @@ import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.ItemTags;
@@ -85,9 +86,14 @@ public class FirepitBlock extends BottomSupportedDeviceBlock implements IGhostBl
         {
             if (inventory.getStackInSlot(FirepitBlockEntity.SLOT_ITEM_INPUT).isEmpty() && inventory.isItemValid(FirepitBlockEntity.SLOT_ITEM_INPUT, held))
             {
-                if (firepit.getBlockState().getValue(LIT))
+                // if it's higher than boiling it should SIZZLE
+                if (firepit.getTemperature() > 100)
                 {
                     Helpers.playSound(player.level(), player.blockPosition(), TFCSounds.ITEM_COOL.get());
+                }
+                else
+                {
+                    Helpers.playSound(player.level(), player.blockPosition(), SoundEvents.ITEM_FRAME_ADD_ITEM);
                 }
                 inventory.setStackInSlot(FirepitBlockEntity.SLOT_ITEM_INPUT, player.isCreative() ? held.copy().split(1) : held.split(1));
                 firepit.markForSync();

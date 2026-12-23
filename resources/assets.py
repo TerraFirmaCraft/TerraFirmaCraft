@@ -692,16 +692,20 @@ def generate(rm: ResourceManager):
     }).with_lang(lang('Firepit')).with_block_loot('tfc:powder/wood_ash')
     rm.item_model('firepit', 'tfc:item/firepit')
 
-    rm.blockstate('stove', variants={
-        'lit=true,facing=north': {'model': 'tfc:block/stove_lit', 'y' : 270},
-        'lit=true,facing=south': {'model': 'tfc:block/stove_lit', 'y': 90},
-        'lit=true,facing=east': {'model': 'tfc:block/stove_lit'},
-        'lit=true,facing=west': {'model': 'tfc:block/stove_lit', 'y': 180},
-        'lit=false,facing=north': {'model': 'tfc:block/stove_unlit', 'y' : 270},
-        'lit=false,facing=south': {'model': 'tfc:block/stove_unlit', 'y': 90},
-        'lit=false,facing=east': {'model': 'tfc:block/stove_unlit'},
-        'lit=false,facing=west': {'model': 'tfc:block/stove_unlit', 'y': 180},
-    }).with_lang(lang('Stove')).with_block_loot('tfc:stove')
+    rm.blockstate_multipart('stove',
+        ({'has_flue': True, 'facing': 'north'}, {'model': 'tfc:block/flue', 'y' : 270}),
+        ({'has_flue': True, 'facing': 'south'}, {'model': 'tfc:block/flue', 'y': 90}),
+        ({'has_flue': True, 'facing': 'east'}, {'model': 'tfc:block/flue'}),
+        ({'has_flue': True, 'facing': 'west'}, {'model': 'tfc:block/flue', 'y': 180}),
+        ({'lit': True, 'facing': 'north'}, {'model': 'tfc:block/stove_lit', 'y' : 270}),
+        ({'lit': True, 'facing': 'south'}, {'model': 'tfc:block/stove_lit', 'y': 90}),
+        ({'lit': True, 'facing': 'east'}, {'model': 'tfc:block/stove_lit'}),
+        ({'lit': True, 'facing': 'west'}, {'model': 'tfc:block/stove_lit', 'y': 180}),
+        ({'lit': False, 'facing': 'north'}, {'model': 'tfc:block/stove_unlit', 'y' : 270}),
+        ({'lit': False, 'facing': 'south'}, {'model': 'tfc:block/stove_unlit', 'y': 90}),
+        ({'lit': False, 'facing': 'east'}, {'model': 'tfc:block/stove_unlit'}),
+        ({'lit': False, 'facing': 'west'}, {'model': 'tfc:block/stove_unlit', 'y': 180}),
+        ).with_lang(lang('Stove')).with_block_loot('tfc:stove')
     rm.item_model('stove', 'tfc:item/stove')
 
     for stage in ('cold', 'dried', 'fresh', 'white', 'red'):
@@ -741,6 +745,10 @@ def generate(rm: ResourceManager):
     rm.item_model('pot', 'tfc:item/firepit_pot')
 
     rm.blockstate_multipart('stove_pot',
+        ({'has_flue': True, 'facing': 'north'}, {'model': 'tfc:block/flue', 'y' : 270}),
+        ({'has_flue': True, 'facing': 'south'}, {'model': 'tfc:block/flue', 'y': 90}),
+        ({'has_flue': True, 'facing': 'east'}, {'model': 'tfc:block/flue'}),
+        ({'has_flue': True, 'facing': 'west'}, {'model': 'tfc:block/flue', 'y': 180}),
         ({'facing': 'north'}, {'model': 'tfc:block/pot_stove', 'y' : 270}),
         ({'facing': 'south'}, {'model': 'tfc:block/pot_stove', 'y': 90}),
         ({'facing': 'east'}, {'model': 'tfc:block/pot_stove'}),
