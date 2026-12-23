@@ -12,7 +12,6 @@ import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.ItemTags;
@@ -33,7 +32,6 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
-import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.phys.BlockHitResult;
@@ -46,7 +44,6 @@ import org.jetbrains.annotations.Nullable;
 
 import net.dries007.tfc.client.IGhostBlockHandler;
 import net.dries007.tfc.client.TFCSounds;
-import net.dries007.tfc.client.particle.TFCParticles;
 import net.dries007.tfc.common.blockentities.AbstractFirepitBlockEntity;
 import net.dries007.tfc.common.blockentities.FirepitBlockEntity;
 import net.dries007.tfc.common.blockentities.TFCBlockEntities;
@@ -135,20 +132,6 @@ public class FirepitBlock extends BottomSupportedDeviceBlock implements IGhostBl
         if (state.getValue(LIT))
         {
             Helpers.fireSpreaderTick(level, pos, random, 2);
-        }
-    }
-
-
-    public void forcedAnimateTick(BlockState state, Level level, BlockPos pos, RandomSource random)
-    {
-        if (!state.getValue(LIT)) return;
-        final double x = pos.getX() + 0.5;
-        final double y = pos.getY() + getParticleHeightOffset();
-        final double z = pos.getZ() + 0.5;
-        final int smoke = state.getValue(SMOKE_LEVEL); // 0 -> 4
-        for (int i = 0; i < 1 + random.nextInt(3); i++)
-        {
-            level.addAlwaysVisibleParticle(TFCParticles.SMOKES.get(smoke).get(), x + Helpers.triangle(random) * 0.5f, y + random.nextDouble(), z + Helpers.triangle(random) * 0.5f, 0, 0.07D, 0);
         }
     }
 
