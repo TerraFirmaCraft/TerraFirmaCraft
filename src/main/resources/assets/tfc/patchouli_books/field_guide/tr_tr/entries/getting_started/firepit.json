@@ -7,40 +7,131 @@
     {
       "type": "patchouli:text",
       "anchor": "firestarter",
-      "text": "$(thing)Ateş$(), önemli bir teknolojik ilerlemedir. Ateş yakmak için bir $(thing)Ateş Başlatıcı$()'ya ihtiyacınız olacak. Kullanmak için, $(item)$(k:key.use)$() tuşunu yerde basılı tutmanız yeterlidir. Birkaç an sonra duman ve ardından ateş oluşacaktır. Başarıyla yakmak birkaç deneme gerektirebilir."
+      "text": "$(thing)Fire$() is an important technological advancement. In order to create fire, you will need a $(thing)Firestarter$(). To use, hold $(item)$(k:key.use)$() down on the ground. After a few moments, fire will be created. It may take a couple tries to light successfully."
     },
     {
       "type": "patchouli:crafting",
       "recipe": "tfc:crafting/firestarter",
-      "text": "Ateş başlatıcı üretimi iki çubuk ile yapılabilir."
+      "text": "Craft a firestarter with two sticks."
     },
     {
       "type": "patchouli:text",
-      "text": "Bir ateş başlatıcı ile artık bir $(thing)Ateş Çukuru$() yapmak mümkündür. Bir tane yapmak için bir $(thing)kütük$(), üç $(thing)çubuk$() ve isteğe bağlı olarak beş adede kadar $(thing)çıra$() gerekecektir. Çıra; kağıt ürünleri, saman veya çam kozalakları gibi eşyalar olabilir ve kullanılan eşya başına ateş çukurunun başarıyla oluşturulma şansını yüzde 10 artırır. Tüm eşyaları aynı blok üzerinde yere atın ($(item)$(k:key.drop)$()). Ardından, eşyaların üzerinde süzüldüğü blok üzerinde ateş başlatıcıyı kullanın.",
+      "text": "With a firestarter, you can make a $(thing)Firepit$(). For a firepit, you need one $(thing)log$(), three $(thing)rocks$(), and three $(thing)sticks$(). Place the log down as a log pile using $(item)$(k:key.sneak)$() + $(item)$(k:key.use)$(), then with $(item)$(k:key.use)$(), add the stones and then the sticks. Finally, light the firepit. Lighting the firepit can be made easier by throwing tinder, such as straw or pinecones, onto it.",
       "title": "Ateş Çukuru"
     },
     {
-      "type": "patchouli:multiblock",
-      "multiblock": {
-        "pattern": [
-          [
-            "X"
+      "type": "tfc:multimultiblock",
+      "text": "The stages of building a fire.",
+      "multiblocks": [
+        {
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
           ],
-          [
-            "0"
-          ]
-        ],
-        "mapping": {
-          "X": "tfc:firepit[lit=true]"
+          "mapping": {
+            "X": "tfc:log_pile[count=1]"
+          }
+        },
+        {
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ],
+          "mapping": {
+            "X": "tfc:firepit_starter[count=1]"
+          }
+        },
+        {
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ],
+          "mapping": {
+            "X": "tfc:firepit_starter[count=2]"
+          }
+        },
+        {
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ],
+          "mapping": {
+            "X": "tfc:firepit_starter[count=3]"
+          }
+        },
+        {
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ],
+          "mapping": {
+            "X": "tfc:firepit_starter[count=4]"
+          }
+        },
+        {
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ],
+          "mapping": {
+            "X": "tfc:firepit_starter[count=5]"
+          }
+        },
+        {
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ],
+          "mapping": {
+            "X": "tfc:firepit_starter[count=6]"
+          }
+        },
+        {
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ],
+          "mapping": {
+            "X": "tfc:firepit[lit=true]"
+          }
         }
-      },
-      "name": "",
-      "text": "Başarılı olduysanız, bir ateş çukuru oluşturulacaktır.",
-      "enable_visualize": false
+      ]
     },
     {
       "type": "patchouli:text",
-      "text": "Ateş çukurunu kullanmak artık ateş çukuru ekranını açacaktır. Solda dört adet $(thing)yakıt$() yuvası bulunur. Kütükler, Turba ve Çubuk Demetleri, en üstteki yuvaya yerleştirilerek ateş çukuru yakıtı olarak kullanılabilir. Yakıt, en alttaki yuvadan tüketilmeye başlanır. Ateş çukurunun mevcut $(thing)Sıcaklığını$() gösteren bir gösterge ve sağ tarafta $(l:core_mechanics/heating)ısıtılacak$() eşyalar için bir yuva bulunur."
+      "text": "Using the firepit will open the firepit screen. There are four $(thing)fuel$() slots, a $(thing)Temperature$() gauge, and a slot for items to be $(l:core_mechanics/heating)heated$() in, and an output slot. Cooked items will pop out, but melted fluids will flow into the output slot if there is a container in it. You may put cookable items into the firepit by hand or using the slot.$(br2)The firepit can be extinguished with a $(thing)Shovel$()."
     },
     {
       "type": "patchouli:image",
@@ -62,11 +153,11 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Ateş çukuru, üzerine bir $(thing)Kürek$() kullanılarak her an söndürülebilir.$(br2)Ateş çukuruna işlevselliğini genişletmek için başka cihazlar da eklenebilir. $(thing)Dövme Demir Izgara$() kullanmak ateş çukurunu bir $(l:food/grill)Izgaraya$() dönüştürürken, $(thing)Seramik Tencere$() kullanmak ateş çukurunu bir $(l:food/pot)Tencereye$() dönüştürecektir. Her iki cihazı da kaldırmak için $(item)$(k:key.sneak)$() tuşunu basılı tutarken $(item)$(k:key.use)$() tuşunu kullanın. Sıcak bir ızgarayı veya tencereyi çıkarmaya çalışırken dikkatli olun!"
+      "text": "A firepit can also have other devices added to it to extend its functionality. Using a $(thing)Wrought Iron Grill$() will convert the firepit into a $(l:food/grill)Grill$(), and using a $(thing)Ceramic Pot$() will convert the firepit into a $(l:food/pot)Pot$(). To remove either device, use $(item)$(k:key.sneak)$() + $(item)$(k:key.use)$(). Be careful not to try to remove a hot grill or pot!$(br2)An additional upgrade is building a $(l:food/stove)Stove$()."
     },
     {
       "type": "tfc:multimultiblock",
-      "text": "Izgara veya tencere eklenmiş bir ateş çukuru.",
+      "text": "A firepit, with either a grill or pot added, and a stove.",
       "multiblocks": [
         {
           "pattern": [
@@ -78,7 +169,7 @@
             ]
           ],
           "mapping": {
-            "X": "tfc:firepit"
+            "X": "tfc:firepit[lit=true]"
           }
         },
         {
@@ -91,7 +182,7 @@
             ]
           ],
           "mapping": {
-            "X": "tfc:grill"
+            "X": "tfc:grill[lit=true]"
           }
         },
         {
@@ -104,7 +195,20 @@
             ]
           ],
           "mapping": {
-            "X": "tfc:pot"
+            "X": "tfc:pot[lit=true]"
+          }
+        },
+        {
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ],
+          "mapping": {
+            "X": "tfc:stove[lit=true]"
           }
         }
       ]

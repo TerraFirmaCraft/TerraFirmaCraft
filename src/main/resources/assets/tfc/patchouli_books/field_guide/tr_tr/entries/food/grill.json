@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "$(thing)Izgara$(), yiyecekleri daha verimli bir şekilde pişirmek için ateş çukuruna eklenebilen bir eşyadır. Izgara, aynı anda beş eşyayı pişirebilir ve ayrıca yemek pişirirken bu eşyalara, eşyanın $(l:food/decay)son kullanma tarihine$() küçük bir katkı sağlayan $(thing)Odun Ateşinde Izgara$() özelliğini kazandırır. Izgaralı bir ateş çukuru oluşturmak için önce bir $(l:getting_started/firepit)Ateş Çukuru$() oluşturun, ardından ateş çukurunun üzerinde bir $(thing)Dövme Demir Izgara$() kullanın."
+      "text": "The grill is able to cook five items at once, and also gives these items the $(thing)Wood Grilled$() trait when cooking food, which provides a minor buff to the item's $(l:food/decay)expiration date$(). You may add a $(thing)Wrought Iron Grill$() to a firepit (but not a stove) using $(item)$(k:key.use)$(), and remove it with $(item)$(k:key.sneak)$() + $(item)$(k:key.use)$()."
     },
     {
       "type": "patchouli:multiblock",
@@ -20,7 +20,7 @@
           ]
         ],
         "mapping": {
-          "X": "tfc:grill"
+          "X": "tfc:grill[lit=true]"
         }
       },
       "name": "Izgaralı Ateş Çukuru",

@@ -11,23 +11,62 @@
       "text": "$(thing)炉灶$()是$(thing)篝火$()的一种变体，使用它不用担心点燃附近的方块。它拥有篝火的所有功能，也可以添加锅。但是，炉灶不能添加烤架。"
     },
     {
-      "type": "patchouli:multiblock",
-      "multiblock": {
-        "pattern": [
-          [
-            "X"
+      "type": "tfc:multimultiblock",
+      "text": "You can extend the flue by using a $(thing)Cast Iron Sheet$() on the stove.",
+      "multiblocks": [
+        {
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
           ],
-          [
-            "0"
-          ]
-        ],
-        "mapping": {
-          "X": "tfc:stove"
+          "mapping": {
+            "X": "tfc:stove[lit=true]"
+          }
+        },
+        {
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ],
+          "mapping": {
+            "X": "tfc:stove_pot[lit=true]"
+          }
+        },
+        {
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ],
+          "mapping": {
+            "X": "tfc:stove[has_flue=true,lit=true]"
+          }
+        },
+        {
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ],
+          "mapping": {
+            "X": "tfc:stove_pot[has_flue=true,lit=true]"
+          }
         }
-      },
-      "name": "",
-      "text": "",
-      "enable_visualize": false
+      ]
     }
   ],
   "read_by_default": true,

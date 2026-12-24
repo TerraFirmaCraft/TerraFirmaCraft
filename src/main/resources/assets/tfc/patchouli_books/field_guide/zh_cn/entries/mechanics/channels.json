@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "你可以使用$(thing)流道$()和$(thing)模具台$()一次从$(l:metalworking/crucible)坩埚$()浇铸到多个模具。只需用$(thing)流道$()将$(thing)模具台$()连接到$(thing)坩埚$()，然后右键点击坩埚旁边的$(thing)流道$()即可开始浇铸。手持$(l:getting_started/pottery#mold)模具$()时按住$(item)$(k:key.sneak)$()右键点击$(thing)模具台$()可以放置或移除模具。"
+      "text": "You can cast from a $(l:metalworking/crucible)Crucible$() to more than one mold at a time using $(thing)Channels$() and $(thing)Mold Tables$(). Simply connect the $(thing)Mold Tables$() to the $(thing)Crucible$() using $(thing)Channels$() and right-click on the $(thing)Channel$() next to the $(thing)Crucible$(). $(item)$(k:key.sneak)$() +  the $(thing)Mold Table$() with a $(l:getting_started/pottery#mold)Mold$() to place it or remove it."
     },
     {
       "type": "tfc:knapping_recipe",

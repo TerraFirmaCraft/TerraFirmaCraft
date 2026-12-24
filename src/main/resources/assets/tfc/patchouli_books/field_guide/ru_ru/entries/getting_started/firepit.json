@@ -7,40 +7,131 @@
     {
       "type": "patchouli:text",
       "anchor": "firestarter",
-      "text": "$(thing)Огонь$() — важное технологическое достижение. Для создания огня, вам понадобится $(thing)примитивное огниво$(). Для использования просто удерживайте $(item)$(k:key.use)$() на земле. Сначала появится дым, а затем огонь. Для успешного зажигания может потребоваться несколько попыток."
+      "text": "$(thing)Fire$() is an important technological advancement. In order to create fire, you will need a $(thing)Firestarter$(). To use, hold $(item)$(k:key.use)$() down on the ground. After a few moments, fire will be created. It may take a couple tries to light successfully."
     },
     {
       "type": "patchouli:crafting",
       "recipe": "tfc:crafting/firestarter",
-      "text": "Создать примитивное огниво можно из двух палок."
+      "text": "Craft a firestarter with two sticks."
     },
     {
       "type": "patchouli:text",
-      "text": "С примитивным огнивом можно сделать $(thing)костёр$(). Для этого вам понадобится одно $(thing)бревно$(), три $(thing)палки$() и желательно $(thing)растопка$(). Растопкой могут быть до 5 предметов — солома, бумага или шишки. Они увеличивают шанс успешного создания костра на 10 процентов за каждый использованный предмет. Бросьте (нажав $(item)$(k:key.drop)$()) все предметы на землю на один блок. Затем используйте примитивное огниво на этом же блоке.",
+      "text": "With a firestarter, you can make a $(thing)Firepit$(). For a firepit, you need one $(thing)log$(), three $(thing)rocks$(), and three $(thing)sticks$(). Place the log down as a log pile using $(item)$(k:key.sneak)$() + $(item)$(k:key.use)$(), then with $(item)$(k:key.use)$(), add the stones and then the sticks. Finally, light the firepit. Lighting the firepit can be made easier by throwing tinder, such as straw or pinecones, onto it.",
       "title": "Костёр"
     },
     {
-      "type": "patchouli:multiblock",
-      "multiblock": {
-        "pattern": [
-          [
-            "X"
+      "type": "tfc:multimultiblock",
+      "text": "The stages of building a fire.",
+      "multiblocks": [
+        {
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
           ],
-          [
-            "0"
-          ]
-        ],
-        "mapping": {
-          "X": "tfc:firepit[lit=true]"
+          "mapping": {
+            "X": "tfc:log_pile[count=1]"
+          }
+        },
+        {
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ],
+          "mapping": {
+            "X": "tfc:firepit_starter[count=1]"
+          }
+        },
+        {
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ],
+          "mapping": {
+            "X": "tfc:firepit_starter[count=2]"
+          }
+        },
+        {
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ],
+          "mapping": {
+            "X": "tfc:firepit_starter[count=3]"
+          }
+        },
+        {
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ],
+          "mapping": {
+            "X": "tfc:firepit_starter[count=4]"
+          }
+        },
+        {
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ],
+          "mapping": {
+            "X": "tfc:firepit_starter[count=5]"
+          }
+        },
+        {
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ],
+          "mapping": {
+            "X": "tfc:firepit_starter[count=6]"
+          }
+        },
+        {
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ],
+          "mapping": {
+            "X": "tfc:firepit[lit=true]"
+          }
         }
-      },
-      "name": "",
-      "text": "Если у вас получилось разжечь костёр, то он появится на месте предметов.",
-      "enable_visualize": false
+      ]
     },
     {
       "type": "patchouli:text",
-      "text": "Использование костра откроет его интерфейс. Слева четыре слота для $(thing)топлива$(). Бревна, торф и связки палок могут быть использованы в качестве топлива для костра. Топливо помещается в верхний слот, а потребляется из нижнего. Слева расположена шкала с текущей $(thing)температурой$() костра, а справа — слот для предметов, которые нужно $(l:core_mechanics/heating)нагреть$()."
+      "text": "Using the firepit will open the firepit screen. There are four $(thing)fuel$() slots, a $(thing)Temperature$() gauge, and a slot for items to be $(l:core_mechanics/heating)heated$() in, and an output slot. Cooked items will pop out, but melted fluids will flow into the output slot if there is a container in it. You may put cookable items into the firepit by hand or using the slot.$(br2)The firepit can be extinguished with a $(thing)Shovel$()."
     },
     {
       "type": "patchouli:image",
@@ -62,11 +153,11 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Костёр можно потушить в любое время, используя на нём $(thing)лопату$(). К костру также можно добавить другие устройства, чтобы расширить его функциональность. Использование $(thing)жаровни из кованого железа$() превратит костёр в $(l:food/grill)гриль на костре$(), а использование $(thing)керамического горшка$() превратит костёр в $(l:food/pot)горшок на костре$(). Чтобы убрать установленное устройство, нажмите $(item)$(k:key.sneak)$() $(item)$(k:key.use)$(). Осторожно, не пытайтесь убрать горячий гриль или горшок!"
+      "text": "A firepit can also have other devices added to it to extend its functionality. Using a $(thing)Wrought Iron Grill$() will convert the firepit into a $(l:food/grill)Grill$(), and using a $(thing)Ceramic Pot$() will convert the firepit into a $(l:food/pot)Pot$(). To remove either device, use $(item)$(k:key.sneak)$() + $(item)$(k:key.use)$(). Be careful not to try to remove a hot grill or pot!$(br2)An additional upgrade is building a $(l:food/stove)Stove$()."
     },
     {
       "type": "tfc:multimultiblock",
-      "text": "Костёр, с грилем или горшком.",
+      "text": "A firepit, with either a grill or pot added, and a stove.",
       "multiblocks": [
         {
           "pattern": [
@@ -78,7 +169,7 @@
             ]
           ],
           "mapping": {
-            "X": "tfc:firepit"
+            "X": "tfc:firepit[lit=true]"
           }
         },
         {
@@ -91,7 +182,7 @@
             ]
           ],
           "mapping": {
-            "X": "tfc:grill"
+            "X": "tfc:grill[lit=true]"
           }
         },
         {
@@ -104,7 +195,20 @@
             ]
           ],
           "mapping": {
-            "X": "tfc:pot"
+            "X": "tfc:pot[lit=true]"
+          }
+        },
+        {
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ],
+          "mapping": {
+            "X": "tfc:stove[lit=true]"
           }
         }
       ]

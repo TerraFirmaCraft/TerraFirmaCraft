@@ -7,40 +7,131 @@
     {
       "type": "patchouli:text",
       "anchor": "firestarter",
-      "text": "$(thing)火$()在文明史上是一項重大的技術進步。想要生火，就必須做一個$(thing)起火器$()。對準需要生火的目標按住$(item)$(k:key.use)$()。片刻之後，會產生煙，然後便有機率成功生火。你可能需要多嘗試幾次才能成功點起火來。"
+      "text": "$(thing)Fire$() is an important technological advancement. In order to create fire, you will need a $(thing)Firestarter$(). To use, hold $(item)$(k:key.use)$() down on the ground. After a few moments, fire will be created. It may take a couple tries to light successfully."
     },
     {
       "type": "patchouli:crafting",
       "recipe": "tfc:crafting/firestarter",
-      "text": "可以用兩根木棍製作起火器。"
+      "text": "Craft a firestarter with two sticks."
     },
     {
       "type": "patchouli:text",
-      "text": "With a firestarter, it is now possible to make a $(thing)Firepit$(). In order to make one, you will need one $(thing)log$(), three $(thing)sticks$(), and optionally up to five pieces of $(thing)kindling$(). Kindling can be items such as paper products, straw, or pinecones, and will increase the chance of successfully creating a firepit by 10 percent per item used. Throw ($(item)$(k:key.drop)$()) all the items on the ground, on the same block. Then use the firestarter on the block with the items floating above it.",
+      "text": "With a firestarter, you can make a $(thing)Firepit$(). For a firepit, you need one $(thing)log$(), three $(thing)rocks$(), and three $(thing)sticks$(). Place the log down as a log pile using $(item)$(k:key.sneak)$() + $(item)$(k:key.use)$(), then with $(item)$(k:key.use)$(), add the stones and then the sticks. Finally, light the firepit. Lighting the firepit can be made easier by throwing tinder, such as straw or pinecones, onto it.",
       "title": "篝火"
     },
     {
-      "type": "patchouli:multiblock",
-      "multiblock": {
-        "pattern": [
-          [
-            "X"
+      "type": "tfc:multimultiblock",
+      "text": "The stages of building a fire.",
+      "multiblocks": [
+        {
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
           ],
-          [
-            "0"
-          ]
-        ],
-        "mapping": {
-          "X": "tfc:firepit[lit=true]"
+          "mapping": {
+            "X": "tfc:log_pile[count=1]"
+          }
+        },
+        {
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ],
+          "mapping": {
+            "X": "tfc:firepit_starter[count=1]"
+          }
+        },
+        {
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ],
+          "mapping": {
+            "X": "tfc:firepit_starter[count=2]"
+          }
+        },
+        {
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ],
+          "mapping": {
+            "X": "tfc:firepit_starter[count=3]"
+          }
+        },
+        {
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ],
+          "mapping": {
+            "X": "tfc:firepit_starter[count=4]"
+          }
+        },
+        {
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ],
+          "mapping": {
+            "X": "tfc:firepit_starter[count=5]"
+          }
+        },
+        {
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ],
+          "mapping": {
+            "X": "tfc:firepit_starter[count=6]"
+          }
+        },
+        {
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ],
+          "mapping": {
+            "X": "tfc:firepit[lit=true]"
+          }
         }
-      },
-      "name": "",
-      "text": "如果成功的話，就能建立一個篝火。",
-      "enable_visualize": false
+      ]
     },
     {
       "type": "patchouli:text",
-      "text": "再次與篝火互動就可以開啟篝火介面。螢幕的左側是四個$(thing)燃料$()槽。將原木、泥炭、或木棍捆之類的可燃物放置在最上面那格就能將它們新增到篝火裡了。篝火會先燃燒最下面那格的燃料。左側的刻度尺對應了篝火目前的$(thing)溫度$()。螢幕右側的格子則可以放置需要$(l:core_mechanics/heating)加熱$()的物品。"
+      "text": "Using the firepit will open the firepit screen. There are four $(thing)fuel$() slots, a $(thing)Temperature$() gauge, and a slot for items to be $(l:core_mechanics/heating)heated$() in, and an output slot. Cooked items will pop out, but melted fluids will flow into the output slot if there is a container in it. You may put cookable items into the firepit by hand or using the slot.$(br2)The firepit can be extinguished with a $(thing)Shovel$()."
     },
     {
       "type": "patchouli:image",
@@ -62,11 +153,11 @@
     },
     {
       "type": "patchouli:text",
-      "text": "篝火可以隨時透過手持$(thing)鏟子$()點選來熄滅。$(br2)可以將一些其他物品放置在篝火之上來改變其功能。放置$(thing)鍛鐵烤架$()可將篝火變成$(l:food/grill)燒烤架$()，可一次加熱五個物品。放置$(thing)陶鍋$()則會將篝火變成$(l:food/pot)大鍋$()，可用來煲湯。要移除篝火上的額外裝置，可以按住$(item)$(k:key.sneak)$()並按下$(item)$(k:key.use)$()。千萬注意不要移除還未冷卻的烤架和鍋！"
+      "text": "A firepit can also have other devices added to it to extend its functionality. Using a $(thing)Wrought Iron Grill$() will convert the firepit into a $(l:food/grill)Grill$(), and using a $(thing)Ceramic Pot$() will convert the firepit into a $(l:food/pot)Pot$(). To remove either device, use $(item)$(k:key.sneak)$() + $(item)$(k:key.use)$(). Be careful not to try to remove a hot grill or pot!$(br2)An additional upgrade is building a $(l:food/stove)Stove$()."
     },
     {
       "type": "tfc:multimultiblock",
-      "text": "一個篝火，添加了烤架或鍋。",
+      "text": "A firepit, with either a grill or pot added, and a stove.",
       "multiblocks": [
         {
           "pattern": [
@@ -78,7 +169,7 @@
             ]
           ],
           "mapping": {
-            "X": "tfc:firepit"
+            "X": "tfc:firepit[lit=true]"
           }
         },
         {
@@ -91,7 +182,7 @@
             ]
           ],
           "mapping": {
-            "X": "tfc:grill"
+            "X": "tfc:grill[lit=true]"
           }
         },
         {
@@ -104,7 +195,20 @@
             ]
           ],
           "mapping": {
-            "X": "tfc:pot"
+            "X": "tfc:pot[lit=true]"
+          }
+        },
+        {
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ],
+          "mapping": {
+            "X": "tfc:stove[lit=true]"
           }
         }
       ]
