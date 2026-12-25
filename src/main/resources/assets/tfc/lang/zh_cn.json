@@ -1303,6 +1303,8 @@
   "tfc.config.client.showHoeOverlaysInInfoMods": "在信息模组中显示耕地信息",
   "tfc.config.client.showHoeOverlaysOnlyWhenShifting": "仅按住Shift时显示耕地信息",
   "tfc.config.client.timeDeltaTooltipStyle": "时间差提示样式",
+  "tfc.config.client.enableTabsInCreative": "Enable TFC Info Tabs in Creative Mode",
+  "tfc.config.client.inGameDateForXmas": "Christmas Tree Date",
   "tfc.config.common.defaultCalendarStartDay": "默认日历的起始日",
   "tfc.config.common.defaultMonthLength": "默认每月的时长",
   "tfc.config.common.defaultCalendarDayLength": "默认日历的每日时长",

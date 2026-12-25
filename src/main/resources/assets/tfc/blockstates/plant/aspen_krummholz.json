@@ -8,24 +8,24 @@
       },
       "apply": [
         {
-          "model": "tfc:block/plant/krummholz/aspen_1_tip"
+          "model": "tfc:block/plant/krummholz/aspen_tip_1"
         },
         {
-          "model": "tfc:block/plant/krummholz/aspen_1_tip",
+          "model": "tfc:block/plant/krummholz/aspen_tip_1",
           "y": 90
         },
         {
-          "model": "tfc:block/plant/krummholz/aspen_2_tip"
+          "model": "tfc:block/plant/krummholz/aspen_tip_2"
         },
         {
-          "model": "tfc:block/plant/krummholz/aspen_2_tip",
+          "model": "tfc:block/plant/krummholz/aspen_tip_2",
           "y": 90
         },
         {
-          "model": "tfc:block/plant/krummholz/aspen_3_tip"
+          "model": "tfc:block/plant/krummholz/aspen_tip_3"
         },
         {
-          "model": "tfc:block/plant/krummholz/aspen_3_tip",
+          "model": "tfc:block/plant/krummholz/aspen_tip_3",
           "y": 90
         }
       ]
@@ -37,24 +37,24 @@
       },
       "apply": [
         {
-          "model": "tfc:block/plant/krummholz/aspen_1_tip_snowy"
+          "model": "tfc:block/plant/krummholz/aspen_tip_1_snowy"
         },
         {
-          "model": "tfc:block/plant/krummholz/aspen_1_tip_snowy",
+          "model": "tfc:block/plant/krummholz/aspen_tip_1_snowy",
           "y": 90
         },
         {
-          "model": "tfc:block/plant/krummholz/aspen_2_tip_snowy"
+          "model": "tfc:block/plant/krummholz/aspen_tip_2_snowy"
         },
         {
-          "model": "tfc:block/plant/krummholz/aspen_2_tip_snowy",
+          "model": "tfc:block/plant/krummholz/aspen_tip_2_snowy",
           "y": 90
         },
         {
-          "model": "tfc:block/plant/krummholz/aspen_3_tip_snowy"
+          "model": "tfc:block/plant/krummholz/aspen_tip_3_snowy"
         },
         {
-          "model": "tfc:block/plant/krummholz/aspen_3_tip_snowy",
+          "model": "tfc:block/plant/krummholz/aspen_tip_3_snowy",
           "y": 90
         }
       ]
