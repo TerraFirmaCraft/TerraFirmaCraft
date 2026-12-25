@@ -154,13 +154,6 @@ public class KrummholzBlockModel implements IDynamicBakedModel, IUnbakedGeometry
     }
 
     @Override
-    public TextureAtlasSprite getParticleIcon(ModelData data)
-    {
-        final BakedModelData bakedData = data.get(BakedModelData.PROPERTY);
-        return bakedData != null ? bakedData.toRender.getParticleIcon(data) : RenderHelpers.missingTexture();
-    }
-
-    @Override
     public ItemOverrides getOverrides()
     {
         return ItemOverrides.EMPTY;
