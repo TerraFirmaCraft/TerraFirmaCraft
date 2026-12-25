@@ -48,6 +48,7 @@ public class ClientConfig extends BaseConfig
     public final Supplier<Boolean> enableWindParticles;
     public final Supplier<RotationDisplayStyle> rotationDisplayStyle;
     public final Supplier<Boolean> enableTabsInCreative;
+    public final Supplier<Integer> inGameDateForXmas;
 
     // Compatibility
     public final Supplier<List<String>> additionalSpecialModels;
@@ -138,6 +139,8 @@ public class ClientConfig extends BaseConfig
         showGuideBookTabInInventory = builder.comment("If a button linking to the TFC Field Guide should be added to the inventory, climate, nutrition, and calendar screens?").define("showGuideBookTabInInventory", true);
 
         enableTabsInCreative = builder.comment("If the inventory, climate, nutrition, and calendar tabs should display while in creative.").define("enableTabsInCreative", true);
+
+        inGameDateForXmas = builder.comment("Define an in-game day of December to show Christmas Tree Krummholz. The default of -1 means Christmas Tree Krummholz will only be seen on real-life Christmas. A value of -2 will turn off the easter egg entirely.").define("inGameDateForXmas", -1);
 
         displayItemContentsAsImages = builder.comment("For items like bundles, their contents inside will be rendered using Bundle Technology to show their items.").define("displayItemContentsAsImages", true);
         displayItemHeatBars = builder.comment("If true, for items that are hot, they will show a bar on the item like a durability bar").define("displayItemHeatBars", true);

@@ -1295,6 +1295,8 @@
   "tfc.config.client.showHoeOverlaysInInfoMods": "Показывать наложения для мотыги в информационных модах",
   "tfc.config.client.showHoeOverlaysOnlyWhenShifting": "Наложения для мотыги только при нажатом Shift",
   "tfc.config.client.timeDeltaTooltipStyle": "Стиль всплывающих подсказок изменения времени",
+  "tfc.config.client.enableTabsInCreative": "Enable TFC Info Tabs in Creative Mode",
+  "tfc.config.client.inGameDateForXmas": "Christmas Tree Date",
   "tfc.config.common.defaultCalendarStartDay": "День начала календаря по умолчанию",
   "tfc.config.common.defaultMonthLength": "Длина месяца по умолчанию",
   "tfc.config.common.defaultCalendarDayLength": "Длина календарного дня по умолчанию",
