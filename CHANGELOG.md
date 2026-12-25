@@ -1,5 +1,6 @@
 ### Changes
 
+- A new Christmas easter egg! Start exploring!
 - Massively improved chunk generation performance in wet biomes
 - Blast furnaces can no longer be melted down
 - Added sewing recipe for flow banner pattern
