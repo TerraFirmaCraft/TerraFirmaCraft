@@ -46,21 +46,11 @@ public class CrateOverlays
             }
 
             final float fraction = (float) total / (CrateBlockEntity.SLOTS * contained.getMaxStackSize());
-            final Component line;
-            if (contained.isEmpty())
-            {
-                line = Component.translatable("tfc.tooltip.crate.empty");
-            }
-            else
-            {
-
-                line = Tooltips.countOfItem(contained, total).append(" (" + (fraction * 100) + "%)");
-            }
 
             final int x = graphics.guiWidth() / 2;
             final int y = graphics.guiHeight() / 2;
 
-            // fraction
+            // bar
             graphics.blit(OVERLAY_TEXTURE, x + 9, y - 8, 0, 188, 66, 18);
             graphics.blit(OVERLAY_TEXTURE, x + 9, y - 8, 0, 188 + 18, (int) (66 * fraction), 18);
 
@@ -78,7 +68,6 @@ public class CrateOverlays
             }
             graphics.pose().popPose();
 
-            //drawCenteredText(minecraft, graphics, line, x, y);
             return true;
         }
         return false;
