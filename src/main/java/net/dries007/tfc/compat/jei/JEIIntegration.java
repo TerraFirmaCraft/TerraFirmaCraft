@@ -311,7 +311,7 @@ public final class JEIIntegration implements IModPlugin
         registry.addRecipeClickArea(BarrelScreen.class, 92, 21, 9, 14, SEALED_BARREL, INSTANT_BARREL, INSTANT_FLUID_BARREL);
         registry.addRecipeClickArea(CrucibleScreen.class, 82, 100, 10, 15, HEATING);
         registry.addRecipeClickArea(CrucibleScreen.class, 139, 100, 10, 15, ALLOYING, CASTING);
-        registry.addRecipeClickArea(FirepitScreen.class, 79, 46, 18, 10, HEATING);
+        registry.addRecipeClickArea(FirepitScreen.class, 84, 12, 9, 14, HEATING);
         registry.addRecipeClickArea(GrillScreen.class, 61, 37, 18, 10, HEATING);
         registry.addRecipeClickArea(PotScreen.class, 77, 6, 9, 14, SIMPLE_POT, SOUP_POT, JAM_POT);
         registry.addRecipeClickArea(SewingTableScreen.class, 125, 84, 22, 15, SEWING);
@@ -332,7 +332,7 @@ public final class JEIIntegration implements IModPlugin
     {
         final IRecipeTransferHandlerHelper transferHelper = registry.getTransferHelper();
 
-        registry.addRecipeTransferHandler(FirepitContainer.class, TFCContainerTypes.FIREPIT.get(), HEATING, 4, 1, 7, Inventory.INVENTORY_SIZE);
+        registry.addRecipeTransferHandler(FirepitContainer.class, TFCContainerTypes.FIREPIT.get(), HEATING, 4, 1, 6, Inventory.INVENTORY_SIZE);
         registry.addRecipeTransferHandler(GrillContainer.class, TFCContainerTypes.GRILL.get(), HEATING, 4, 5, 9, Inventory.INVENTORY_SIZE);
         registry.addRecipeTransferHandler(CrucibleContainer.class, TFCContainerTypes.CRUCIBLE.get(), HEATING, 0, 9, 10, Inventory.INVENTORY_SIZE);
         registry.addRecipeTransferHandler(new FluidIgnoringRecipeTransferHandler<>(transferHelper, transferHelper.createUnregisteredRecipeTransferHandler(transferHelper.createBasicRecipeTransferInfo(CrucibleContainer.class, TFCContainerTypes.CRUCIBLE.get(), CASTING, 9, 1, 10, Inventory.INVENTORY_SIZE))), CASTING);

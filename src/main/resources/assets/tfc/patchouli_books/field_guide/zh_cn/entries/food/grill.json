@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "$(thing)烤架$()是一种可以用来升级篝火的物品。有烤架的篝火可以一次性烹饪五件物品，同时烧出的食物会获得$(thing)原木烤制$()词条，略微延长其$(l:food/decay)保质期$()。手持$(thing)锻铁烤架$()对准$(l:getting_started/firepit)篝火$()按$(item)$(k:key.use)$()就能将它放上去了。"
+      "text": "The grill is able to cook five items at once, and also gives these items the $(thing)Wood Grilled$() trait when cooking food, which provides a minor buff to the item's $(l:food/decay)expiration date$(). You may add a $(thing)Wrought Iron Grill$() to a firepit (but not a stove) using $(item)$(k:key.use)$(), and remove it with $(item)$(k:key.sneak)$() + $(item)$(k:key.use)$()."
     },
     {
       "type": "patchouli:multiblock",
@@ -20,7 +20,7 @@
           ]
         ],
         "mapping": {
-          "X": "tfc:grill"
+          "X": "tfc:grill[lit=true]"
         }
       },
       "name": "附有锻铁烤架的篝火",

@@ -7,40 +7,131 @@
     {
       "type": "patchouli:text",
       "anchor": "firestarter",
-      "text": "$(thing)Fire$() is an important technological advancement. In order to create fire, you will need a $(thing)Firestarter$(). In order to use, simply hold $(item)$(k:key.use)$() down on the ground. After a few moments, smoke, and then fire will be created. It may take a couple tries to light successfully."
+      "text": "$(thing)Fire$() is an important technological advancement. In order to create fire, you will need a $(thing)Firestarter$(). To use, hold $(item)$(k:key.use)$() down on the ground. After a few moments, fire will be created. It may take a couple tries to light successfully."
     },
     {
       "type": "patchouli:crafting",
       "recipe": "tfc:crafting/firestarter",
-      "text": "Crafting a firestarter can be done with two sticks."
+      "text": "Craft a firestarter with two sticks."
     },
     {
       "type": "patchouli:text",
-      "text": "With a firestarter, it is now possible to make a $(thing)Firepit$(). In order to make one, you will need one $(thing)log$(), three $(thing)sticks$(), and optionally up to five pieces of $(thing)kindling$(). Kindling can be items such as paper products, straw, or pinecones, and will increase the chance of successfully creating a firepit by 10 percent per item used. Throw ($(item)$(k:key.drop)$()) all the items on the ground, on the same block. Then use the firestarter on the block with the items floating above it.",
+      "text": "With a firestarter, you can make a $(thing)Firepit$(). For a firepit, you need one $(thing)log$(), three $(thing)rocks$(), and three $(thing)sticks$(). Place the log down as a log pile using $(item)$(k:key.sneak)$() + $(item)$(k:key.use)$(), then with $(item)$(k:key.use)$(), add the stones and then the sticks. Finally, light the firepit. Lighting the firepit can be made easier by throwing tinder, such as straw or pinecones, onto it.",
       "title": "Firepit"
     },
     {
-      "type": "patchouli:multiblock",
-      "multiblock": {
-        "pattern": [
-          [
-            "X"
+      "type": "tfc:multimultiblock",
+      "text": "The stages of building a fire.",
+      "multiblocks": [
+        {
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
           ],
-          [
-            "0"
-          ]
-        ],
-        "mapping": {
-          "X": "tfc:firepit[lit=true]"
+          "mapping": {
+            "X": "tfc:log_pile[count=1]"
+          }
+        },
+        {
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ],
+          "mapping": {
+            "X": "tfc:firepit_starter[count=1]"
+          }
+        },
+        {
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ],
+          "mapping": {
+            "X": "tfc:firepit_starter[count=2]"
+          }
+        },
+        {
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ],
+          "mapping": {
+            "X": "tfc:firepit_starter[count=3]"
+          }
+        },
+        {
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ],
+          "mapping": {
+            "X": "tfc:firepit_starter[count=4]"
+          }
+        },
+        {
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ],
+          "mapping": {
+            "X": "tfc:firepit_starter[count=5]"
+          }
+        },
+        {
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ],
+          "mapping": {
+            "X": "tfc:firepit_starter[count=6]"
+          }
+        },
+        {
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ],
+          "mapping": {
+            "X": "tfc:firepit[lit=true]"
+          }
         }
-      },
-      "name": "",
-      "text": "If you were successful, a firepit will be created.",
-      "enable_visualize": false
+      ]
     },
     {
       "type": "patchouli:text",
-      "text": "Using the firepit will now open the firepit screen. On the left are four $(thing)fuel$() slots. Logs, Peat, and Stick Bundles can all be used as firepit fuel by placing them in the topmost slot. Fuel will be consumed from the bottommost slot. There is a gauge which displays the current $(thing)Temperature$() of the firepit, and on the right, a slot for items to be $(l:core_mechanics/heating)heated$() in."
+      "text": "Using the firepit will open the firepit screen. There are four $(thing)fuel$() slots, a $(thing)Temperature$() gauge, and a slot for items to be $(l:core_mechanics/heating)heated$() in, and an output slot. Cooked items will pop out, but melted fluids will flow into the output slot if there is a container in it. You may put cookable items into the firepit by hand or using the slot.$(br2)The firepit can be extinguished with a $(thing)Shovel$()."
     },
     {
       "type": "patchouli:image",
@@ -58,15 +149,15 @@
     {
       "type": "tfc:heat_recipe",
       "recipe": "tfc:heating/food/cooked_cod",
-      "text": "The fire pit is also a good device for $(thing)cooking food$(). All raw meats and doughs can be cooked in a firepit, which will lengthen their shelf life. (More on that $(l:food/decay)here$())"
+      "text": "The firepit is also a good device for $(thing)cooking food$(). All raw meats and doughs can be cooked in a firepit, which will lengthen their shelf life. (More on that $(l:food/decay)here$())"
     },
     {
       "type": "patchouli:text",
-      "text": "The firepit can be extinguished at any time by using a $(thing)Shovel$() on it.$(br2)A firepit can also have other devices added to it to extend its functionality. Using a $(thing)Wrought Iron Grill$() will convert the firepit into a $(l:food/grill)Grill$(), and using a $(thing)Ceramic Pot$() will convert the firepit into a $(l:food/pot)Pot$(). To remove either device, $(item)$(k:key.use)$() while holding $(item)$(k:key.sneak)$(). Be careful not to try to remove a hot grill or pot!"
+      "text": "A firepit can also have other devices added to it to extend its functionality. Using a $(thing)Wrought Iron Grill$() will convert the firepit into a $(l:food/grill)Grill$(), and using a $(thing)Ceramic Pot$() will convert the firepit into a $(l:food/pot)Pot$(). To remove either device, use $(item)$(k:key.sneak)$() + $(item)$(k:key.use)$(). Be careful not to try to remove a hot grill or pot!$(br2)An additional upgrade is building a $(l:food/stove)Stove$()."
     },
     {
       "type": "tfc:multimultiblock",
-      "text": "A firepit, with either a grill or pot added.",
+      "text": "A firepit, with either a grill or pot added, and a stove.",
       "multiblocks": [
         {
           "pattern": [
@@ -78,7 +169,7 @@
             ]
           ],
           "mapping": {
-            "X": "tfc:firepit"
+            "X": "tfc:firepit[lit=true]"
           }
         },
         {
@@ -91,7 +182,7 @@
             ]
           ],
           "mapping": {
-            "X": "tfc:grill"
+            "X": "tfc:grill[lit=true]"
           }
         },
         {
@@ -104,7 +195,20 @@
             ]
           ],
           "mapping": {
-            "X": "tfc:pot"
+            "X": "tfc:pot[lit=true]"
+          }
+        },
+        {
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ],
+          "mapping": {
+            "X": "tfc:stove[lit=true]"
           }
         }
       ]

@@ -7,40 +7,131 @@
     {
       "type": "patchouli:text",
       "anchor": "firestarter",
-      "text": "$(thing)火$()在文明史上是一项重大的技术进步。想要生火，就必须做一个$(thing)起火器$()。对准需要生火的目标按住$(item)$(k:key.use)$()。片刻之后，会产生烟，然后便有几率成功生火。你可能需要多尝试几次才能成功点起火来。"
+      "text": "$(thing)Fire$() is an important technological advancement. In order to create fire, you will need a $(thing)Firestarter$(). To use, hold $(item)$(k:key.use)$() down on the ground. After a few moments, fire will be created. It may take a couple tries to light successfully."
     },
     {
       "type": "patchouli:crafting",
       "recipe": "tfc:crafting/firestarter",
-      "text": "可以用两根木棍制作起火器。"
+      "text": "Craft a firestarter with two sticks."
     },
     {
       "type": "patchouli:text",
-      "text": "有了起火器，现在可以制作$(thing)篝火$()了。要制作一个篝火，你需要一根$(thing)原木$()、三根$(thing)木棍$()，以及可选的最多五份$(thing)引火物$()。引火物可以是纸制品、干草或松果等物品，每使用一份引火物，成功点燃篝火的几率提高 10%。将所有物品丢（$(item)$(k:key.drop)$()）在地上，放在同一个方块上。然后用起火器对准有物品浮在上面的方块使用。",
+      "text": "With a firestarter, you can make a $(thing)Firepit$(). For a firepit, you need one $(thing)log$(), three $(thing)rocks$(), and three $(thing)sticks$(). Place the log down as a log pile using $(item)$(k:key.sneak)$() + $(item)$(k:key.use)$(), then with $(item)$(k:key.use)$(), add the stones and then the sticks. Finally, light the firepit. Lighting the firepit can be made easier by throwing tinder, such as straw or pinecones, onto it.",
       "title": "篝火"
     },
     {
-      "type": "patchouli:multiblock",
-      "multiblock": {
-        "pattern": [
-          [
-            "X"
+      "type": "tfc:multimultiblock",
+      "text": "The stages of building a fire.",
+      "multiblocks": [
+        {
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
           ],
-          [
-            "0"
-          ]
-        ],
-        "mapping": {
-          "X": "tfc:firepit[lit=true]"
+          "mapping": {
+            "X": "tfc:log_pile[count=1]"
+          }
+        },
+        {
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ],
+          "mapping": {
+            "X": "tfc:firepit_starter[count=1]"
+          }
+        },
+        {
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ],
+          "mapping": {
+            "X": "tfc:firepit_starter[count=2]"
+          }
+        },
+        {
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ],
+          "mapping": {
+            "X": "tfc:firepit_starter[count=3]"
+          }
+        },
+        {
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ],
+          "mapping": {
+            "X": "tfc:firepit_starter[count=4]"
+          }
+        },
+        {
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ],
+          "mapping": {
+            "X": "tfc:firepit_starter[count=5]"
+          }
+        },
+        {
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ],
+          "mapping": {
+            "X": "tfc:firepit_starter[count=6]"
+          }
+        },
+        {
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ],
+          "mapping": {
+            "X": "tfc:firepit[lit=true]"
+          }
         }
-      },
-      "name": "",
-      "text": "如果成功的话，就能创建一个篝火。",
-      "enable_visualize": false
+      ]
     },
     {
       "type": "patchouli:text",
-      "text": "再次与篝火互动就可以打开篝火界面。屏幕的左侧是四个$(thing)燃料$()槽。将原木、泥炭、或木棍捆之类的可燃物放置在最上面那格就能将它们添加到篝火里了。篝火会先燃烧最下面那格的燃料。左侧的刻度尺对应了篝火目前的$(thing)温度$()。屏幕右侧的格子则可以放置需要$(l:core_mechanics/heating)加热$()的物品。"
+      "text": "Using the firepit will open the firepit screen. There are four $(thing)fuel$() slots, a $(thing)Temperature$() gauge, and a slot for items to be $(l:core_mechanics/heating)heated$() in, and an output slot. Cooked items will pop out, but melted fluids will flow into the output slot if there is a container in it. You may put cookable items into the firepit by hand or using the slot.$(br2)The firepit can be extinguished with a $(thing)Shovel$()."
     },
     {
       "type": "patchouli:image",
@@ -62,11 +153,11 @@
     },
     {
       "type": "patchouli:text",
-      "text": "篝火可以随时通过手持$(thing)铲子$()点击来熄灭。$(br2)可以将一些其他物品放置在篝火之上来改变其功能。放置$(thing)锻铁烤架$()可将篝火变成$(l:food/grill)烧烤架$()，可一次加热五个物品。放置$(thing)陶锅$()则会将篝火变成$(l:food/pot)大锅$()，可用来煲汤。要移除篝火上的额外设备，可以按住$(item)$(k:key.sneak)$()并按下$(item)$(k:key.use)$()。千万注意不要移除还未冷却的烤架和锅！"
+      "text": "A firepit can also have other devices added to it to extend its functionality. Using a $(thing)Wrought Iron Grill$() will convert the firepit into a $(l:food/grill)Grill$(), and using a $(thing)Ceramic Pot$() will convert the firepit into a $(l:food/pot)Pot$(). To remove either device, use $(item)$(k:key.sneak)$() + $(item)$(k:key.use)$(). Be careful not to try to remove a hot grill or pot!$(br2)An additional upgrade is building a $(l:food/stove)Stove$()."
     },
     {
       "type": "tfc:multimultiblock",
-      "text": "一个篝火，添加了烤架或锅。",
+      "text": "A firepit, with either a grill or pot added, and a stove.",
       "multiblocks": [
         {
           "pattern": [
@@ -78,7 +169,7 @@
             ]
           ],
           "mapping": {
-            "X": "tfc:firepit"
+            "X": "tfc:firepit[lit=true]"
           }
         },
         {
@@ -91,7 +182,7 @@
             ]
           ],
           "mapping": {
-            "X": "tfc:grill"
+            "X": "tfc:grill[lit=true]"
           }
         },
         {
@@ -104,7 +195,20 @@
             ]
           ],
           "mapping": {
-            "X": "tfc:pot"
+            "X": "tfc:pot[lit=true]"
+          }
+        },
+        {
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ],
+          "mapping": {
+            "X": "tfc:stove[lit=true]"
           }
         }
       ]

@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "$(thing)Kanallar$() ve $(thing)Kalıp Masaları$() kullanarak bir $(l:metalworking/crucible)Potadan$() aynı anda birden fazla kalıba döküm yapabilirsiniz. $(thing)Kalıp Masalarını$(), $(thing)Kanalları$() kullanarak $(l:metalworking/crucible)Potaya$() bağlamanız ve $(l:metalworking/crucible)Potanın$() yanındaki $(thing)Kanala$() sağ tıklamanız yeterlidir. Bir $(l:getting_started/pottery#mold)Kalıbı$() yerleştirmek veya çıkarmak için $(thing)Kalıp Masasına$() Shift+sağ tıklayın."
+      "text": "You can cast from a $(l:metalworking/crucible)Crucible$() to more than one mold at a time using $(thing)Channels$() and $(thing)Mold Tables$(). Simply connect the $(thing)Mold Tables$() to the $(thing)Crucible$() using $(thing)Channels$() and right-click on the $(thing)Channel$() next to the $(thing)Crucible$(). $(item)$(k:key.sneak)$() + $(item)$(k:key.use)$() the $(thing)Mold Table$() with a $(l:getting_started/pottery#mold)Mold$() to place it or remove it."
     },
     {
       "type": "tfc:knapping_recipe",

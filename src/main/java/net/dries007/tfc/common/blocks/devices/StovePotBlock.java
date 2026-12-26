@@ -22,6 +22,7 @@ import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.Shapes;
@@ -35,19 +36,21 @@ import net.dries007.tfc.common.blockentities.AbstractFirepitBlockEntity;
 import net.dries007.tfc.common.blockentities.PotBlockEntity;
 import net.dries007.tfc.common.blockentities.TFCBlockEntities;
 import net.dries007.tfc.common.blocks.ExtendedProperties;
+import net.dries007.tfc.common.blocks.TFCBlockStateProperties;
 import net.dries007.tfc.common.blocks.TFCBlocks;
 import net.dries007.tfc.common.items.TFCItems;
 import net.dries007.tfc.util.Helpers;
+import net.dries007.tfc.util.Metal;
 
 public class StovePotBlock extends PotBlock
 {
-    public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
     public static final VoxelShape POT_SHAPE = Shapes.or(StoveBlock.BASE_SHAPE, box(2, 12, 2, 14, 16, 14));
+    public static final BooleanProperty HAS_FLUE = TFCBlockStateProperties.HAS_FLUE;
 
     public StovePotBlock(ExtendedProperties properties)
     {
         super(properties, POT_SHAPE);
-        registerDefaultState(getStateDefinition().any().setValue(LIT, false).setValue(SMOKE_LEVEL, 0).setValue(AXIS, Direction.Axis.X).setValue(FACING, Direction.NORTH));
+        registerDefaultState(getStateDefinition().any().setValue(LIT, false).setValue(SMOKE_LEVEL, 0).setValue(FACING, Direction.NORTH).setValue(HAS_FLUE, false));
     }
 
     public BlockState getStateForPlacement(BlockPlaceContext context)
@@ -58,8 +61,7 @@ public class StovePotBlock extends PotBlock
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder)
     {
-        builder.add(FACING);
-        super.createBlockStateDefinition(builder);
+        super.createBlockStateDefinition(builder.add(TFCBlockStateProperties.HAS_FLUE));
     }
 
     @Override
@@ -93,8 +95,28 @@ public class StovePotBlock extends PotBlock
                 }
                 return ItemInteractionResult.sidedSuccess(level.isClientSide);
             }
+            // add a flue
+            else if (stack.is(TFCItems.METAL_ITEMS.get(Metal.CAST_IRON).get(Metal.ItemType.SHEET).get()))
+            {
+                level.setBlock(pos, state.setValue(TFCBlockStateProperties.HAS_FLUE, true), 3);
+                if (!player.isCreative())
+                    stack.shrink(1);
+                return ItemInteractionResult.sidedSuccess(level.isClientSide);
+            }
         }
+
+
         return super.useItemOn(stack, state, level, pos, player, hand, hitResult);
+    }
+
+    @Override
+    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean isMoving)
+    {
+        if (state.getValue(HAS_FLUE) && !newState.is(TFCBlocks.STOVE.get()) && !newState.is(TFCBlocks.STOVE_POT.get()))
+        {
+            Helpers.spawnItem(level, pos, TFCItems.METAL_ITEMS.get(Metal.CAST_IRON).get(Metal.ItemType.SHEET).get().getDefaultInstance());
+        }
+        super.onRemove(state, level, pos, newState, isMoving);
     }
 
     @Override

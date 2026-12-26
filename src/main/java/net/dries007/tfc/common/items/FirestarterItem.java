@@ -27,8 +27,9 @@ import net.dries007.tfc.config.TFCConfig;
 import net.dries007.tfc.util.events.StartFireEvent;
 import net.dries007.tfc.compat.vivecraft.VivecraftIntegration;
 
-public class FirestarterItem extends Item
+public class FirestarterItem extends Item implements StartsFires
 {
+
     public FirestarterItem(Item.Properties properties)
     {
         super(properties);
@@ -94,6 +95,12 @@ public class FirestarterItem extends Item
     public int getUseDuration(ItemStack stack, LivingEntity entity)
     {
         return 72;
+    }
+
+    @Override
+    public double startChance(boolean raining)
+    {
+        return TFCConfig.SERVER.fireStarterChance.get() * (raining ? 0.3 : 1);
     }
 
     private void makeEffects(Level world, Player player, double x, double y, double z, int countLeft, int total, RandomSource random)

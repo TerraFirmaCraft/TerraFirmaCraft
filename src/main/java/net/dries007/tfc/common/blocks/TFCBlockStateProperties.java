@@ -48,6 +48,7 @@ public class TFCBlockStateProperties
     public static final IntegerProperty COUNT_1_3 = IntegerProperty.create("count", 1, 3);
     public static final IntegerProperty COUNT_1_4 = IntegerProperty.create("count", 1, 4);
     public static final IntegerProperty COUNT_1_5 = IntegerProperty.create("count", 1, 5);
+    public static final IntegerProperty COUNT_1_6 = IntegerProperty.create("count", 1, 6);
     public static final IntegerProperty COUNT_1_16 = IntegerProperty.create("count", 1, 16);
     public static final IntegerProperty COUNT_1_36 = IntegerProperty.create("count", 1, 36);
     public static final IntegerProperty COUNT_1_64 = IntegerProperty.create("count", 1, 64);
@@ -99,6 +100,7 @@ public class TFCBlockStateProperties
     public static final BooleanProperty SEALED = BooleanProperty.create("sealed");
     public static final BooleanProperty DRIED = BooleanProperty.create("dried");
     public static final BooleanProperty HAS_HANDSTONE = BooleanProperty.create("has_handstone");
+    public static final BooleanProperty HAS_FLUE = BooleanProperty.create("has_flue");
     public static final BooleanProperty RACK = BooleanProperty.create("rack");
     public static final BooleanProperty POWERED = BooleanProperty.create("powered");
     public static final BooleanProperty WAXED = BooleanProperty.create("waxed");

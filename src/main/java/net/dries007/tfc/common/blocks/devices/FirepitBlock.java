@@ -14,6 +14,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.ItemInteractionResult;
@@ -30,7 +31,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
-import net.minecraft.world.level.block.state.properties.EnumProperty;
+import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.phys.BlockHitResult;
@@ -42,7 +43,7 @@ import net.neoforged.neoforge.items.ItemHandlerHelper;
 import org.jetbrains.annotations.Nullable;
 
 import net.dries007.tfc.client.IGhostBlockHandler;
-import net.dries007.tfc.client.particle.TFCParticles;
+import net.dries007.tfc.client.TFCSounds;
 import net.dries007.tfc.common.blockentities.AbstractFirepitBlockEntity;
 import net.dries007.tfc.common.blockentities.FirepitBlockEntity;
 import net.dries007.tfc.common.blockentities.TFCBlockEntities;
@@ -75,7 +76,31 @@ public class FirepitBlock extends BottomSupportedDeviceBlock implements IGhostBl
         return false;
     }
 
-    public static final EnumProperty<Direction.Axis> AXIS = BlockStateProperties.HORIZONTAL_AXIS;
+    public static boolean tryInsertCookable(Player player, ItemStack held, AbstractFirepitBlockEntity<?> firepit, boolean overrideBehavior)
+    {
+        final IItemHandlerModifiable inventory = firepit.getInventory();
+        if (overrideBehavior)
+        {
+            if (inventory.getStackInSlot(FirepitBlockEntity.SLOT_ITEM_INPUT).isEmpty() && inventory.isItemValid(FirepitBlockEntity.SLOT_ITEM_INPUT, held))
+            {
+                // if it's higher than boiling it should SIZZLE
+                if (firepit.getTemperature() > 100)
+                {
+                    Helpers.playSound(player.level(), player.blockPosition(), TFCSounds.ITEM_COOL.get());
+                }
+                else
+                {
+                    Helpers.playSound(player.level(), player.blockPosition(), SoundEvents.ITEM_FRAME_ADD_ITEM);
+                }
+                inventory.setStackInSlot(FirepitBlockEntity.SLOT_ITEM_INPUT, player.isCreative() ? held.copy().split(1) : held.split(1));
+                firepit.markForSync();
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
     public static final IntegerProperty SMOKE_LEVEL = TFCBlockStateProperties.SMOKE_LEVEL;
 
@@ -90,7 +115,7 @@ public class FirepitBlock extends BottomSupportedDeviceBlock implements IGhostBl
     {
         super(properties, InventoryRemoveBehavior.DROP, shape);
 
-        registerDefaultState(getStateDefinition().any().setValue(LIT, false).setValue(SMOKE_LEVEL, 0).setValue(AXIS, Direction.Axis.X));
+        registerDefaultState(getStateDefinition().any().setValue(LIT, false).setValue(SMOKE_LEVEL, 0).setValue(FACING, Direction.NORTH));
     }
 
     @Override
@@ -98,7 +123,7 @@ public class FirepitBlock extends BottomSupportedDeviceBlock implements IGhostBl
     public BlockState getStateForPlacement(BlockPlaceContext context)
     {
         final BlockState state = super.getStateForPlacement(context);
-        return state != null ? state.setValue(AXIS, context.getHorizontalDirection().getAxis()) : null;
+        return state != null ? state.setValue(FirepitBlock.FACING, context.getHorizontalDirection().getOpposite()) : null;
     }
 
     @Override
@@ -107,20 +132,6 @@ public class FirepitBlock extends BottomSupportedDeviceBlock implements IGhostBl
         if (state.getValue(LIT))
         {
             Helpers.fireSpreaderTick(level, pos, random, 2);
-        }
-    }
-
-
-    public void forcedAnimateTick(BlockState state, Level level, BlockPos pos, RandomSource random)
-    {
-        if (!state.getValue(LIT)) return;
-        final double x = pos.getX() + 0.5;
-        final double y = pos.getY() + getParticleHeightOffset();
-        final double z = pos.getZ() + 0.5;
-        final int smoke = state.getValue(SMOKE_LEVEL); // 0 -> 4
-        for (int i = 0; i < 1 + random.nextInt(3); i++)
-        {
-            level.addAlwaysVisibleParticle(TFCParticles.SMOKES.get(smoke).get(), x + Helpers.triangle(random) * 0.5f, y + random.nextDouble(), z + Helpers.triangle(random) * 0.5f, 0, 0.07D, 0);
         }
     }
 
@@ -168,11 +179,11 @@ public class FirepitBlock extends BottomSupportedDeviceBlock implements IGhostBl
     {
         if (Helpers.isItem(item, TFCItems.POT.get()))
         {
-            return TFCBlocks.POT.get().defaultBlockState().setValue(LIT, lookState.getValue(LIT)).setValue(AXIS, level.getBlockState(pos).getValue(AXIS));
+            return TFCBlocks.POT.get().defaultBlockState().setValue(LIT, lookState.getValue(LIT)).setValue(FACING, level.getBlockState(pos).getValue(FACING));
         }
         else if (Helpers.isItem(item, TFCItems.WROUGHT_IRON_GRILL.get()))
         {
-            return TFCBlocks.GRILL.get().defaultBlockState().setValue(LIT, lookState.getValue(LIT)).setValue(AXIS, level.getBlockState(pos).getValue(AXIS));
+            return TFCBlocks.GRILL.get().defaultBlockState().setValue(LIT, lookState.getValue(LIT)).setValue(FACING, level.getBlockState(pos).getValue(FACING));
         }
         return null;
     }
@@ -192,7 +203,7 @@ public class FirepitBlock extends BottomSupportedDeviceBlock implements IGhostBl
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder)
     {
-        builder.add(LIT, SMOKE_LEVEL, AXIS);
+        builder.add(LIT, SMOKE_LEVEL, FACING);
     }
 
     @Override
@@ -200,7 +211,12 @@ public class FirepitBlock extends BottomSupportedDeviceBlock implements IGhostBl
     {
         if (level.getBlockEntity(pos) instanceof FirepitBlockEntity firepit)
         {
-            if (stack.getItem() == TFCItems.POT.get() || stack.getItem() == TFCItems.WROUGHT_IRON_GRILL.get())
+            // intercept shovels
+            if (stack.is(ItemTags.SHOVELS))
+            {
+                return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+            }
+            else if (stack.getItem() == TFCItems.POT.get() || stack.getItem() == TFCItems.WROUGHT_IRON_GRILL.get())
             {
                 if (!level.isClientSide)
                 {
@@ -216,6 +232,10 @@ public class FirepitBlock extends BottomSupportedDeviceBlock implements IGhostBl
                 return ItemInteractionResult.sidedSuccess(level.isClientSide);
             }
             else if (tryInsertLog(player, stack, firepit, true))
+            {
+                return ItemInteractionResult.sidedSuccess(level.isClientSide);
+            }
+            else if (tryInsertCookable(player, stack, firepit, true))
             {
                 return ItemInteractionResult.sidedSuccess(level.isClientSide);
             }
@@ -247,7 +267,7 @@ public class FirepitBlock extends BottomSupportedDeviceBlock implements IGhostBl
     @Override
     protected BlockState rotate(BlockState state, Rotation rot)
     {
-        return rot == Rotation.COUNTERCLOCKWISE_90 || rot == Rotation.CLOCKWISE_90 ? state.cycle(AXIS) : state;
+        return rot == Rotation.COUNTERCLOCKWISE_90 || rot == Rotation.CLOCKWISE_90 ? state.cycle(FACING) : state;
     }
 
     public double getParticleHeightOffset()

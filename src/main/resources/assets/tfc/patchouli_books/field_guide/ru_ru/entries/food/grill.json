@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "$(thing)Гриль$() — это предмет, который можно добавить на костёр для более эффективного приготовления пищи. Гриль может готовить сразу пять предметов и даёт этим предметам свойство $(thing)Приготовлено на древесине$(), которое слегка увеличивает срок хранения продукта.$(br)Чтобы создать костёр с грилем, нажмите $(item)$(k:key.use)$() $(thing)грилем из кованого железа$() по $(l:getting_started/firepit)костру$()."
+      "text": "The grill is able to cook five items at once, and also gives these items the $(thing)Wood Grilled$() trait when cooking food, which provides a minor buff to the item's $(l:food/decay)expiration date$(). You may add a $(thing)Wrought Iron Grill$() to a firepit (but not a stove) using $(item)$(k:key.use)$(), and remove it with $(item)$(k:key.sneak)$() + $(item)$(k:key.use)$()."
     },
     {
       "type": "patchouli:multiblock",
@@ -20,7 +20,7 @@
           ]
         ],
         "mapping": {
-          "X": "tfc:grill"
+          "X": "tfc:grill[lit=true]"
         }
       },
       "name": "Гриль на костре",

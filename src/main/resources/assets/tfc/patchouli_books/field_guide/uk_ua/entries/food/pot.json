@@ -6,26 +6,39 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "$(thing)Казан$() - це предмет, який можна додати до багаття, щоб приготувати нові види їжі, а також виготовити деякі інші корисні предмети.$(br2)Щоб створити багаття з казаном, спочатку створи саме багаття, а потім встанови $(thing)казан$() безпосередньо на нього."
+      "text": "A $(thing)Pot$() is an item that can be added to the firepit to cook new types of food and also produce some other useful items and ingredients.$(br2)You may add a $(thing)Ceramic Pot$() with $(item)$(k:key.use)$() to a firepit or stove to use it. You can remove it with $(item)$(k:key.sneak)$() + $(item)$(k:key.use)$()."
     },
     {
-      "type": "patchouli:multiblock",
-      "multiblock": {
-        "pattern": [
-          [
-            "X"
+      "type": "tfc:multimultiblock",
+      "text": "A firepit and stove with a pot attached.",
+      "multiblocks": [
+        {
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
           ],
-          [
-            "0"
-          ]
-        ],
-        "mapping": {
-          "X": "tfc:pot"
+          "mapping": {
+            "X": "tfc:pot[lit=true]"
+          }
+        },
+        {
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ],
+          "mapping": {
+            "X": "tfc:stove_pot[lit=true]"
+          }
         }
-      },
-      "name": "",
-      "text": "Казан на багатті",
-      "enable_visualize": false
+      ]
     },
     {
       "type": "tfc:knapping_recipe",

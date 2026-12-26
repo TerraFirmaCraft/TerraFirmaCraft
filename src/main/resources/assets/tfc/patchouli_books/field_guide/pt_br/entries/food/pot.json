@@ -6,26 +6,39 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "A $(thing)Pot$() is an item that can be added to the firepit to cook new types of food and also produce some other useful items.$(br2)In order to create a firepit with a pot, first create a $(l:getting_started/firepit)Firepit$(), then use a $(thing)Ceramic Pot$() on the firepit."
+      "text": "A $(thing)Pot$() is an item that can be added to the firepit to cook new types of food and also produce some other useful items and ingredients.$(br2)You may add a $(thing)Ceramic Pot$() with $(item)$(k:key.use)$() to a firepit or stove to use it. You can remove it with $(item)$(k:key.sneak)$() + $(item)$(k:key.use)$()."
     },
     {
-      "type": "patchouli:multiblock",
-      "multiblock": {
-        "pattern": [
-          [
-            "X"
+      "type": "tfc:multimultiblock",
+      "text": "A firepit and stove with a pot attached.",
+      "multiblocks": [
+        {
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
           ],
-          [
-            "0"
-          ]
-        ],
-        "mapping": {
-          "X": "tfc:pot"
+          "mapping": {
+            "X": "tfc:pot[lit=true]"
+          }
+        },
+        {
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ],
+          "mapping": {
+            "X": "tfc:stove_pot[lit=true]"
+          }
         }
-      },
-      "name": "",
-      "text": "A firepit with a pot attached.",
-      "enable_visualize": false
+      ]
     },
     {
       "type": "tfc:knapping_recipe",

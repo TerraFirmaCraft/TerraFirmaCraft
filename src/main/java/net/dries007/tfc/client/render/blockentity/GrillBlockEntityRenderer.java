@@ -33,7 +33,7 @@ public class GrillBlockEntityRenderer extends FirepitBlockEntityRenderer<GrillBl
             {
                 poseStack.pushPose();
                 final Vec3 pos = GrillBlock.SLOT_CENTERS.get(i);
-                poseStack.translate(pos.x, 0.003125D + pos.y, pos.z);
+                poseStack.translate(pos.x, 0.003125D + pos.y + i * 0.001, pos.z);
                 poseStack.scale(0.3f, 0.3f, 0.3f);
                 poseStack.mulPose(Axis.XP.rotationDegrees(90F));
                 poseStack.mulPose(Axis.ZP.rotationDegrees(180F));

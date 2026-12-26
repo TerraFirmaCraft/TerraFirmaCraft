@@ -6,6 +6,13 @@
 
 package net.dries007.tfc.util.events;
 
+import net.dries007.tfc.common.TFCTags;
+import net.dries007.tfc.common.blockentities.AbstractFirepitBlockEntity;
+import net.dries007.tfc.common.blockentities.TFCBlockEntities;
+import net.dries007.tfc.common.blocks.TFCBlocks;
+import net.dries007.tfc.common.blocks.devices.FirepitBlock;
+import net.dries007.tfc.util.Helpers;
+
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -90,6 +97,8 @@ public final class StartFireEvent extends Event implements ICancellableEvent
 
         if (!cancelled && event.isStrong())
         {
+            final BlockPos abovePos = pos.above();
+
             // Check conditions for creating a firepit if a valid firestarter
             if (FirepitBlock.canSurvive(level, relativePos) && firepitBaseChance != -1)
             {
@@ -135,11 +144,11 @@ public final class StartFireEvent extends Event implements ICancellableEvent
                         final BlockState firepitState;
                         if (player != null)
                         {
-                            firepitState = TFCBlocks.FIREPIT.get().defaultBlockState().setValue(FirepitBlock.AXIS, player.getDirection().getAxis());
+                            firepitState = TFCBlocks.FIREPIT.get().defaultBlockState().setValue(FirepitBlock.FACING, player.getDirection());
                         }
                         else
                         {
-                            firepitState = TFCBlocks.FIREPIT.get().defaultBlockState().setValue(FirepitBlock.AXIS, Direction.Axis.X);
+                            firepitState = TFCBlocks.FIREPIT.get().defaultBlockState().setValue(FirepitBlock.FACING, Direction.NORTH);
                         }
                         level.setBlock(relativePos, firepitState, 3);
                         level.getBlockEntity(relativePos, TFCBlockEntities.FIREPIT.get()).ifPresent(firepit -> {

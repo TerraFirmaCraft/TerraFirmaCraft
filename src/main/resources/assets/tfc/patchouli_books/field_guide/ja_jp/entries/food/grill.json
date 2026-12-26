@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "$(thing)グリル$() は、より効率的に食べ物を調理するために焚き火に追加できるアイテムです。 グリルは一度に 5 つのアイテムを調理することができ、また、食品を調理するときにこれらのアイテムに $(thing)木材焼き$() 特性を与え、アイテムの $(l:food/decay)腐敗期限$() にわずかなバフを与えます。グリル付きの焚き火を作成するには、まず $(l:getting_started/firepit)焚き火$() を作成し、次に焚き火に対して $(thing)錬鉄のグリル$() を使用します。"
+      "text": "The grill is able to cook five items at once, and also gives these items the $(thing)Wood Grilled$() trait when cooking food, which provides a minor buff to the item's $(l:food/decay)expiration date$(). You may add a $(thing)Wrought Iron Grill$() to a firepit (but not a stove) using $(item)$(k:key.use)$(), and remove it with $(item)$(k:key.sneak)$() + $(item)$(k:key.use)$()."
     },
     {
       "type": "patchouli:multiblock",
@@ -20,7 +20,7 @@
           ]
         ],
         "mapping": {
-          "X": "tfc:grill"
+          "X": "tfc:grill[lit=true]"
         }
       },
       "name": "グリル付きの焚き火。",

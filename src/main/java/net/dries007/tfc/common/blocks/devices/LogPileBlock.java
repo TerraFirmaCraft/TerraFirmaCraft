@@ -24,8 +24,10 @@ import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.BlockHitResult;
@@ -35,10 +37,13 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
 
+import net.dries007.tfc.common.TFCTags;
+import net.dries007.tfc.common.blockentities.FirepitStarterBlockEntity;
 import net.dries007.tfc.common.blockentities.LogPileBlockEntity;
 import net.dries007.tfc.common.blockentities.TFCBlockEntities;
 import net.dries007.tfc.common.blocks.EntityBlockExtension;
 import net.dries007.tfc.common.blocks.ExtendedProperties;
+import net.dries007.tfc.common.blocks.FirepitStarterBlock;
 import net.dries007.tfc.common.blocks.IForgeBlockExtension;
 import net.dries007.tfc.common.blocks.TFCBlockStateProperties;
 import net.dries007.tfc.common.blocks.TFCBlocks;
@@ -52,7 +57,7 @@ public class LogPileBlock extends DeviceBlock implements IForgeBlockExtension, E
     public static final EnumProperty<Direction.Axis> AXIS = HORIZONTAL_AXIS;
 
     public static final IntegerProperty COUNT = TFCBlockStateProperties.COUNT_1_16;
-
+    private static final VoxelShape SHAPE_1 = box(1, 0, 1, 15, 4, 15);
     private static final VoxelShape[][] SHAPES_BY_DIR_BY_COUNT = Util.make(new VoxelShape[2][16], shapes -> {
         double[][] box2ByCount = new double[16][6];
         double[][] box1ByCount = new double[16][6];
@@ -84,7 +89,7 @@ public class LogPileBlock extends DeviceBlock implements IForgeBlockExtension, E
     });
 
     private static final VoxelShape[][] BASED_SHAPES_BY_DIR_BY_COUNT = Util.make(new VoxelShape[2][3], shapes -> {
-        final VoxelShape baseBox = Block.box(0.25, 0, 0.25, 15.75, 1, 15.75);
+        final VoxelShape baseBox = Block.box(0.01, 0, 0.01, 15.99, 0.01, 15.99);
         for (int i = 0; i < 3; i++)
         {
             for (int dir = 0; dir < 2; dir++)
@@ -140,13 +145,55 @@ public class LogPileBlock extends DeviceBlock implements IForgeBlockExtension, E
     {
         if (!player.isShiftKeyDown() && level.getBlockEntity(pos) instanceof LogPileBlockEntity logPile)
         {
-            long currentTick = Calendars.get().getTicks();
+            // convert logpile block into firepit starter
 
-            extractFromTop(level, pos, player, !logPile.isLastClickPlacement() && logPile.checkDoubleClick(currentTick));
-            logPile.setLastClickTick(currentTick);
-            logPile.setLastClickPlacement(false);
+            if (Helpers.isItem(stack.getItem(), TFCTags.Items.STONES_LOOSE))
+            {
+                if (!level.isClientSide)
+                {
+                    if (logPile.logCount() == 1)
+                    {
+                        ItemStack logStack = logPile.getInventory().extractItem(0, 1, false);
+                        Direction hitDir = hitResult.getDirection();
+                        Direction facing = hitDir.getAxis() == Direction.Axis.Y ? player.getDirection().getOpposite() : hitDir;
+                        final BlockState newState = Helpers.copyProperties(TFCBlocks.FIREPIT_STARTER.get().defaultBlockState(), state).setValue(TFCBlockStateProperties.COUNT_1_6, 1).setValue(FirepitStarterBlock.FACING, facing);
+                        level.setBlock(pos, newState, 3);
+                        final BlockEntity newEntity = level.getBlockEntity(pos);
 
-            return ItemInteractionResult.sidedSuccess(level.isClientSide);
+                        if (newEntity instanceof FirepitStarterBlockEntity firepitStarter)
+                        {
+                            if (Helpers.insertOne(firepitStarter, logStack))
+                            {
+                                if (!player.isCreative())
+                                {
+                                    logStack.shrink(1);
+                                }
+                            }
+                            if (Helpers.insertOne(firepitStarter, stack))
+                            {
+                                if (!player.isCreative())
+                                {
+                                    stack.shrink(1);
+                                }
+                            }
+                        }
+                        Helpers.playPlaceSound(null, level, pos, newState);
+
+                    }
+                }
+                return ItemInteractionResult.sidedSuccess(level.isClientSide);
+
+            }
+            else
+            {
+                long currentTick = Calendars.get().getTicks();
+
+                extractFromTop(level, pos, player, !logPile.isLastClickPlacement() && logPile.checkDoubleClick(currentTick));
+                logPile.setLastClickTick(currentTick);
+                logPile.setLastClickPlacement(false);
+
+                return ItemInteractionResult.sidedSuccess(level.isClientSide);
+            }
         }
         return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
     }
@@ -256,6 +303,10 @@ public class LogPileBlock extends DeviceBlock implements IForgeBlockExtension, E
 
     public static VoxelShape getShapeByDirByCount(Direction.Axis axis, int count, boolean based)
     {
+        if (count == 1)
+        {
+            return SHAPE_1;
+        }
         final int dir = axis == Direction.Axis.X ? 0 : 1;
         final int i = count - 1;
         if (based && count < 4)

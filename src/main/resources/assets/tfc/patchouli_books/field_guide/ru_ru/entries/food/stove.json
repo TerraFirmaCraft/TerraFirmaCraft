@@ -11,23 +11,62 @@
       "text": "Печь похожа на $(thing)костёр$(), но её можно использовать без опасения, что она подожжёт соседние блоки. Она обладает теми же функциями, что и $(thing)костёр$(): к ней можно добавить горшок, но нельзя добавить решётку."
     },
     {
-      "type": "patchouli:multiblock",
-      "multiblock": {
-        "pattern": [
-          [
-            "X"
+      "type": "tfc:multimultiblock",
+      "text": "You can extend the flue by using a $(thing)Cast Iron Sheet$() on the stove.",
+      "multiblocks": [
+        {
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
           ],
-          [
-            "0"
-          ]
-        ],
-        "mapping": {
-          "X": "tfc:stove"
+          "mapping": {
+            "X": "tfc:stove[lit=true]"
+          }
+        },
+        {
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ],
+          "mapping": {
+            "X": "tfc:stove_pot[lit=true]"
+          }
+        },
+        {
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ],
+          "mapping": {
+            "X": "tfc:stove[has_flue=true,lit=true]"
+          }
+        },
+        {
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ],
+          "mapping": {
+            "X": "tfc:stove_pot[has_flue=true,lit=true]"
+          }
         }
-      },
-      "name": "",
-      "text": "",
-      "enable_visualize": false
+      ]
     }
   ],
   "read_by_default": true,

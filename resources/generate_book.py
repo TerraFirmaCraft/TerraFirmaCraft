@@ -170,20 +170,31 @@ def make_book(rm: ResourceManager, i18n: I18n, local_instance: bool = False, rev
             rock_knapping_typical('javelin_head', 'Finally, a $(thing)Javelin$() can be used as a primitive weapon, capable of being thrown at targets, or used as a $(l:core_mechanics/damage_types)Piercing$() weapon.').link(*link_rock_categories('tfc:stone/javelin_head/%s'), *link_rock_categories('tfc:stone/javelin/%s')),
         )),
         entry('firepit', 'Pits of Fire', 'tfc:firepit', pages=(
-            text('$(thing)Fire$() is an important technological advancement. In order to create fire, you will need a $(thing)Firestarter$(). In order to use, simply hold $(item)$(k:key.use)$() down on the ground. After a few moments, smoke, and then fire will be created. It may take a couple tries to light successfully.').anchor('firestarter').link('tfc:firepit'),
-            crafting('tfc:crafting/firestarter', text_contents='Crafting a firestarter can be done with two sticks.'),
-            text('With a firestarter, it is now possible to make a $(thing)Firepit$(). In order to make one, you will need one $(thing)log$(), three $(thing)sticks$(), and optionally up to five pieces of $(thing)kindling$(). Kindling can be items such as paper products, straw, or pinecones, and will increase the chance of successfully creating a firepit by 10 percent per item used. Throw ($(item)$(k:key.drop)$()) all the items on the ground, on the same block. Then use the firestarter on the block with the items floating above it.', 'Firepit'),
-            block_spotlight('', 'If you were successful, a firepit will be created.', 'tfc:firepit[lit=true]'),
-            text('Using the firepit will now open the firepit screen. On the left are four $(thing)fuel$() slots. Logs, Peat, and Stick Bundles can all be used as firepit fuel by placing them in the topmost slot. Fuel will be consumed from the bottommost slot. There is a gauge which displays the current $(thing)Temperature$() of the firepit, and on the right, a slot for items to be $(l:core_mechanics/heating)heated$() in.'),
+            text('$(thing)Fire$() is an important technological advancement. In order to create fire, you will need a $(thing)Firestarter$(). To use, hold $(item)$(k:key.use)$() down on the ground. After a few moments, fire will be created. It may take a couple tries to light successfully.').anchor('firestarter').link('tfc:firepit'),
+            crafting('tfc:crafting/firestarter', text_contents='Craft a firestarter with two sticks.'),
+            text('With a firestarter, you can make a $(thing)Firepit$(). For a firepit, you need one $(thing)log$(), three $(thing)rocks$(), and three $(thing)sticks$(). Place the log down as a log pile using $(item)$(k:key.sneak)$() + $(item)$(k:key.use)$(), then with $(item)$(k:key.use)$(), add the stones and then the sticks. Finally, light the firepit. Lighting the firepit can be made easier by throwing tinder, such as straw or pinecones, onto it.', 'Firepit'),
+            multimultiblock(
+                'The stages of building a fire.',
+                block_spotlight('', '', 'tfc:log_pile[count=1]'),
+                block_spotlight('', '', 'tfc:firepit_starter[count=1]'),
+                block_spotlight('', '', 'tfc:firepit_starter[count=2]'),
+                block_spotlight('', '', 'tfc:firepit_starter[count=3]'),
+                block_spotlight('', '', 'tfc:firepit_starter[count=4]'),
+                block_spotlight('', '', 'tfc:firepit_starter[count=5]'),
+                block_spotlight('', '', 'tfc:firepit_starter[count=6]'),
+                block_spotlight('', '', 'tfc:firepit[lit=true]')
+            ),
+            text('Using the firepit will open the firepit screen. There are four $(thing)fuel$() slots, a $(thing)Temperature$() gauge, and a slot for items to be $(l:core_mechanics/heating)heated$() in, and an output slot. Cooked items will pop out, but melted fluids will flow into the output slot if there is a container in it. You may put cookable items into the firepit by hand or using the slot.$(br2)The firepit can be extinguished with a $(thing)Shovel$().'),
             image('tfc:textures/gui/book/gui/firepit.png', text_contents='The Firepit Screen', border=False),
             heat_recipe('tfc:heating/torch_from_stick', 'Many useful items can be made in a firepit by heating them. Sticks can be heated, where they will produce two $(thing)Torches$(). Note that torches will eventually burn out, and need to be re-lit by using a $(thing)Firestarter$(), or using another $(thing)Torch$() on them.').link('tfc:torch', 'minecraft:torch'),
-            heat_recipe('tfc:heating/food/cooked_cod', 'The fire pit is also a good device for $(thing)cooking food$(). All raw meats and doughs can be cooked in a firepit, which will lengthen their shelf life. (More on that $(l:food/decay)here$())'),
-            text('The firepit can be extinguished at any time by using a $(thing)Shovel$() on it.$(br2)A firepit can also have other devices added to it to extend its functionality. Using a $(thing)Wrought Iron Grill$() will convert the firepit into a $(l:food/grill)Grill$(), and using a $(thing)Ceramic Pot$() will convert the firepit into a $(l:food/pot)Pot$(). To remove either device, $(item)$(k:key.use)$() while holding $(item)$(k:key.sneak)$(). Be careful not to try to remove a hot grill or pot!'),
+            heat_recipe('tfc:heating/food/cooked_cod', 'The firepit is also a good device for $(thing)cooking food$(). All raw meats and doughs can be cooked in a firepit, which will lengthen their shelf life. (More on that $(l:food/decay)here$())'),
+            text('A firepit can also have other devices added to it to extend its functionality. Using a $(thing)Wrought Iron Grill$() will convert the firepit into a $(l:food/grill)Grill$(), and using a $(thing)Ceramic Pot$() will convert the firepit into a $(l:food/pot)Pot$(). To remove either device, use $(item)$(k:key.sneak)$() + $(item)$(k:key.use)$(). Be careful not to try to remove a hot grill or pot!$(br2)An additional upgrade is building a $(l:food/stove)Stove$().'),
             multimultiblock(
-                'A firepit, with either a grill or pot added.',
-                block_spotlight('', '', 'tfc:firepit'),
-                block_spotlight('', '', 'tfc:grill'),
-                block_spotlight('', '', 'tfc:pot'),
+                'A firepit, with either a grill or pot added, and a stove.',
+                block_spotlight('', '', 'tfc:firepit[lit=true]'),
+                block_spotlight('', '', 'tfc:grill[lit=true]'),
+                block_spotlight('', '', 'tfc:pot[lit=true]'),
+                block_spotlight('', '', 'tfc:stove[lit=true]'),
             ),
             text('Firepit fuels have different levels of purity. Adding impure fuels to fires makes them more smokey. If the fire burns very impurely, smoke will start to fly very high in the air. The most pure fuels are logs, with pine being the least pure log. Fuels like pinecones and fallen leaves do not get hot enough to do much cooking, and are very impure.'),
             crafting('tfc:crafting/flint_and_pyrite', text_contents='A more advanced firestarter can be formed using flint and pyrite, or, later, flint and steel.').link('tfc:flint_and_pyrite', 'tfc:ore/pyrite'),
@@ -1242,8 +1253,12 @@ def make_book(rm: ResourceManager, i18n: I18n, local_instance: bool = False, rev
             empty_last_page()
         )),
         entry('pot', 'Firepit And Pot', 'tfc:pot', pages=(
-            text('A $(thing)Pot$() is an item that can be added to the firepit to cook new types of food and also produce some other useful items.$(br2)In order to create a firepit with a pot, first create a $(l:getting_started/firepit)Firepit$(), then use a $(thing)Ceramic Pot$() on the firepit.').link('tfc:pot'),
-            block_spotlight('', 'A firepit with a pot attached.', 'tfc:pot'),
+            text('A $(thing)Pot$() is an item that can be added to the firepit to cook new types of food and also produce some other useful items and ingredients.$(br2)You may add a $(thing)Ceramic Pot$() with $(item)$(k:key.use)$() to a firepit or stove to use it. You can remove it with $(item)$(k:key.sneak)$() + $(item)$(k:key.use)$().').link('tfc:pot'),
+            multimultiblock(
+                'A firepit and stove with a pot attached.',
+                block_spotlight('', '', 'tfc:pot[lit=true]'),
+                block_spotlight('', '', 'tfc:stove_pot[lit=true]')
+            ),
             knapping('tfc:knapping/ceramic/unfired_pot', 'A ceramic pot must be $(l:getting_started/pottery)Knapped$() out of clay first.').link('tfc:ceramic/unfired_pot'),
             heat_recipe('tfc:heating/ceramic/pot', 'It then must be $(l:core_mechanics/heating)fired$() to create a $(thing)Ceramic Pot$() which can be used on the firepit.').link('tfc:ceramic/pot'),
             text('Like the firepit, the pot has four slots for fuel which must be added in the top slot, and a temperature indicator. The pot also contains five item slots and holds up to $(thing)1000 mB$() of any fluid.$(br2)In order to cook something in the pot, first the fluid must be added by using any type of fluid container, such as a bucket, on the pot. Then add items and light the pot. It will begin boiling for a while until the recipe is completed.'),
@@ -1278,15 +1293,21 @@ def make_book(rm: ResourceManager, i18n: I18n, local_instance: bool = False, rev
             text('Jars can be placed on solid surfaces with $(item)$(k:key.use)$(). A block can contain four jars of any kind.'),
         )),
         entry('grill', 'Firepit And Grill', 'tfc:grill', pages=(
-            text('A $(thing)Grill$() is an item that can be added to a firepit to cook foods more efficiently. The grill is able to cook five items at once, and also gives these items the $(thing)Wood Grilled$() trait when cooking food, which provides a minor buff to the item\'s $(l:food/decay)expiration date$(). In order to create a firepit with grill, first create a $(l:getting_started/firepit)Firepit$(), then use a $(thing)Wrought Iron Grill$() on the firepit.').link('tfc:wrought_iron_grill'),
-            block_spotlight('A Firepit with Grill', '', 'tfc:grill'),
+            text('The grill is able to cook five items at once, and also gives these items the $(thing)Wood Grilled$() trait when cooking food, which provides a minor buff to the item\'s $(l:food/decay)expiration date$(). You may add a $(thing)Wrought Iron Grill$() to a firepit (but not a stove) using $(item)$(k:key.use)$(), and remove it with $(item)$(k:key.sneak)$() + $(item)$(k:key.use)$().').link('tfc:wrought_iron_grill'),
+            block_spotlight('A Firepit with Grill', '', 'tfc:grill[lit=true]'),
             anvil_recipe('tfc:anvil/wrought_iron_grill', 'The grill is created by working a $(thing)Wrought Iron Double Sheet$() on an $(l:metalworking/anvils)Anvil$().$(br2)On the next page, you can see the grill interface. Like the firepit, it has four slots for fuel which must be added in the top slot, a temperature indicator, and five slots for heating items instead of one.'),
             image('tfc:textures/gui/book/gui/grill.png', text_contents='The grill interface.', border=False),
         )),
         entry('stove', 'Stove', 'tfc:stove', pages=(
             non_text_first_page(),
             crafting('tfc:crafting/stove', title='', text_contents='A $(thing)Stove$() is a variant of the $(thing)Firepit$() that can be used without the fear of it setting nearby blocks on fire. It has all the same functionality as a firepit, and a pot can be added as well. However, a grill cannot be added to the Stove.'),
-            block_spotlight(block='tfc:stove', title='', text_content='')
+            multimultiblock(
+                'You can extend the flue by using a $(thing)Cast Iron Sheet$() on the stove.',
+                block_spotlight('', '', 'tfc:stove[lit=true]'),
+                block_spotlight('', '', 'tfc:stove_pot[lit=true]'),
+                block_spotlight('', '', 'tfc:stove[has_flue=true,lit=true]'),
+                block_spotlight('', '', 'tfc:stove_pot[has_flue=true,lit=true]'),
+            ),
         )),
         entry('fishing', 'Fishing', 'tfc:metal/fishing_rod/copper', pages=(
             text('$(thing)Fishing$() is a way of hunting the fish that swim around in rivers, lakes, and oceans. Fishing rods must be baited and cast. Fish attempt to eat the bait, and sometimes succeed. Reeling in a fish takes work, and becomes easier with higher level hooks.').link('#c:tools/fishing_rod'),
@@ -1517,7 +1538,7 @@ def make_book(rm: ResourceManager, i18n: I18n, local_instance: bool = False, rev
             text('Gunpowder can be made in two ways: the first formulation is from $(l:the_world/ores_and_minerals#saltpeter)Saltpeter$(), $(l:the_world/ores_and_minerals#saltpeter)Sulfur$(), and $(l:metalworking/charcoal_pit)Charcoal$() powder. Powder is made using a $(l:crafting/quern)Quern$(). If you have access to $(l:the_world/ores_and_minerals#graphite)Graphite$(), then a more productive recipe can be used.'),
         )),
         entry('channels', 'Casting with Channels', 'tfc:channel', pages=(
-            text('You can cast from a $(l:metalworking/crucible)Crucible$() to more than one mold at a time using $(thing)Channels$() and $(thing)Mold Tables$(). Simply connect the $(thing)Mold Tables$() to the $(thing)Crucible$() using $(thing)Channels$() and right-click on the $(thing)Channel$() next to the $(thing)Crucible$(). Shift-right-click the $(thing)Mold Table$() with a $(l:getting_started/pottery#mold)Mold$() to place it or remove it.'),
+            text('You can cast from a $(l:metalworking/crucible)Crucible$() to more than one mold at a time using $(thing)Channels$() and $(thing)Mold Tables$(). Simply connect the $(thing)Mold Tables$() to the $(thing)Crucible$() using $(thing)Channels$() and right-click on the $(thing)Channel$() next to the $(thing)Crucible$(). $(item)$(k:key.sneak)$() + $(item)$(k:key.use)$() the $(thing)Mold Table$() with a $(l:getting_started/pottery#mold)Mold$() to place it or remove it.'),
             knapping('tfc:knapping/ceramic/unfired_channel_2', '$(l:getting_started/pottery#knapping)Knapping$() several $(thing)Unfired Channels$().'),
             knapping('tfc:knapping/ceramic/unfired_mold_table', '$(l:getting_started/pottery#knapping)Knapping$() an $(thing)Unfired Mold Table$().'),
             heat_recipe('tfc:heating/channel', 'After the channels and mold table are knapped, they will need to be $(thing)fired$(), like any piece of pottery.'),
