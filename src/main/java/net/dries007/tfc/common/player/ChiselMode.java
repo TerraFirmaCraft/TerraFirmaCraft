@@ -72,13 +72,13 @@ public abstract class ChiselMode
         @Override
         public <T> T createIcon(IconCallback<T> callback)
         {
-            return callback.accept(IngameOverlays.TEXTURE, 0, 58, 20, 20);
+            return callback.accept(IngameOverlays.OVERLAY_TEXTURE, 0, 58, 20, 20);
         }
 
         @Override
         public void createHotbarIcon(HotbarIconCallback callback)
         {
-            callback.accept(IngameOverlays.TEXTURE, 0, 58);
+            callback.accept(IngameOverlays.OVERLAY_TEXTURE, 0, 58);
         }
     });
     public static final DeferredHolder<ChiselMode, ChiselMode> SLAB = register("slab", new ChiselMode(100) {
@@ -103,13 +103,13 @@ public abstract class ChiselMode
         @Override
         public <T> T createIcon(IconCallback<T> callback)
         {
-            return callback.accept(IngameOverlays.TEXTURE, 40, 58, 20, 20);
+            return callback.accept(IngameOverlays.OVERLAY_TEXTURE, 40, 58, 20, 20);
         }
 
         @Override
         public void createHotbarIcon(HotbarIconCallback callback)
         {
-            callback.accept(IngameOverlays.TEXTURE, 40, 58);
+            callback.accept(IngameOverlays.OVERLAY_TEXTURE, 40, 58);
         }
     });
     public static final DeferredHolder<ChiselMode, ChiselMode> STAIR = register("stair", new ChiselMode(200) {
@@ -135,13 +135,13 @@ public abstract class ChiselMode
         @Override
         public <T> T createIcon(IconCallback<T> callback)
         {
-            return callback.accept(IngameOverlays.TEXTURE, 20, 58, 20, 20);
+            return callback.accept(IngameOverlays.OVERLAY_TEXTURE, 20, 58, 20, 20);
         }
 
         @Override
         public void createHotbarIcon(HotbarIconCallback callback)
         {
-            callback.accept(IngameOverlays.TEXTURE, 20, 58);
+            callback.accept(IngameOverlays.OVERLAY_TEXTURE, 20, 58);
         }
     });
 

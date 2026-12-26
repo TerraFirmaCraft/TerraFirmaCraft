@@ -10,6 +10,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.items.ItemStackHandler;
@@ -17,6 +18,8 @@ import net.neoforged.neoforge.items.ItemStackHandler;
 import net.dries007.tfc.common.blockentities.CrateBlockEntity;
 import net.dries007.tfc.util.Helpers;
 import net.dries007.tfc.util.tooltip.Tooltips;
+
+import static net.dries007.tfc.client.IngameOverlays.*;
 
 public class CrateOverlays
 {
@@ -42,6 +45,7 @@ public class CrateOverlays
                 }
             }
 
+            final float fraction = (float) total / (CrateBlockEntity.SLOTS * contained.getMaxStackSize());
             final Component line;
             if (contained.isEmpty())
             {
@@ -49,13 +53,32 @@ public class CrateOverlays
             }
             else
             {
-                final int percent = total * 100 / (CrateBlockEntity.SLOTS * contained.getMaxStackSize());
-                line = Tooltips.countOfItem(contained, total).append(" (" + percent + "%)");
+
+                line = Tooltips.countOfItem(contained, total).append(" (" + (fraction * 100) + "%)");
             }
 
-            final int x = graphics.guiWidth() / 2 + 3;
-            final int y = graphics.guiHeight() / 2 + 8;
-            drawCenteredText(minecraft, graphics, line, x, y);
+            final int x = graphics.guiWidth() / 2;
+            final int y = graphics.guiHeight() / 2;
+
+            // fraction
+            graphics.blit(OVERLAY_TEXTURE, x + 9, y - 8, 0, 188, 66, 18);
+            graphics.blit(OVERLAY_TEXTURE, x + 9, y - 8, 0, 188 + 18, (int) (66 * fraction), 18);
+
+            // container
+            graphics.blit(OVERLAY_TEXTURE, x - 42, y - 14, 0, 188 + 36, 32, 32);
+
+            graphics.renderFakeItem(contained, x - 34, y - 6);
+            graphics.pose().pushPose();
+            if (total > 1)
+            {
+                final String countString = String.valueOf(total);
+                final int shift = (countString.length() - 2) * minecraft.font.width("0");
+                graphics.pose().translate(0, 0, 200);
+                graphics.drawString(minecraft.font, countString, x - 17 - minecraft.font.width(countString) + shift, y + 3, 16777215, true);
+            }
+            graphics.pose().popPose();
+
+            //drawCenteredText(minecraft, graphics, line, x, y);
             return true;
         }
         return false;
