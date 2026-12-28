@@ -339,6 +339,8 @@ public class BuiltinBlockTags extends TagsProvider<Block> implements Accessors
         tag(Tags.Blocks.CHESTS_TRAPPED).add(TFCBlocks.WOODS, Wood.BlockType.TRAPPED_CHEST);
         tag(Tags.Blocks.COBBLESTONES_NORMAL).add(TFCBlocks.ROCK_BLOCKS, Rock.BlockType.COBBLE);
         tag(Tags.Blocks.COBBLESTONES_MOSSY).add(TFCBlocks.ROCK_BLOCKS, Rock.BlockType.MOSSY_COBBLE);
+        tag(Tags.Blocks.STRIPPED_LOGS).add(TFCBlocks.WOODS, Wood.BlockType.STRIPPED_LOG);
+        tag(Tags.Blocks.STRIPPED_WOODS).add(TFCBlocks.WOODS, Wood.BlockType.STRIPPED_WOOD);
 
         // Ignore dyed tags, as it seems to imply trivial dye application?
 

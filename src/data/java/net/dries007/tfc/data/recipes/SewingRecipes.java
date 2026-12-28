@@ -102,6 +102,18 @@ public interface SewingRecipes extends Recipes
             "BBBWWBBB"
         ), Items.GUSTER_BANNER_PATTERN);
         sewingRecipe(List.of(
+            "  #  #   ",
+            "      #  ",
+            "  ## #   ",
+            "    # #  ",
+            "   ##    "
+        ), List.of(
+            "BBWWWWBB",
+            "BBWBBWBB",
+            "BBBWWWBB",
+            "BBBWBBBB"
+        ), Items.FLOW_BANNER_PATTERN);
+        sewingRecipe(List.of(
             "     # # ",
             "    #    ",
             "         ",

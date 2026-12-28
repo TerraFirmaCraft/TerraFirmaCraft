@@ -2110,6 +2110,8 @@ DEFAULT_LANG = {
     'tfc.config.client.showHoeOverlaysInInfoMods': 'Show Hoe Overlay in Info Mods',
     'tfc.config.client.showHoeOverlaysOnlyWhenShifting': 'Hoe Overlay Only When Shifting',
     'tfc.config.client.timeDeltaTooltipStyle': 'Time Delta Tooltip Style',
+    'tfc.config.client.enableTabsInCreative': 'Enable TFC Info Tabs in Creative Mode',
+    'tfc.config.client.inGameDateForXmas': 'Christmas Tree Date',
 
     'tfc.config.common.defaultCalendarStartDay': 'Default Calendar Start Day',
     'tfc.config.common.defaultMonthLength': 'Default Month Length',
