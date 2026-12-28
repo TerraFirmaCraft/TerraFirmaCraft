@@ -1284,6 +1284,7 @@
   "tfc.config.client.foodExpiryTooltipStyle": "Food Expiry Tooltip Style",
   "tfc.config.client.healthDisplayStyle": "Health Display Style",
   "tfc.config.client.heatTooltipStyle": "Heat Tooltip Style",
+  "tfc.config.client.crateOverlayText": "Crate Overlay Text",
   "tfc.config.client.ignoreExperimentalWorldGenWarning": "Ignore Experimental World Gen Warning",
   "tfc.config.client.sendProspectResultsToActionbar": "Prospect Result Display Style",
   "tfc.config.client.showGuideBookLinksAlways": "Show Field Guide Hover Tooltips",

@@ -1288,6 +1288,7 @@
   "tfc.config.client.foodExpiryTooltipStyle": "Стиль всплывающих подсказок испорченной пищи",
   "tfc.config.client.healthDisplayStyle": "Стиль отображения здоровья",
   "tfc.config.client.heatTooltipStyle": "Стиль всплывающих подсказок нагрева",
+  "tfc.config.client.crateOverlayText": "Crate Overlay Text",
   "tfc.config.client.ignoreExperimentalWorldGenWarning": "Игнорировать предупреждение об экспериментальной генерации мира",
   "tfc.config.client.sendProspectResultsToActionbar": "Стиль отображения результатов поиска ресурсов",
   "tfc.config.client.showGuideBookLinksAlways": "Всегда показывать ссылки в путеводителе",

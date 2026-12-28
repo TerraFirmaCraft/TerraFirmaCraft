@@ -16,6 +16,7 @@ import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.items.ItemStackHandler;
 
 import net.dries007.tfc.common.blockentities.CrateBlockEntity;
+import net.dries007.tfc.config.TFCConfig;
 import net.dries007.tfc.util.Helpers;
 import net.dries007.tfc.util.tooltip.Tooltips;
 
@@ -50,7 +51,7 @@ public class CrateOverlays
             final int x = graphics.guiWidth() / 2;
             final int y = graphics.guiHeight() / 2;
 
-            // bar
+            // fraction
             graphics.blit(OVERLAY_TEXTURE, x + 9, y - 8, 0, 188, 66, 18);
             graphics.blit(OVERLAY_TEXTURE, x + 9, y - 8, 0, 188 + 18, (int) (66 * fraction), 18);
 
@@ -68,8 +69,31 @@ public class CrateOverlays
             }
             graphics.pose().popPose();
 
+            // add the text back
+            if (TFCConfig.CLIENT.crateOverlayText.get())
+            {
+                final Component line;
+                if (contained.isEmpty())
+                {
+                    line = Component.translatable("tfc.tooltip.crate.empty");
+                }
+                else
+                {
+
+                    line = Tooltips.countOfItem(contained, total).append(" (" + (fraction * 100) + "%)");
+                }
+
+                drawCenteredText(minecraft, graphics, line, x, y + 20);
+            }
+
             return true;
         }
         return false;
+    }
+
+    private static void drawCenteredText(Minecraft minecraft, GuiGraphics graphics, Component text, int x, int y)
+    {
+        final int textWidth = minecraft.font.width(text) / 2;
+        graphics.drawString(minecraft.font, text, x - textWidth, y, 0xFFFFFF, true);
     }
 }
