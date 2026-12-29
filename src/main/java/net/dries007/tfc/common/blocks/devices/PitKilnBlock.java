@@ -124,8 +124,12 @@ public class PitKilnBlock extends DeviceBlock
                 Helpers.playPlaceSound(null, level, pos, SoundType.GRASS);
                 return ItemInteractionResult.SUCCESS;
             }
-            else if (stage >= STRAW_END && stage < LIT - 1 && Helpers.isItem(item, TFCTags.Items.PIT_KILN_LOGS))
+            else if (stage >= STRAW_END && Helpers.isItem(item, TFCTags.Items.PIT_KILN_LOGS))
             {
+                if (stage >= LIT - 1)
+                {
+                    return ItemInteractionResult.CONSUME;
+                }
                 level.setBlock(pos, state.setValue(STAGE, stage + 1), 10);
                 kiln.addLog(held.split(1), stage - LOG_START + 1);
                 Helpers.playPlaceSound(null, level, pos, SoundType.WOOD);
