@@ -105,9 +105,9 @@ public interface ICalendar
         }
         if (style == TimeDeltaTooltipStyle.DAYS_YEARS)
         {
-            final Component dayWord = days % years != 1 ? Component.translatable("tfc.calendar.day_plural") : Component.translatable("tfc.calendar.day");
+            final Component dayWord = days % ((long) daysInMonth * MONTHS_IN_YEAR) != 1 ? Component.translatable("tfc.calendar.day_plural") : Component.translatable("tfc.calendar.day");
             final Component yearWord = years != 1 ? Component.translatable("tfc.calendar.year_plural") : Component.translatable("tfc.calendar.year");
-            return Component.translatable("tfc.tooltip.time_delta_years_days", years, yearWord, days % years, dayWord);
+            return Component.translatable("tfc.tooltip.time_delta_years_days", years, yearWord, days % ((long) daysInMonth * MONTHS_IN_YEAR), dayWord);
         }
 
         // implicit style == DAYS_MONTHS_YEARS
