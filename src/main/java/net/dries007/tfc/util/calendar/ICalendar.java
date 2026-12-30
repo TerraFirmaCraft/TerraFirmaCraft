@@ -94,8 +94,8 @@ public interface ICalendar
         final TimeDeltaTooltipStyle style = TFCConfig.CLIENT.timeDeltaTooltipStyle.get();
         if ((months < 1 || style == TimeDeltaTooltipStyle.DAYS) || (years < 1 && style == TimeDeltaTooltipStyle.DAYS_YEARS))
         {
-            final Component dayWord = days != 1 ? Component.translatable("tfc.calendar.day_plural") : Component.translatable("tfc.calendar.day");
-            return Component.translatable("tfc.tooltip.time_delta_days", days, dayWord);
+            // days should always be plural in this case because we already have the singular case covered
+            return Component.translatable("tfc.tooltip.time_delta_days", days, Component.translatable("tfc.calendar.day_plural"));
         }
         if (style == TimeDeltaTooltipStyle.DAYS_MONTHS)
         {
