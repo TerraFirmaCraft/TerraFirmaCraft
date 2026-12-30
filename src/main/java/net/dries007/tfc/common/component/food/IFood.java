@@ -164,7 +164,7 @@ public interface IFood
             {
                 case EXPIRY -> Component.translatable("tfc.tooltip.food_expiry_date", Calendars.CLIENT.getExactDate(rottenDate));
                 case TIME_LEFT -> Component.translatable("tfc.tooltip.food_expiry_left", Calendars.CLIENT.getTimeDelta(rottenDate - Calendars.CLIENT.getTicks()));
-                case BOTH -> Component.translatable("tfc.tooltip.food_expiry_date_and_left", Calendars.CLIENT.getTimeDelta(rottenDate - Calendars.CLIENT.getTicks()), Calendars.CLIENT.getExactTimeAndDate(rottenDate));
+                case BOTH -> Component.translatable("tfc.tooltip.food_expiry_date_and_left", Calendars.CLIENT.getTimeDelta(rottenDate - Calendars.CLIENT.getTicks()), Calendars.CLIENT.getExactDate(rottenDate));
                 default -> null;
             };
             if (foodExpiry != null)
