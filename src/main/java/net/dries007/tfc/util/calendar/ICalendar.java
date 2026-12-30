@@ -92,7 +92,7 @@ public interface ICalendar
         final long years = getCalendarYear(calendarTick, daysInMonth) - START_YEAR;
 
         final TimeDeltaTooltipStyle style = TFCConfig.CLIENT.timeDeltaTooltipStyle.get();
-        if (months < 1 || style == TimeDeltaTooltipStyle.DAYS)
+        if ((months < 1 || style == TimeDeltaTooltipStyle.DAYS) || (years < 1 && style == TimeDeltaTooltipStyle.DAYS_YEARS))
         {
             final Component dayWord = days != 1 ? Component.translatable("tfc.calendar.day_plural") : Component.translatable("tfc.calendar.day");
             return Component.translatable("tfc.tooltip.time_delta_days", days, dayWord);
