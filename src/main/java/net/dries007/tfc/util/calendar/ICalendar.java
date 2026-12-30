@@ -58,16 +58,15 @@ public interface ICalendar
     {
         return Component.translatable("tfc.tooltip.calendar_hour_minute_month_day_year",
             String.format("%d:%02d", getHourOfDay(calendarTick), getMinuteOfHour(calendarTick)),
-            Helpers.translateEnum(getMonthOfYear(calendarTick, daysInMonth)),
+            getMonthOfYear(calendarTick, daysInMonth).getTranslationKey(Month.Style.LONG_MONTH),
             getDayOfMonth(calendarTick, daysInMonth),
             getCalendarYear(calendarTick, daysInMonth));
     }
 
-    static MutableComponent getDate(long calendarTick, long daysInMonth)
+    static MutableComponent getShortDate(long calendarTick, long daysInMonth)
     {
         return Component.translatable("tfc.tooltip.calendar_month_day_year",
-            String.format("%d:%02d", getHourOfDay(calendarTick), getMinuteOfHour(calendarTick)),
-            Helpers.translateEnum(getMonthOfYear(calendarTick, daysInMonth)),
+            getMonthOfYear(calendarTick, daysInMonth).getTranslationKey(Month.Style.SHORT_MONTH),
             getDayOfMonth(calendarTick, daysInMonth),
             getCalendarYear(calendarTick, daysInMonth));
     }
@@ -98,14 +97,12 @@ public interface ICalendar
             final Component dayWord = days != 1 ? Component.translatable("tfc.calendar.day_plural") : Component.translatable("tfc.calendar.day");
             return Component.translatable("tfc.tooltip.time_delta_days", days, dayWord);
         }
-
-        if (years < 1 || style == TimeDeltaTooltipStyle.DAYS_MONTHS)
+        if (style == TimeDeltaTooltipStyle.DAYS_MONTHS)
         {
             final Component dayWord = days % daysInMonth != 1 ? Component.translatable("tfc.calendar.day_plural") : Component.translatable("tfc.calendar.day");
             final Component monthWord = months != 1 ? Component.translatable("tfc.calendar.month_plural") : Component.translatable("tfc.calendar.month");
             return Component.translatable("tfc.tooltip.time_delta_months_days", months, monthWord, days % daysInMonth, dayWord);
         }
-        // implicit years is > 1
         if (style == TimeDeltaTooltipStyle.DAYS_YEARS)
         {
             final Component dayWord = days % years != 1 ? Component.translatable("tfc.calendar.day_plural") : Component.translatable("tfc.calendar.day");
@@ -425,7 +422,7 @@ public interface ICalendar
      */
     default MutableComponent getOffsetDate(long offsetTick)
     {
-        return ICalendar.getDate(getCalendarTickFromOffset(offsetTick), getCalendarDaysInMonth());
+        return ICalendar.getShortDate(getCalendarTickFromOffset(offsetTick), getCalendarDaysInMonth());
     }
 
     /**

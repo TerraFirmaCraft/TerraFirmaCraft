@@ -1214,6 +1214,16 @@ DEFAULT_LANG = {
     'subtitles.generic.tfc.rock_slide_short': 'Rock crumbles',
     'subtitles.generic.tfc.rock_smash': 'Rock smashes',
 
+    # Calendar Basics
+    'tfc.calendar.hour': 'hour',
+    'tfc.calendar.hour_plural': 'hours',
+    'tfc.calendar.day': 'day',
+    'tfc.calendar.day_plural': 'days',
+    'tfc.calendar.month': 'month',
+    'tfc.calendar.month_plural': 'months',
+    'tfc.calendar.year': 'year',
+    'tfc.calendar.year_plural': 'years',
+
     # Creative Tabs
     'tfc.creative_mode_tab.00_tfc_building_blocks': 'TFC Building Blocks',
     'tfc.creative_mode_tab.01_tfc_colored_blocks': 'TFC Colored Blocks & Items',
@@ -1266,15 +1276,6 @@ DEFAULT_LANG = {
     'tfc.tooltip.anvil_plan': 'Plans',
     'tfc.tooltip.anvil_weld': 'Weld',
     'tfc.tooltip.anvil_tier_required': 'Requires %s Anvil',
-    # Calendar
-    'tfc.tooltip.calendar.hour': 'hour',
-    'tfc.tooltip.calendar.hour_plural': 'hours',
-    'tfc.tooltip.calendar.day': 'day',
-    'tfc.tooltip.calendar.day_plural': 'days',
-    'tfc.tooltip.calendar.month': 'month',
-    'tfc.tooltip.calendar.month_plural': 'months',
-    'tfc.tooltip.calendar.year': 'year',
-    'tfc.tooltip.calendar.year_plural': 'years',
     'tfc.tooltip.calendar_days_years': '%d, %04d',
     'tfc.tooltip.calendar_days_left_in_month': '%s days left in %s',
     "tfc.tooltip.calendar_second_last_day_in_month": "%s day left in %s",
@@ -1797,6 +1798,8 @@ DEFAULT_LANG = {
     'tfc.enum.koppenclimateclassification.dfd': 'Cold Subarctic',
     'tfc.enum.koppenclimateclassification.et': 'Tundra',
     'tfc.enum.koppenclimateclassification.ef': 'Polar',
+
+    # season enum
     'tfc.enum.season.january': 'Winter',
     'tfc.enum.season.february': 'Late Winter',
     'tfc.enum.season.march': 'Early Spring',
@@ -1809,6 +1812,21 @@ DEFAULT_LANG = {
     'tfc.enum.season.october': 'Autumn',
     'tfc.enum.season.november': 'Late Autumn',
     'tfc.enum.season.december': 'Early Winter',
+
+    # short month enum
+    'tfc.enum.short_month.january': 'Jan',
+    'tfc.enum.short_month.february': 'Feb',
+    'tfc.enum.short_month.march': 'Mar',
+    'tfc.enum.short_month.april': 'Apr',
+    'tfc.enum.short_month.may': 'May',
+    'tfc.enum.short_month.june': 'Jun',
+    'tfc.enum.short_month.july': 'Jul',
+    'tfc.enum.short_month.august': 'Aug',
+    'tfc.enum.short_month.september': 'Sep',
+    'tfc.enum.short_month.october': 'Oct',
+    'tfc.enum.short_month.november': 'Nov',
+    'tfc.enum.short_month.december': 'Dec',
+
     'tfc.enum.gender.male': 'Male',
     'tfc.enum.gender.female': 'Female',
     'tfc.enum.horse_variant.white': 'White Variant',
