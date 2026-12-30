@@ -17,6 +17,7 @@ import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -90,8 +91,7 @@ public final class StartFireEvent extends Event implements ICancellableEvent
             TFCAdvancements.LIT.trigger(serverPlayer, state);
         }
 
-        // only allow this method of firepit creation if legacy creation is true
-        if (!cancelled && event.isStrong() && TFCConfig.SERVER.firePitEnableLegacyCreation.get())
+        if (!cancelled && event.isStrong())
         {
             // Check conditions for creating a firepit if a valid firestarter
             if (FirepitBlock.canSurvive(level, relativePos) && firepitBaseChance != -1)
@@ -130,8 +130,15 @@ public final class StartFireEvent extends Event implements ICancellableEvent
                 }
                 if (sticks >= 3 && !initialLogs.isEmpty())
                 {
+                    // only allow this method of firepit creation if legacy creation is true
+                    // late termination so we can stop and send the legacy message only at the appropriate time
                     final float kindlingModifier = Math.min(0.1F * (float) kindling, 0.5F);
-                    if (level.random.nextFloat() < firepitBaseChance + kindlingModifier)
+                    if (!TFCConfig.SERVER.firePitEnableLegacyCreation.get())
+                    {
+                        assert player != null;
+                        player.displayClientMessage(Component.translatable("tfc.firepit.legacy_creation"), false);
+                    }
+                    else if (level.random.nextFloat() < firepitBaseChance + kindlingModifier)
                     {
                         usableItems.forEach(Entity::kill);
 

@@ -1925,6 +1925,7 @@ DEFAULT_LANG = {
     'tfc.chisel.bad_fluid': 'The chiseled version of this block cannot contain the fluid here',
     'tfc.fishing.no_bait': 'This fishing rod needs bait!',
     'tfc.fishing.pulled_too_hard': 'You pulled too hard, and the fish got away with the bait.',
+    'tfc.firepit.legacy_creation': 'Legacy firepit creation is disabled in the server config. Find the new method in the guidebook.',
     'painting.tfc.golden_field.title': 'Golden Field',
     'painting.tfc.golden_field.author': 'EERussianguy',
     'painting.tfc.hot_spring.title': 'Spring Dream',
