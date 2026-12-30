@@ -7,10 +7,10 @@
 package net.dries007.tfc.util.events;
 
 import net.dries007.tfc.common.TFCTags;
-import net.dries007.tfc.common.blockentities.AbstractFirepitBlockEntity;
 import net.dries007.tfc.common.blockentities.TFCBlockEntities;
 import net.dries007.tfc.common.blocks.TFCBlocks;
 import net.dries007.tfc.common.blocks.devices.FirepitBlock;
+import net.dries007.tfc.config.TFCConfig;
 import net.dries007.tfc.util.Helpers;
 
 import java.util.ArrayList;
@@ -36,11 +36,6 @@ import net.neoforged.bus.api.ICancellableEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import org.jetbrains.annotations.Nullable;
 
-import net.dries007.tfc.common.TFCTags;
-import net.dries007.tfc.common.blockentities.TFCBlockEntities;
-import net.dries007.tfc.common.blocks.TFCBlocks;
-import net.dries007.tfc.common.blocks.devices.FirepitBlock;
-import net.dries007.tfc.util.Helpers;
 import net.dries007.tfc.util.InteractionManager;
 import net.dries007.tfc.util.advancements.TFCAdvancements;
 
@@ -95,10 +90,9 @@ public final class StartFireEvent extends Event implements ICancellableEvent
             TFCAdvancements.LIT.trigger(serverPlayer, state);
         }
 
-        if (!cancelled && event.isStrong())
+        // only allow this method of firepit creation if legacy creation is true
+        if (!cancelled && event.isStrong() && TFCConfig.SERVER.firePitEnableLegacyCreation.get())
         {
-            final BlockPos abovePos = pos.above();
-
             // Check conditions for creating a firepit if a valid firestarter
             if (FirepitBlock.canSurvive(level, relativePos) && firepitBaseChance != -1)
             {
