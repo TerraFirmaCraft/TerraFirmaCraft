@@ -109,7 +109,8 @@ public class ClientConfig extends BaseConfig
             "The style to display all time delta / duration tooltips in.",
             "  DAYS = Display values larger than a month as a number of days, i.e. '105 day(s)'",
             "  DAYS_MONTHS = Display values larger than a year as a number of months and days, i.e. '13 month(s), 1 day(s)'",
-            "  DAYS_MONTHS_YEARS = Display values as normal, i.e. '1 year(s), 1 month(s), 1 day(s)'"
+            "  DAYS_MONTHS_YEARS = Display values as normal, i.e. '1 year(s), 1 month(s), 1 day(s)'",
+            "  DAYS_YEARS = Display values larger than a year as a number of years and days, i.e. '1 year(s), 8 day(s)'"
         ).define("timeDeltaTooltipStyle", TimeDeltaTooltipStyle.DAYS_MONTHS_YEARS);
 
         disabledExperienceBarStyle = builder.comment(

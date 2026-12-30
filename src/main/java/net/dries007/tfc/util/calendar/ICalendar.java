@@ -19,6 +19,10 @@ import net.dries007.tfc.util.Helpers;
 public interface ICalendar
 {
     /**
+     * The default start year
+     */
+    int START_YEAR = 1000;
+    /**
      * The number of calendar hours in the day.
      */
     int HOURS_IN_DAY = 24;
@@ -59,6 +63,15 @@ public interface ICalendar
             getCalendarYear(calendarTick, daysInMonth));
     }
 
+    static MutableComponent getDate(long calendarTick, long daysInMonth)
+    {
+        return Component.translatable("tfc.tooltip.calendar_month_day_year",
+            String.format("%d:%02d", getHourOfDay(calendarTick), getMinuteOfHour(calendarTick)),
+            Helpers.translateEnum(getMonthOfYear(calendarTick, daysInMonth)),
+            getDayOfMonth(calendarTick, daysInMonth),
+            getCalendarYear(calendarTick, daysInMonth));
+    }
+
     static MutableComponent getDayTime(long calendarTick)
     {
         return Component.literal(String.format("%d:%02d", getHourOfDay(calendarTick), getMinuteOfHour(calendarTick)));
@@ -77,17 +90,34 @@ public interface ICalendar
             return Component.translatable("tfc.tooltip.time_delta_hours_minutes", hours, String.format("%02d", getMinuteOfHour(calendarTick)));
         }
         final long months = getTotalMonths(calendarTick, daysInMonth);
+        final long years = getCalendarYear(calendarTick, daysInMonth) - START_YEAR;
+
         final TimeDeltaTooltipStyle style = TFCConfig.CLIENT.timeDeltaTooltipStyle.get();
         if (months < 1 || style == TimeDeltaTooltipStyle.DAYS)
         {
-            return Component.translatable("tfc.tooltip.time_delta_days", days);
+            final Component dayWord = days != 1 ? Component.translatable("tfc.calendar.day_plural") : Component.translatable("tfc.calendar.day");
+            return Component.translatable("tfc.tooltip.time_delta_days", days, dayWord);
         }
-        final long years = getCalendarYear(calendarTick, daysInMonth) - 1000; // Since years starts at 1k
+
         if (years < 1 || style == TimeDeltaTooltipStyle.DAYS_MONTHS)
         {
-            return Component.translatable("tfc.tooltip.time_delta_months_days", months, days % daysInMonth);
+            final Component dayWord = days % daysInMonth != 1 ? Component.translatable("tfc.calendar.day_plural") : Component.translatable("tfc.calendar.day");
+            final Component monthWord = months != 1 ? Component.translatable("tfc.calendar.month_plural") : Component.translatable("tfc.calendar.month");
+            return Component.translatable("tfc.tooltip.time_delta_months_days", months, monthWord, days % daysInMonth, dayWord);
         }
-        return Component.translatable("tfc.tooltip.time_delta_years_months_days", years, months % MONTHS_IN_YEAR, days % daysInMonth);
+        // implicit years is > 1
+        if (style == TimeDeltaTooltipStyle.DAYS_YEARS)
+        {
+            final Component dayWord = days % years != 1 ? Component.translatable("tfc.calendar.day_plural") : Component.translatable("tfc.calendar.day");
+            final Component yearWord = years != 1 ? Component.translatable("tfc.calendar.year_plural") : Component.translatable("tfc.calendar.year");
+            return Component.translatable("tfc.tooltip.time_delta_years_days", years, yearWord, days % years, dayWord);
+        }
+
+        // implicit style == DAYS_MONTHS_YEARS
+        final Component dayWord = days % daysInMonth != 1 ? Component.translatable("tfc.calendar.day_plural") : Component.translatable("tfc.calendar.day");
+        final Component monthWord = months % MONTHS_IN_YEAR != 1 ? Component.translatable("tfc.calendar.month_plural") : Component.translatable("tfc.calendar.month");
+        final Component yearWord = years != 1 ? Component.translatable("tfc.calendar.year_plural") : Component.translatable("tfc.calendar.year");
+        return Component.translatable("tfc.tooltip.time_delta_years_months_days", years, yearWord, months % MONTHS_IN_YEAR, monthWord, days % daysInMonth, dayWord);
     }
 
     // NOTE: These are private right now so I can prevent things from using them WITHOUT fully checkin everything that uses them
@@ -121,7 +151,7 @@ public interface ICalendar
 
     private static long getCalendarYear(long calendarTick, long daysInMonth)
     {
-        return 1000 + (calendarTick / (MONTHS_IN_YEAR * daysInMonth * CALENDAR_TICKS_IN_DAY));
+        return START_YEAR + (calendarTick / (MONTHS_IN_YEAR * daysInMonth * CALENDAR_TICKS_IN_DAY));
     }
 
     static long getTotalCalendarDays(long calendarTick)
@@ -200,6 +230,7 @@ public interface ICalendar
     /**
      * Return the expected calendar tick at now + {@code offsetTick}. This must be stable (so {@code f(x) + a = f(x + a)}, so that it can be
      * relied upon to return an accurate estimated timestamp without jitter.
+     *
      * @param offsetTick The offset (forwards = positive) from the current calendar tick, in a number of player ticks)
      * @return The future calendar tick
      */
@@ -372,12 +403,29 @@ public interface ICalendar
     }
 
     /**
+     * @return A formatted component for displaying a date-only timestamp of the specified player tick, scaled relative to the current calendar tick.
+     */
+    default MutableComponent getExactDate(long playerTick)
+    {
+        return getOffsetDate(playerTick - getTicks());
+    }
+
+    /**
      * @return A formatted component for displaying an exact timestamp of the current tick, plus a number of player ticks (scaled to the appropriate
      * calendar tick).
      */
     default MutableComponent getOffsetTimeAndDate(long offsetTick)
     {
         return ICalendar.getTimeAndDate(getCalendarTickFromOffset(offsetTick), getCalendarDaysInMonth());
+    }
+
+    /**
+     * @return A formatted component for displaying a date-only timestamp of the current tick, plus a number of player ticks (scaled to the appropriate
+     * calendar tick).
+     */
+    default MutableComponent getOffsetDate(long offsetTick)
+    {
+        return ICalendar.getDate(getCalendarTickFromOffset(offsetTick), getCalendarDaysInMonth());
     }
 
     /**
