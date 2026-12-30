@@ -58,7 +58,7 @@ public interface ICalendar
     {
         return Component.translatable("tfc.tooltip.calendar_hour_minute_month_day_year",
             String.format("%d:%02d", getHourOfDay(calendarTick), getMinuteOfHour(calendarTick)),
-            getMonthOfYear(calendarTick, daysInMonth).getTranslationKey(Month.Style.LONG_MONTH),
+            Helpers.translateEnum(getMonthOfYear(calendarTick, daysInMonth)),
             getDayOfMonth(calendarTick, daysInMonth),
             getCalendarYear(calendarTick, daysInMonth));
     }
@@ -66,7 +66,7 @@ public interface ICalendar
     static MutableComponent getShortDate(long calendarTick, long daysInMonth)
     {
         return Component.translatable("tfc.tooltip.calendar_month_day_year",
-            getMonthOfYear(calendarTick, daysInMonth).getTranslationKey(Month.Style.SHORT_MONTH),
+            Helpers.translateEnum(getMonthOfYear(calendarTick, daysInMonth), "short_month"),
             getDayOfMonth(calendarTick, daysInMonth),
             getCalendarYear(calendarTick, daysInMonth));
     }

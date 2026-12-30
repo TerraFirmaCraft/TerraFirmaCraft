@@ -1342,9 +1342,9 @@ DEFAULT_LANG = {
     'tfc.tooltip.fuel_burns_at': '§7Burns at §f%s§7 for §f%s',
     'tfc.tooltip.time_delta_hours_minutes': '%s:%s',
     'tfc.tooltip.time_delta_days': '%s %s', # by position: 1 time in days, 2 day/days
-    'tfc.tooltip.time_delta_years_days': '%s %s and %s %s', # by position: 1 time in years, 2 year/years, 3 time in days, 4 day/days
-    'tfc.tooltip.time_delta_months_days': '%s %s and %s %s', # by position: 1 time in months, 2 month/months, 3 time in days, 4 day/days
-    'tfc.tooltip.time_delta_years_months_days': '%s %s, %s %s and %s %s', # by position: 1 time in years, 2 years/months, 3 time in months, 4 month/months, 5 time in days, 6 day/days
+    'tfc.tooltip.time_delta_years_days': '%s %s, %s %s', # by position: 1 time in years, 2 year/years, 3 time in days, 4 day/days
+    'tfc.tooltip.time_delta_months_days': '%s %s, %s %s', # by position: 1 time in months, 2 month/months, 3 time in days, 4 day/days
+    'tfc.tooltip.time_delta_years_months_days': '%s %s, %s %s, %s %s', # by position: 1 time in years, 2 years/months, 3 time in months, 4 month/months, 5 time in days, 6 day/days
     'tfc.tooltip.temperature_celsius': '%s\u00b0C',
     'tfc.tooltip.temperature_fahrenheit': '%s\u00b0F',
     'tfc.tooltip.temperature_rankine': '%s\u00b0R',

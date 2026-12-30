@@ -136,7 +136,7 @@ public class PlayerInventoryTabButton extends Button
                     final Component timeAndDate = Component.literal("⌛ ").append(Calendars.CLIENT.getDayTime());
 
                     final Month month = Calendars.CLIENT.getAbsoluteCalendarMonthOfYear();
-                    final Component monthToSeason = Component.translatable(month.getTranslationKey(Month.Style.SHORT_MONTH));
+                    final Component monthToSeason = Component.translatable(month.getTranslationKey(Month.Style.SEASON));
 
                     // Seasonal icon rotates throughout the year. Curse be to mojang for not adding a custom emoji that is Fall themed.
                     // I use this site to find vanilla style symbols -> https://gist.github.com/mortuusars/ea6464e5c660c30e2a98f42e749689b0
