@@ -117,12 +117,12 @@ public class BarrelBlock extends SealableDeviceBlock
                 {
                     ItemHandlerHelper.giveItemToPlayer(player, new ItemStack(TFCBlocks.BARREL_RACK.get().asItem()));
                     level.setBlockAndUpdate(pos, state.setValue(RACK, false));
+                    level.playSound(null, pos, SoundEvents.WOOD_PLACE, SoundSource.BLOCKS, 1.0f, 0.85f);
                 }
                 else
                 {
                     toggleSeal(level, pos, state);
                 }
-                level.playSound(null, pos, SoundEvents.WOOD_PLACE, SoundSource.BLOCKS, 1.0f, 0.85f);
                 return ItemInteractionResult.sidedSuccess(level.isClientSide);
             }
             else if (Helpers.isItem(stack, TFCBlocks.BARREL_RACK.get().asItem()) && state.getValue(FACING) != Direction.UP && !state.getValue(RACK))

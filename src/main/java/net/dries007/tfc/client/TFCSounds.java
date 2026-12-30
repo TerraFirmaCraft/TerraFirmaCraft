@@ -55,8 +55,6 @@ public final class TFCSounds
     public static final Id TOOL_RACK_PLACE = register("block.tool_rack.place");
     public static final Id BELLOWS_BLOW = register("block.bellows.blow");
     public static final Id SCRIBING_TABLE = register("block.scribing_table.use");
-    public static final Id OPEN_BARREL = register("block.barrel.open");
-    public static final Id CLOSE_BARREL = register("block.barrel.close");
     public static final Id OPEN_VESSEL = register("block.large_vessel.open");
     public static final Id CLOSE_VESSEL = register("block.large_vessel.close");
     public static final Id WATTLE_DYED = register("block.wattle.dyed");

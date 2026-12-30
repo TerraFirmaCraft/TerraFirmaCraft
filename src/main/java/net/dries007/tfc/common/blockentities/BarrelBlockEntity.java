@@ -19,6 +19,7 @@ import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -473,7 +474,7 @@ public class BarrelBlockEntity extends TickableInventoryBlockEntity<BarrelBlockE
         }
 
         markForSync();
-        Helpers.playSound(level, worldPosition, TFCSounds.CLOSE_BARREL.get());
+        level.playSound(null, worldPosition, SoundEvents.BARREL_CLOSE, SoundSource.BLOCKS, 1.0f, 0.85f);
     }
 
     public void onUnseal()
@@ -491,7 +492,7 @@ public class BarrelBlockEntity extends TickableInventoryBlockEntity<BarrelBlockE
 
         updateRecipe();
         markForSync();
-        Helpers.playSound(level, worldPosition, TFCSounds.OPEN_BARREL.get());
+        level.playSound(null, worldPosition, SoundEvents.BARREL_OPEN, SoundSource.BLOCKS, 1.0f, 0.85f);
     }
 
     @Override
