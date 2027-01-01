@@ -1,13 +1,13 @@
 {
   "__comment__": "This file was automatically created by mcresources",
-  "name": "Pits of Fire",
+  "name": "Campfires",
   "category": "tfc:getting_started",
   "icon": "tfc:firepit",
   "pages": [
     {
       "type": "patchouli:text",
       "anchor": "firestarter",
-      "text": "$(thing)Fire$() is an important technological advancement. In order to create fire, you will need a $(thing)Firestarter$(). To use, hold $(item)$(k:key.use)$() down on the ground. After a few moments, fire will be created. It may take a couple tries to light successfully."
+      "text": "$(thing)Fire$() is an important advancement. In order to create fire, you will need a $(thing)Firestarter$(). To use, hold $(item)$(k:key.use)$() down on the ground. After a few moments, fire will be created. It may take a couple tries to light successfully."
     },
     {
       "type": "patchouli:crafting",
@@ -16,8 +16,8 @@
     },
     {
       "type": "patchouli:text",
-      "text": "With a firestarter, you can make a $(thing)Firepit$(). For a firepit, you need one $(thing)log$(), three $(thing)rocks$(), and three $(thing)sticks$(). Place the log down as a log pile using $(item)$(k:key.sneak)$() + $(item)$(k:key.use)$(), then with $(item)$(k:key.use)$(), add the stones and then the sticks. Finally, light the firepit. Lighting the firepit can be made easier by throwing tinder, such as straw or pinecones, onto it.",
-      "title": "Firepit"
+      "text": "With a firestarter, you can make a $(thing)Campfire$(). For a campfire, you need one $(thing)log$(), three $(thing)rocks$(), and three $(thing)sticks$(). Place the log down as a log pile using $(item)$(k:key.sneak)$() + $(item)$(k:key.use)$(), then with $(item)$(k:key.use)$(), add the stones and then the sticks. Finally, light the campfire. Lighting the campfire can be made easier by throwing tinder, such as straw or pinecones, onto it.",
+      "title": "Campfire"
     },
     {
       "type": "tfc:multimultiblock",
@@ -131,33 +131,33 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Using the firepit will open the firepit screen. There are four $(thing)fuel$() slots, a $(thing)Temperature$() gauge, and a slot for items to be $(l:core_mechanics/heating)heated$() in, and an output slot. Cooked items will pop out, but melted fluids will flow into the output slot if there is a container in it. You may put cookable items into the firepit by hand or using the slot.$(br2)The firepit can be extinguished with a $(thing)Shovel$()."
+      "text": "Using the campfire will open the campfire screen. There are four $(thing)fuel$() slots, a $(thing)Temperature$() gauge, and a slot for items to be $(l:core_mechanics/heating)heated$() in, and an output slot. Cooked items will pop out, but melted fluids will flow into the output slot if there is a container in it. You may put cookable items into the campfire by hand or using the slot.$(br2)The campfire can be extinguished with a $(thing)Shovel$()."
     },
     {
       "type": "patchouli:image",
       "images": [
         "tfc:textures/gui/book/gui/firepit.png"
       ],
-      "text": "The Firepit Screen",
+      "text": "The Campfire Screen",
       "border": false
     },
     {
       "type": "tfc:heat_recipe",
       "recipe": "tfc:heating/torch_from_stick",
-      "text": "Many useful items can be made in a firepit by heating them. Sticks can be heated, where they will produce two $(thing)Torches$(). Note that torches will eventually burn out, and need to be re-lit by using a $(thing)Firestarter$(), or using another $(thing)Torch$() on them."
+      "text": "Many useful items can be made in a campfire by heating them. Sticks can be heated, where they will produce two $(thing)Torches$(). Note that torches will eventually burn out, and need to be re-lit by using a $(thing)Firestarter$(), or using another $(thing)Torch$() on them."
     },
     {
       "type": "tfc:heat_recipe",
       "recipe": "tfc:heating/food/cooked_cod",
-      "text": "The firepit is also a good device for $(thing)cooking food$(). All raw meats and doughs can be cooked in a firepit, which will lengthen their shelf life. (More on that $(l:food/decay)here$())"
+      "text": "The campfire is also a good device for $(thing)cooking food$(). All raw meats and doughs can be cooked in a campfire, which will lengthen their shelf life. (More on that $(l:food/decay)here$())"
     },
     {
       "type": "patchouli:text",
-      "text": "A firepit can also have other devices added to it to extend its functionality. Using a $(thing)Wrought Iron Grill$() will convert the firepit into a $(l:food/grill)Grill$(), and using a $(thing)Ceramic Pot$() will convert the firepit into a $(l:food/pot)Pot$(). To remove either device, use $(item)$(k:key.sneak)$() + $(item)$(k:key.use)$(). Be careful not to try to remove a hot grill or pot!$(br2)An additional upgrade is building a $(l:food/stove)Stove$()."
+      "text": "A campfire can also have other devices added to it to extend its functionality. Using a $(thing)Wrought Iron Grill$() will convert the campfire into a $(l:food/grill)Grill$(), and using a $(thing)Ceramic Pot$() will convert the campfire into a $(l:food/pot)Pot$(). To remove either device, use $(item)$(k:key.sneak)$() + $(item)$(k:key.use)$(). Be careful not to try to remove a hot grill or pot!$(br2)An additional upgrade is building a $(l:food/stove)Stove$()."
     },
     {
       "type": "tfc:multimultiblock",
-      "text": "A firepit, with either a grill or pot added, and a stove.",
+      "text": "A campfire, with either a grill or pot added, and a stove.",
       "multiblocks": [
         {
           "pattern": [
@@ -215,7 +215,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Firepit fuels have different levels of purity. Adding impure fuels to fires makes them more smokey. If the fire burns very impurely, smoke will start to fly very high in the air. The most pure fuels are logs, with pine being the least pure log. Fuels like pinecones and fallen leaves do not get hot enough to do much cooking, and are very impure."
+      "text": "Campfire fuels have different levels of purity. Adding impure fuels to fires makes them more smokey. If the fire burns very impurely, smoke will start to fly very high in the air. The most pure fuels are logs, with pine being the least pure log. Fuels like pinecones and fallen leaves do not get hot enough to do much cooking, and are very impure."
     },
     {
       "type": "patchouli:crafting",

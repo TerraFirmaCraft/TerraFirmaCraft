@@ -1,16 +1,16 @@
 {
   "__comment__": "This file was automatically created by mcresources",
-  "name": "篝火大鍋",
+  "name": "Campfire And Pot",
   "category": "tfc:food",
   "icon": "tfc:pot",
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "A $(thing)Pot$() is an item that can be added to the firepit to cook new types of food and also produce some other useful items and ingredients.$(br2)You may add a $(thing)Ceramic Pot$() with $(item)$(k:key.use)$() to a firepit or stove to use it. You can remove it with $(item)$(k:key.sneak)$() + $(item)$(k:key.use)$()."
+      "text": "A $(thing)Pot$() is an item that can be added to the campfire to cook new types of food and also produce some other useful items and ingredients.$(br2)You may add a $(thing)Ceramic Pot$() with $(item)$(k:key.use)$() to a campfire or stove to use it. You can remove it with $(item)$(k:key.sneak)$() + $(item)$(k:key.use)$()."
     },
     {
       "type": "tfc:multimultiblock",
-      "text": "A firepit and stove with a pot attached.",
+      "text": "A campfire and stove with a pot attached.",
       "multiblocks": [
         {
           "pattern": [

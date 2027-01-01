@@ -17,7 +17,7 @@
       "type": "tfc:heat_recipe",
       "anchor": "torches",
       "recipe": "tfc:heating/torch_from_stick",
-      "text": "Torches can be made by heating sticks or stick bunches in a $(l:getting_started/firepit)Firepit$() or other heating device."
+      "text": "Torches can be made by heating sticks or stick bunches in a $(l:getting_started/firepit)Campfire$() or other heating device."
     },
     {
       "type": "patchouli:text",
