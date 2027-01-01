@@ -40,7 +40,7 @@ import net.dries007.tfc.common.blockentities.TFCBlockEntities;
 import net.dries007.tfc.common.blocks.ExtendedProperties;
 import net.dries007.tfc.util.Helpers;
 
-public class AnvilBlock extends DeviceBlock implements Tiered
+public class AnvilBlock extends DeviceBlock implements Tiered, ItemOffset
 {
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
 
@@ -150,6 +150,12 @@ public class AnvilBlock extends DeviceBlock implements Tiered
     public int getTier()
     {
         return tier;
+    }
+
+    @Override
+    public float getItemOffset()
+    {
+        return 0.6875f; // 11 / 16
     }
 
     @Override

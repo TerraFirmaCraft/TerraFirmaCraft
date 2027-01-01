@@ -34,6 +34,7 @@ import org.jetbrains.annotations.Nullable;
 import net.dries007.tfc.client.TFCSounds;
 import net.dries007.tfc.client.particle.TFCParticles;
 import net.dries007.tfc.common.TFCTags;
+import net.dries007.tfc.common.blocks.devices.ItemOffset;
 import net.dries007.tfc.common.blocks.devices.Tiered;
 import net.dries007.tfc.common.capabilities.InventoryItemHandler;
 import net.dries007.tfc.common.component.forge.ForgeRule;
@@ -544,6 +545,11 @@ public class AnvilBlockEntity extends InventoryBlockEntity<AnvilBlockEntity.Anvi
     public int getTier()
     {
         return getBlockState().getBlock() instanceof Tiered tiered ? tiered.getTier() : 0;
+    }
+
+    public float getItemOffset()
+    {
+        return getBlockState().getBlock() instanceof ItemOffset offset ? offset.getItemOffset() : 0f;
     }
 
     /**
