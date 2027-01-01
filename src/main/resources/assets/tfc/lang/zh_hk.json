@@ -1513,6 +1513,7 @@
   "tfc.config.server.maxIntoxicationTicks": "最大醉酒刻數",
   "tfc.config.server.maxPlacedItemSize": "最大放置物品尺寸",
   "tfc.config.server.maxPlacedLargeItemSize": "最大放置大型物品尺寸",
+  "tfc.config.server.convertPlacedItemsToStorageBlock": "Convert Placed Items to Storage Blocks",
   "tfc.config.server.metalBucketCanPlaceSources": "金屬桶可放置水源",
   "tfc.config.server.metalBucketCapacity": "金屬桶容量",
   "tfc.config.server.moldAxeHeadCapacity": "斧頭模具容量",

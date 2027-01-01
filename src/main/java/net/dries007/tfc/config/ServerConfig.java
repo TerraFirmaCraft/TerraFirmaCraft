@@ -138,7 +138,7 @@ public class ServerConfig extends BaseConfig
     public final Supplier<Size> maxPlacedItemSize;
     public final Supplier<Size> maxPlacedLargeItemSize;
     public final Supplier<Boolean> enablePlacingItems;
-    public final Supplier<Boolean> convertPlacedItemsToStorageBlock;
+    public final Supplier<ConvertPlacedItemBehavior> convertPlacedItemsToStorageBlock;
     // Blocks - Leaves
     public final Supplier<Boolean> enableLeavesDecaySlowly;
     // Blocks - Charcoal Forge
@@ -488,7 +488,13 @@ public class ServerConfig extends BaseConfig
         maxPlacedItemSize = builder.comment("The maximum size of items that can be placed as 4 items on the ground with V. If an item is larger than this, it could still be placed with the 'maxPlacedLargeItemSize' option.").define("maxPlacedItemSize", Size.LARGE);
         maxPlacedLargeItemSize = builder.comment("The maximum size of items that can be placed as a single item on the ground with V. Items are checked to see if they're the right size to be placed in a group of 4 items first.").define("maxPlacedLargeItemSize", Size.HUGE);
         enablePlacingItems = builder.comment("If true, players can place items on the ground with V.").define("enablePlacingItems", true);
-        convertPlacedItemsToStorageBlock = builder.comment("If true, placing an item on the ground that has its own storage block will automatically convert it. For example, a log will convert itself into a log pile.").define("convertPlacedItemsToStorageBlock", true);
+
+        convertPlacedItemsToStorageBlock = builder.comment(
+            "Defines whether you can place storage blocks like log piles with the V key, sneak + use, or both.",
+            "  BOTH = Place log piles and ingot piles with both the Place Item key and sneak + use.",
+            "  ONLY_PLACE_KEY = Place log piles and ingot piles with the Place Item key.",
+            "  ONLY_USE = Place log piles and ingot piles with sneak + use."
+        ).define("convertPlacedItemsToStorageBlock", ConvertPlacedItemBehavior.BOTH);
 
         builder.swap("charcoalForge");
 

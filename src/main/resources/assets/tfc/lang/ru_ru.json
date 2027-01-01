@@ -1504,6 +1504,7 @@
   "tfc.config.server.maxIntoxicationTicks": "Макс. тиков опьянения",
   "tfc.config.server.maxPlacedItemSize": "Максимальный размер размещённого предмета",
   "tfc.config.server.maxPlacedLargeItemSize": "Максимальный размер размещённого крупного предмета",
+  "tfc.config.server.convertPlacedItemsToStorageBlock": "Convert Placed Items to Storage Blocks",
   "tfc.config.server.metalBucketCanPlaceSources": "Металлические вёдра ставят источники",
   "tfc.config.server.metalBucketCapacity": "Объём металлических вёдер",
   "tfc.config.server.moldAxeHeadCapacity": "Вместимость формы для топоров",

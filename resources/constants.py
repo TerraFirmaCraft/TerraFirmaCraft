@@ -1018,7 +1018,7 @@ DEFAULT_LANG = {
     'effect.tfc.overburdened': 'Overburdened',
     'effect.tfc.thirst': 'Thirst',
     'effect.tfc.exhausted': 'Exhausted',
-    'tfc.key.place_block': 'Place Block',
+    'tfc.key.place_block': 'Place Item',
     'tfc.key.cycle_chisel_mode': 'Cycle Chisel Mode',
     'tfc.key.stack_food': 'Stack Food',
     'glass.tfc.complete': 'Complete',

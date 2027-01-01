@@ -26,13 +26,13 @@ import net.neoforged.neoforge.items.ItemHandlerHelper;
 import org.jetbrains.annotations.Nullable;
 
 import net.dries007.tfc.common.TFCTags;
-import net.dries007.tfc.common.blockentities.IngotPileBlockEntity;
 import net.dries007.tfc.common.blockentities.PlacedItemBlockEntity;
 import net.dries007.tfc.common.blockentities.TFCBlockEntities;
 import net.dries007.tfc.common.blocks.TFCBlockStateProperties;
 import net.dries007.tfc.common.blocks.TFCBlocks;
 import net.dries007.tfc.common.blocks.devices.LogPileBlock;
 import net.dries007.tfc.common.blocks.devices.PlacedItemBlock;
+import net.dries007.tfc.config.ConvertPlacedItemBehavior;
 import net.dries007.tfc.config.TFCConfig;
 import net.dries007.tfc.util.Helpers;
 
@@ -70,7 +70,7 @@ public enum PlaceBlockSpecialPacket implements CustomPacketPayload
                     hand = InteractionHand.MAIN_HAND;
                 }
 
-                if (TFCConfig.SERVER.convertPlacedItemsToStorageBlock.get() && tryInteractWithStorageBlock(level, player, state, pos, stack))
+                if (ConvertPlacedItemBehavior.useV() && tryInteractWithStorageBlock(level, player, state, pos, stack))
                 {
                     player.swing(hand, true);
                     return;
@@ -95,9 +95,9 @@ public enum PlaceBlockSpecialPacket implements CustomPacketPayload
                 else if (!stack.isEmpty() && level.isEmptyBlock(above))
                 {
                     // first try to place the storage block
-                    if (TFCConfig.SERVER.convertPlacedItemsToStorageBlock.get() &&
+                    if (ConvertPlacedItemBehavior.useV() &&
                         state.isFaceSturdy(level, pos, Direction.UP) &&
-                        tryConvertToStorageBlock(level, player, pos, above, stack))
+                        tryPlaceStorageBlock(level, player, pos, above, stack))
                     {
                         player.swing(hand, true);
                         return;
@@ -139,7 +139,6 @@ public enum PlaceBlockSpecialPacket implements CustomPacketPayload
                 LogPileBlock.extractFromTop(level, pos, player, false);
                 return true;
             }
-
         }
         else if (state.is(TFCBlocks.DOUBLE_INGOT_PILE.get()) || state.is(TFCBlocks.INGOT_PILE.get()))
         {
@@ -150,6 +149,10 @@ public enum PlaceBlockSpecialPacket implements CustomPacketPayload
 
             if (stack.is(Tags.Items.INGOTS) || stack.is(TFCTags.Items.DOUBLE_INGOTS))
             {
+                if ((stack.is(Tags.Items.INGOTS) && isDouble) || (stack.is(TFCTags.Items.DOUBLE_INGOTS) && !isDouble))
+                {
+                    return false;
+                }
                 // skip if full for now
                 if (!(state.getValue((isDouble ? TFCBlockStateProperties.COUNT_1_36 : TFCBlockStateProperties.COUNT_1_64)) == (isDouble ? 36 : 64)))
                 {
@@ -192,7 +195,7 @@ public enum PlaceBlockSpecialPacket implements CustomPacketPayload
         return false;
     }
 
-    static boolean tryConvertToStorageBlock(Level level, ServerPlayer player, BlockPos pos, BlockPos above, ItemStack stack)
+    static boolean tryPlaceStorageBlock(Level level, ServerPlayer player, BlockPos pos, BlockPos above, ItemStack stack)
     {
         final Direction direction = player.getDirection();
         if (stack.is(TFCTags.Items.FIREPIT_LOGS))

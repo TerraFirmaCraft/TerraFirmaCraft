@@ -57,6 +57,7 @@ import net.dries007.tfc.common.recipes.RecipeHelpers;
 import net.dries007.tfc.common.recipes.ScrapingRecipe;
 import net.dries007.tfc.common.recipes.TFCRecipeTypes;
 import net.dries007.tfc.common.recipes.ingredients.KeyedIngredient;
+import net.dries007.tfc.config.ConvertPlacedItemBehavior;
 import net.dries007.tfc.config.TFCConfig;
 import net.dries007.tfc.util.calendar.Calendars;
 import net.dries007.tfc.util.collections.IndirectHashCollection;
@@ -237,6 +238,10 @@ public final class InteractionManager
         // - holding log, targeting log pile, shift double click = insert all
         final BlockItemPlacement logPilePlacement = new BlockItemPlacement(Items.AIR, TFCBlocks.LOG_PILE);
         registerBlock(Ingredient.of(TFCTags.Items.LOG_PILE_LOGS), (stack, context) -> {
+            if (!ConvertPlacedItemBehavior.useRMB())
+            {
+                return InteractionResult.PASS;
+            }
             final Player player = context.getPlayer();
             if (player != null && player.mayBuild() && player.isShiftKeyDown())
             {
@@ -429,6 +434,10 @@ public final class InteractionManager
     @NotNull
     private static InteractionResult doIngotPiling(BlockItemPlacement ingotPilePlacement, ItemStack stack, UseOnContext context, IngotPileBlock pileBlock, IntegerProperty countProperty, int maxIngots)
     {
+        if (!ConvertPlacedItemBehavior.useRMB())
+        {
+            return InteractionResult.PASS;
+        }
         final Player player = context.getPlayer();
         if (player != null && player.mayBuild() && player.isShiftKeyDown())
         {
