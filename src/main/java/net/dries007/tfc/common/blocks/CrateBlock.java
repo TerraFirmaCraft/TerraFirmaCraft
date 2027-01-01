@@ -8,6 +8,7 @@ package net.dries007.tfc.common.blocks;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.ItemInteractionResult;
@@ -43,16 +44,19 @@ public class CrateBlock extends DeviceBlock
                 // if it wasn't, well, why are we attempting a double click lol
                 if (crate.checkDoubleClick(level.getGameTime()))
                 {
+                    // this is a bulk action
                     Helpers.mergeInsertAll(inv, player.getInventory());
-                    Helpers.playSound(level, pos, SoundEvents.WOOD_PLACE);
+                    level.playSound(null, pos, SoundEvents.BARREL_CLOSE, SoundSource.BLOCKS, 1.0f, 0.85f);
                     return ItemInteractionResult.sidedSuccess(level.isClientSide);
                 }
                 if (player.isShiftKeyDown())
                 {
+                    // this is a bulk action
                     for (int i = 0; i < CrateBlockEntity.SLOTS; i++)
                     {
                         ItemHandlerHelper.giveItemToPlayer(player, Helpers.removeStack(inv, i));
                     }
+                    level.playSound(null, pos, SoundEvents.BARREL_OPEN, SoundSource.BLOCKS, 1.0f, 0.85f);
                 }
                 else
                 {
@@ -81,7 +85,8 @@ public class CrateBlock extends DeviceBlock
                     }
                 }
 
-                Helpers.playSound(level, pos, SoundEvents.WOOD_HIT);
+
+                Helpers.playSound(level, pos, SoundEvents.WOOD_PLACE);
                 return ItemInteractionResult.sidedSuccess(level.isClientSide);
             }
             else if (crate.isItemValid(0, stack))

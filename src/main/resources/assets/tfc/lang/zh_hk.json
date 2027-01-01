@@ -1297,6 +1297,7 @@
   "tfc.config.client.foodExpiryTooltipStyle": "食物過期提示樣式",
   "tfc.config.client.healthDisplayStyle": "生命值顯示樣式",
   "tfc.config.client.heatTooltipStyle": "加熱提示樣式",
+  "tfc.config.client.crateOverlayText": "Crate Overlay Text",
   "tfc.config.client.ignoreExperimentalWorldGenWarning": "忽略實驗性世界生成警告",
   "tfc.config.client.sendProspectResultsToActionbar": "勘探結果顯示樣式",
   "tfc.config.client.showGuideBookLinksAlways": "顯示野外指南懸停提示",

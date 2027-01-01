@@ -47,6 +47,7 @@ public class ClientConfig extends BaseConfig
     public final Supplier<Boolean> displayItemHeatBars;
     public final Supplier<Boolean> enableWindParticles;
     public final Supplier<RotationDisplayStyle> rotationDisplayStyle;
+    public final Supplier<Boolean> crateOverlayText;
     public final Supplier<Boolean> enableTabsInCreative;
     public final Supplier<Integer> inGameDateForXmas;
 
@@ -127,6 +128,8 @@ public class ClientConfig extends BaseConfig
             "  REVOLUTIONS_PER_SECOND - Shows rotational speed as a measure of revolutions per second",
             "  REVOLUTIONS_PER_MINUTE - Shows rotational speed as a measure of revolutions per minute"
         ).define("rotationDisplayStyle", RotationDisplayStyle.REVOLUTIONS_PER_MINUTE);
+
+        crateOverlayText = builder.comment("If true, adds ad additional text display to the crate overlay.").define("crateOverlayText", false);
 
         sendProspectResultsToActionbar = builder.comment("If prospect information should appear in the space above the hotbar (the actionbar). False will put them in the chat window.").define("sendProspectResultsToActionbar", true);
 

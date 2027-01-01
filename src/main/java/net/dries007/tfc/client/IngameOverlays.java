@@ -65,7 +65,7 @@ public enum IngameOverlays
         this.overlay = overlay;
     }
 
-    public static final ResourceLocation TEXTURE = Helpers.identifier("textures/gui/icons/overlay.png");
+    public static final ResourceLocation OVERLAY_TEXTURE = Helpers.identifier("textures/gui/icons/overlay.png");
     public static final ResourceLocation INK_TEXTURE = Helpers.identifier("textures/misc/ink_splatter.png");
     public static final ResourceLocation GLOW_INK_TEXTURE = Helpers.identifier("textures/misc/glow_ink_splatter.png");
     final static int HEALTH_TEXT_SHADOW_COLOR = new Color(104,0,0).getRGB();
@@ -172,8 +172,8 @@ public enum IngameOverlays
 
             stack.pushPose();
             stack.translate(x + 10, y + 4, 0);
-            graphics.blit(TEXTURE, 0, 0, 0, 19, 81, 5);
-            graphics.blit(TEXTURE, 0, 0, 0, 24, (int) (81 * percentFood), 5);
+            graphics.blit(OVERLAY_TEXTURE, 0, 0, 0, 19, 81, 5);
+            graphics.blit(OVERLAY_TEXTURE, 0, 0, 0, 24, (int) (81 * percentFood), 5);
             stack.popPose();
 
             gui.rightHeight += 6;
@@ -199,12 +199,12 @@ public enum IngameOverlays
 
             stack.pushPose();
             stack.translate(x + 10, y + 4, 0);
-            graphics.blit(TEXTURE, 0, 0, 90, 19, 81, 5);
-            graphics.blit(TEXTURE, 0, 0, 90, 24, (int) (81 * percentThirst), 5);
+            graphics.blit(OVERLAY_TEXTURE, 0, 0, 90, 19, 81, 5);
+            graphics.blit(OVERLAY_TEXTURE, 0, 0, 90, 24, (int) (81 * percentThirst), 5);
             if (overheat > 0)
             {
                 RenderSystem.setShaderColor(1f, 1f, 1f, overheat / PlayerInfo.MAX_TEMPERATURE_THIRST_DECAY);
-                graphics.blit(TEXTURE, 0, 0, 90, 29, 81, 5);
+                graphics.blit(OVERLAY_TEXTURE, 0, 0, 90, 29, 81, 5);
                 RenderSystem.setShaderColor(1f, 1f, 1f, 1f);
             }
             stack.popPose();
@@ -225,7 +225,7 @@ public enum IngameOverlays
                 stack.pushPose();
                 if (!Helpers.isItem(player.getItemInHand(InteractionHand.OFF_HAND), TFCTags.Items.TOOLS_HAMMER))
                 {
-                    graphics.blit(TEXTURE, graphics.guiWidth() / 2 + 100, graphics.guiHeight() - 21, 60, 58, 20, 20);
+                    graphics.blit(OVERLAY_TEXTURE, graphics.guiWidth() / 2 + 100, graphics.guiHeight() - 21, 60, 58, 20, 20);
                 }
                 else
                 {
@@ -266,10 +266,10 @@ public enum IngameOverlays
                 final int y = graphics.guiHeight() - barHeight;
                 final int texturePos = 36 + barHeight;
                 final int amount = Mth.ceil(Mth.clampedMap(hook.pullExhaustion, 0, 100, 0, barHeight + 1));
-                graphics.blit(TEXTURE, x, y, uOffset, 36, 5, barHeight);
+                graphics.blit(OVERLAY_TEXTURE, x, y, uOffset, 36, 5, barHeight);
                 if (amount > 0)
                 {
-                    graphics.blit(TEXTURE, x, graphics.guiHeight() - amount, uOffset + 5, texturePos - amount, 5, amount);
+                    graphics.blit(OVERLAY_TEXTURE, x, graphics.guiHeight() - amount, uOffset + 5, texturePos - amount, 5, amount);
                 }
             }
             else
@@ -277,10 +277,10 @@ public enum IngameOverlays
                 final int x = graphics.guiWidth() / 2 - 91;
                 final int y = graphics.guiHeight() - 29;
                 final int amount = Mth.ceil(Mth.clampedMap(hook.pullExhaustion, 0, 100, 0, 183));
-                graphics.blit(TEXTURE, x, y, 0, 111, 182, 5);
+                graphics.blit(OVERLAY_TEXTURE, x, y, 0, 111, 182, 5);
                 if (amount > 0)
                 {
-                    graphics.blit(TEXTURE, x, y, 0, 116, amount, 5);
+                    graphics.blit(OVERLAY_TEXTURE, x, y, 0, 116, amount, 5);
                 }
             }
 
@@ -319,10 +319,10 @@ public enum IngameOverlays
             final int y = graphics.guiHeight() - barHeight;
             final int texturePos = 36 + barHeight;
             final int charge = (int) (localPlayer.getJumpRidingScale() * (float) (barHeight + 1));
-            graphics.blit(TEXTURE, x, y, uOffset, 36, 5, barHeight);
+            graphics.blit(OVERLAY_TEXTURE, x, y, uOffset, 36, 5, barHeight);
             if (charge > 0)
             {
-                graphics.blit(TEXTURE, x, graphics.guiHeight() - charge, uOffset + 5, texturePos - charge, 5, charge);
+                graphics.blit(OVERLAY_TEXTURE, x, graphics.guiHeight() - charge, uOffset + 5, texturePos - charge, 5, charge);
             }
 
             RenderSystem.enableBlend();
@@ -360,7 +360,7 @@ public enum IngameOverlays
 
         stack.pushPose();
         stack.translate(centerX - 91, y, 0);
-        graphics.blit(TEXTURE, 0, 0, 0, 0, 81, 9);
+        graphics.blit(OVERLAY_TEXTURE, 0, 0, 0, 0, 81, 9);
 
         float absorption = entity.getAbsorptionAmount();
         absorption = Float.isNaN(absorption) ? 0 : absorption;
@@ -368,13 +368,13 @@ public enum IngameOverlays
         float currentHealth = percentHealth * maxHealth;
         percentHealth = Mth.clamp(percentHealth, 0, 1);
 
-        graphics.blit(TEXTURE, 0, 0, 0, 9, (int) (81 * percentHealth), 9);
+        graphics.blit(OVERLAY_TEXTURE, 0, 0, 0, 9, (int) (81 * percentHealth), 9);
 
         boolean isHurt = entity.getHealth() > 0.0F && entity.getHealth() < entity.getMaxHealth();
         boolean playerHasSaturation = entity instanceof Player player && player.getFoodData().getSaturationLevel() > 0;
         if ((playerHasSaturation && isHurt) || entity.hurtTime > 0 || entity.hasEffect(MobEffects.REGENERATION))
         {
-            graphics.blit(TEXTURE, 0, 0, 0, 29, 81, 9);
+            graphics.blit(OVERLAY_TEXTURE, 0, 0, 0, 29, 81, 9);
         }
 
         float surplusPercent = Mth.clamp(percentHealth + (absorption / 20f) - 1, 0, 1);
@@ -382,7 +382,7 @@ public enum IngameOverlays
         {
             // fill up the yellow bar until you get a second full bar, then just fill it up
             float percent = Math.min(surplusPercent, 1);
-            graphics.blit(TEXTURE, 0, 0, 90, 9, (int) (81 * percent), 9);
+            graphics.blit(OVERLAY_TEXTURE, 0, 0, 90, 9, (int) (81 * percent), 9);
         }
         stack.popPose();
 
@@ -449,10 +449,10 @@ public enum IngameOverlays
                     }
                     else
                     {
-                        graphics.blit(IngameOverlays.TEXTURE, -8, 0, u, 40, 16, 16);
+                        graphics.blit(IngameOverlays.OVERLAY_TEXTURE, -8, 0, u, 40, 16, 16);
 
                         stack.translate(0F, 0F, 0.001F);
-                        graphics.blit(IngameOverlays.TEXTURE, -6, 14 - (int) (12 * familiarity), familiarity == 1.0F ? 114 : 94, 74 - (int) (12 * familiarity), 12, (int) (12 * familiarity));
+                        graphics.blit(IngameOverlays.OVERLAY_TEXTURE, -6, 14 - (int) (12 * familiarity), familiarity == 1.0F ? 114 : 94, 74 - (int) (12 * familiarity), 12, (int) (12 * familiarity));
                     }
                     if (animal instanceof MammalProperties mammal && mammal.getPregnantTime() > 0 && mammal.isFertilized())
                     {
