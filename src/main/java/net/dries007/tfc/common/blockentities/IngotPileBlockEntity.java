@@ -18,10 +18,13 @@ import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
 
 import net.dries007.tfc.util.MetalItem;
+
+import static net.dries007.tfc.common.blocks.devices.LogPileBlock.*;
 
 
 // TODO: Log and ingot piles should share a unified "pile" block entity, since at this point the only differences are the model, and the stacking behavior
