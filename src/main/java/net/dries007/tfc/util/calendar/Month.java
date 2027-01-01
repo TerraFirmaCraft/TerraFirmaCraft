@@ -85,6 +85,7 @@ public enum Month implements StringRepresentable
         return switch (style)
         {
             case LONG_MONTH -> Helpers.getEnumTranslationKey(this);
+            case SHORT_MONTH -> Helpers.getEnumTranslationKey(this, "short_month");
             case SEASON -> Helpers.getEnumTranslationKey(this, "season");
         };
     }
@@ -102,6 +103,6 @@ public enum Month implements StringRepresentable
 
     public enum Style
     {
-        LONG_MONTH, SEASON
+        LONG_MONTH, SEASON, SHORT_MONTH
     }
 }

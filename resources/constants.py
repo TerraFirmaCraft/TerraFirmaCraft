@@ -1214,6 +1214,16 @@ DEFAULT_LANG = {
     'subtitles.generic.tfc.rock_slide_short': 'Rock crumbles',
     'subtitles.generic.tfc.rock_smash': 'Rock smashes',
 
+    # Calendar Basics
+    'tfc.calendar.hour': 'hour',
+    'tfc.calendar.hour_plural': 'hours',
+    'tfc.calendar.day': 'day',
+    'tfc.calendar.day_plural': 'days',
+    'tfc.calendar.month': 'month',
+    'tfc.calendar.month_plural': 'months',
+    'tfc.calendar.year': 'year',
+    'tfc.calendar.year_plural': 'years',
+
     # Creative Tabs
     'tfc.creative_mode_tab.00_tfc_building_blocks': 'TFC Building Blocks',
     'tfc.creative_mode_tab.01_tfc_colored_blocks': 'TFC Colored Blocks & Items',
@@ -1271,6 +1281,7 @@ DEFAULT_LANG = {
     "tfc.tooltip.calendar_second_last_day_in_month": "%s day left in %s",
     "tfc.tooltip.calendar_last_day_in_month": "Last day of %s!",
     'tfc.tooltip.calendar_hour_minute_month_day_year': '%s %s %d, %04d',
+    'tfc.tooltip.calendar_month_day_year': '%s %d, %04d',
     'tfc.tooltip.calendar_month': 'Month : %s',
     'tfc.tooltip.calendar_season': 'Season : %s',
     'tfc.tooltip.calendar_day': 'Day : %s',
@@ -1288,9 +1299,9 @@ DEFAULT_LANG = {
     "tfc.tooltip.climate_peak_rainfall_july": "%smm in July",
     "tfc.tooltip.climate_peak_rainfall_january": "%smm in January",
     'tfc.tooltip.climate_current_temp': 'Current Temp: %s',
-    'tfc.tooltip.food_expiry_date': 'Expires on: %s',
-    'tfc.tooltip.food_expiry_left': 'Expires in: %s',
-    'tfc.tooltip.food_expiry_date_and_left': 'Expires on: %s (in %s)',
+    'tfc.tooltip.food_expiry_date': 'Expires on %s',
+    'tfc.tooltip.food_expiry_left': 'Expires in %s',
+    'tfc.tooltip.food_expiry_date_and_left': 'Expires in %s (on %s)',
     'tfc.tooltip.food_infinite_expiry': 'Never expires',
     'tfc.tooltip.food_rotten': 'Rotten!',
     'tfc.tooltip.food_rotten_special': 'Ewwww, are you really thinking of eating that? It looks disgusting',
@@ -1330,9 +1341,10 @@ DEFAULT_LANG = {
     'tfc.tooltip.food_trait.canned': 'Canned',
     'tfc.tooltip.fuel_burns_at': '§7Burns at §f%s§7 for §f%s',
     'tfc.tooltip.time_delta_hours_minutes': '%s:%s',
-    'tfc.tooltip.time_delta_days': '%s day(s)',
-    'tfc.tooltip.time_delta_months_days': '%s month(s) and %s day(s)',
-    'tfc.tooltip.time_delta_years_months_days': '%s year(s), %s month(s) and %s day(s)',
+    'tfc.tooltip.time_delta_days': '%s %s', # by position: 1 time in days, 2 day/days
+    'tfc.tooltip.time_delta_years_days': '%s %s, %s %s', # by position: 1 time in years, 2 year/years, 3 time in days, 4 day/days
+    'tfc.tooltip.time_delta_months_days': '%s %s, %s %s', # by position: 1 time in months, 2 month/months, 3 time in days, 4 day/days
+    'tfc.tooltip.time_delta_years_months_days': '%s %s, %s %s, %s %s', # by position: 1 time in years, 2 years/months, 3 time in months, 4 month/months, 5 time in days, 6 day/days
     'tfc.tooltip.temperature_celsius': '%s\u00b0C',
     'tfc.tooltip.temperature_fahrenheit': '%s\u00b0F',
     'tfc.tooltip.temperature_rankine': '%s\u00b0R',
@@ -1786,6 +1798,8 @@ DEFAULT_LANG = {
     'tfc.enum.koppenclimateclassification.dfd': 'Cold Subarctic',
     'tfc.enum.koppenclimateclassification.et': 'Tundra',
     'tfc.enum.koppenclimateclassification.ef': 'Polar',
+
+    # season enum
     'tfc.enum.season.january': 'Winter',
     'tfc.enum.season.february': 'Late Winter',
     'tfc.enum.season.march': 'Early Spring',
@@ -1798,6 +1812,21 @@ DEFAULT_LANG = {
     'tfc.enum.season.october': 'Autumn',
     'tfc.enum.season.november': 'Late Autumn',
     'tfc.enum.season.december': 'Early Winter',
+
+    # short month enum
+    'tfc.enum.short_month.january': 'Jan',
+    'tfc.enum.short_month.february': 'Feb',
+    'tfc.enum.short_month.march': 'Mar',
+    'tfc.enum.short_month.april': 'Apr',
+    'tfc.enum.short_month.may': 'May',
+    'tfc.enum.short_month.june': 'Jun',
+    'tfc.enum.short_month.july': 'Jul',
+    'tfc.enum.short_month.august': 'Aug',
+    'tfc.enum.short_month.september': 'Sep',
+    'tfc.enum.short_month.october': 'Oct',
+    'tfc.enum.short_month.november': 'Nov',
+    'tfc.enum.short_month.december': 'Dec',
+
     'tfc.enum.gender.male': 'Male',
     'tfc.enum.gender.female': 'Female',
     'tfc.enum.horse_variant.white': 'White Variant',
