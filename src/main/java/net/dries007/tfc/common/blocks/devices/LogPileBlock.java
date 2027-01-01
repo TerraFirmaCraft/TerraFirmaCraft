@@ -153,9 +153,9 @@ public class LogPileBlock extends DeviceBlock implements IForgeBlockExtension, E
                 {
                     if (logPile.logCount() == 1)
                     {
-                        ItemStack logStack = logPile.getInventory().extractItem(0, 1, false);
-                        Direction hitDir = hitResult.getDirection();
-                        Direction facing = hitDir.getAxis() == Direction.Axis.Y ? player.getDirection().getOpposite() : hitDir;
+                        final ItemStack logStack = logPile.getInventory().extractItem(0, 1, false);
+                        final Direction hitDir = hitResult.getDirection();
+                        final Direction facing = hitDir.getAxis() == Direction.Axis.Y ? player.getDirection().getOpposite() : hitDir;
                         final BlockState newState = Helpers.copyProperties(TFCBlocks.FIREPIT_STARTER.get().defaultBlockState(), state).setValue(TFCBlockStateProperties.COUNT_1_6, 1).setValue(FirepitStarterBlock.FACING, facing);
                         level.setBlock(pos, newState, 3);
                         final BlockEntity newEntity = level.getBlockEntity(pos);
@@ -248,7 +248,7 @@ public class LogPileBlock extends DeviceBlock implements IForgeBlockExtension, E
         }
         if (level.getBlockState(abovePos).getBlock() instanceof LogPileBlock && logPile.logCount() == LogPileBlockEntity.SLOTS && level.getBlockEntity(abovePos) instanceof LogPileBlockEntity pileAbove)
         {
-            BlockState stateAbove = level.getBlockState(abovePos);
+            final BlockState stateAbove = level.getBlockState(abovePos);
             LogPileBlock.insertAndPushUp(stack, stateAbove, level, abovePos, pileAbove, all);
         }
     }

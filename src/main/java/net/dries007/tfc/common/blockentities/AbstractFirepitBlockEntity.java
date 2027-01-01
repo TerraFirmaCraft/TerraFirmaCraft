@@ -138,7 +138,7 @@ public abstract class AbstractFirepitBlockEntity<C extends IItemHandlerModifiabl
         }
 
         // Don't really feel the need to extract this
-        if (firepit.getBlockState().is(TFCBlocks.STOVE.get()) || firepit.getBlockState().is(TFCBlocks.STOVE_POT.get()))
+        if (Helpers.isBlock(firepit.getBlockState(), TFCBlocks.STOVE.get()) || Helpers.isBlock(firepit.getBlockState(), TFCBlocks.STOVE_POT.get()))
         {
             Direction direction = firepit.getBlockState().getValue(BlockStateProperties.HORIZONTAL_FACING);
             switch (direction)
@@ -170,7 +170,7 @@ public abstract class AbstractFirepitBlockEntity<C extends IItemHandlerModifiabl
             final double z = position.z();
             for (int i = 0; i < 1 + random.nextInt(3); i++)
             {
-                if (firepit.getBlockState().is(TFCBlocks.STOVE.get()) || firepit.getBlockState().is(TFCBlocks.STOVE_POT.get()))
+                if (Helpers.isBlock(firepit.getBlockState(), TFCBlocks.STOVE.get()) || Helpers.isBlock(firepit.getBlockState(), TFCBlocks.STOVE_POT.get()))
                 {
                     // the stove flue removes the randomness
                     level.addAlwaysVisibleParticle(TFCParticles.SMOKES.get(smoke).get(), x, y, z, 0, 0.07D, 0);

@@ -30,6 +30,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
 
+import net.dries007.tfc.common.TFCTags;
 import net.dries007.tfc.common.blockentities.AbstractFirepitBlockEntity;
 import net.dries007.tfc.common.blockentities.FirepitBlockEntity;
 import net.dries007.tfc.common.blockentities.InventoryBlockEntity;
@@ -113,7 +114,7 @@ public class StoveBlock extends FirepitBlock
                 return ItemInteractionResult.sidedSuccess(level.isClientSide);
             }
             // add a flue
-            else if (stack.is(TFCItems.METAL_ITEMS.get(Metal.CAST_IRON).get(Metal.ItemType.SHEET).get()))
+            else if (Helpers.isItem(stack, TFCTags.Items.STOVE_FLUES))
             {
                 level.setBlock(pos, state.setValue(TFCBlockStateProperties.HAS_FLUE, true), 3);
                 if (!player.isCreative())
@@ -124,16 +125,6 @@ public class StoveBlock extends FirepitBlock
 
         // everything else should be the same
         return super.useItemOn(stack, state, level, pos, player, hand, hitResult);
-    }
-
-    @Override
-    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean isMoving)
-    {
-        if (state.getValue(HAS_FLUE) && !newState.is(TFCBlocks.STOVE.get()) && !newState.is(TFCBlocks.STOVE_POT.get()))
-        {
-            Helpers.spawnItem(level, pos, TFCItems.METAL_ITEMS.get(Metal.CAST_IRON).get(Metal.ItemType.SHEET).get().getDefaultInstance());
-        }
-        super.onRemove(state, level, pos, newState, isMoving);
     }
 
     @Override

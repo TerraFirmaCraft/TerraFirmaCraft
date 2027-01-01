@@ -32,6 +32,7 @@ import org.jetbrains.annotations.Nullable;
 
 import net.dries007.tfc.client.TFCSounds;
 import net.dries007.tfc.common.TFCDamageTypes;
+import net.dries007.tfc.common.TFCTags;
 import net.dries007.tfc.common.blockentities.AbstractFirepitBlockEntity;
 import net.dries007.tfc.common.blockentities.PotBlockEntity;
 import net.dries007.tfc.common.blockentities.TFCBlockEntities;
@@ -96,7 +97,7 @@ public class StovePotBlock extends PotBlock
                 return ItemInteractionResult.sidedSuccess(level.isClientSide);
             }
             // add a flue
-            else if (stack.is(TFCItems.METAL_ITEMS.get(Metal.CAST_IRON).get(Metal.ItemType.SHEET).get()))
+            else if (Helpers.isItem(stack, TFCTags.Items.STOVE_FLUES))
             {
                 level.setBlock(pos, state.setValue(TFCBlockStateProperties.HAS_FLUE, true), 3);
                 if (!player.isCreative())
@@ -107,16 +108,6 @@ public class StovePotBlock extends PotBlock
 
 
         return super.useItemOn(stack, state, level, pos, player, hand, hitResult);
-    }
-
-    @Override
-    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean isMoving)
-    {
-        if (state.getValue(HAS_FLUE) && !newState.is(TFCBlocks.STOVE.get()) && !newState.is(TFCBlocks.STOVE_POT.get()))
-        {
-            Helpers.spawnItem(level, pos, TFCItems.METAL_ITEMS.get(Metal.CAST_IRON).get(Metal.ItemType.SHEET).get().getDefaultInstance());
-        }
-        super.onRemove(state, level, pos, newState, isMoving);
     }
 
     @Override

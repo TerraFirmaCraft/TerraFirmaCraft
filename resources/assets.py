@@ -427,7 +427,7 @@ def generate(rm: ResourceManager):
         {'name': 'tfc:torch', 'conditions': [{'condition': 'minecraft:inverted', 'term': {'condition': 'tfc:is_burnt_out'}}]},
     )).with_lang(lang('Torch'))
     rm.blockstate('dead_torch', 'tfc:block/dead_torch').with_block_loot({'name': 'minecraft:stick', 'conditions': [loot_tables.random_chance(0.5)]}).with_lang(lang('Burnt Out Torch'))
-    
+
     for wattle in ('woven_wattle', 'unstained_wattle'):
         rm.block_model('tfc:wattle/%s' % wattle, {
             'all': 'tfc:block/wattle/%s' % wattle if wattle != 'wattle' else 'tfc:block/empty',
@@ -595,7 +595,7 @@ def generate(rm: ResourceManager):
     # Uses a custom block model
     rots = {'north': 270, 'east': 0, 'south': 90, 'west': 180}
     rm.blockstate_multipart(
-        'tfc:crucible', 
+        'tfc:crucible',
         {'model': 'tfc:block/crucible'},
         *[
             (({rot_name: True}, {'model': 'tfc:block/crucible_connection', 'y': rot_val}))
@@ -607,22 +607,22 @@ def generate(rm: ResourceManager):
     })
 
     rm.blockstate_multipart(
-        'channel', 
-        ({'model': 'tfc:block/channel_base'}), 
+        'channel',
+        ({'model': 'tfc:block/channel_base'}),
         (({'down': False}, {'model': 'tfc:block/channel_bottom'})),
         *[
             ({rot_name: True}, {'model': 'tfc:block/channel_connection', 'y': rot_val})
-            for rot_name, rot_val in rots.items() 
+            for rot_name, rot_val in rots.items()
         ],
         *[
             ({rot_name: False}, {'model': 'tfc:block/channel_stop', 'y': rot_val})
-            for rot_name, rot_val in rots.items() 
+            for rot_name, rot_val in rots.items()
         ]
     ).with_lang(lang('casting channel')).with_block_loot('tfc:channel')
 
     # Mold
     rm.blockstate_multipart(
-        'mold_table', 
+        'mold_table',
         ({'model': 'tfc:block/mold_table_base'}),
         *[
             ({rot_name: False}, {'model': 'tfc:block/mold_table_stop', 'y': rot_val})
@@ -678,7 +678,7 @@ def generate(rm: ResourceManager):
         ({'count': 5, 'axis': 'z'}, {'model': 'tfc:block/firepit_starter_sticks_2'}),
         ({'count': 6, 'axis': 'x'}, {'model': 'tfc:block/firepit_starter_sticks_3', 'y': 90}),
         ({'count': 6, 'axis': 'z'}, {'model': 'tfc:block/firepit_starter_sticks_3'}),
-        ).with_lang(lang('Firepit Starter')).with_block_loot('minecraft:air')
+        ).with_lang(lang('Campfire Starter')).with_block_loot('minecraft:air')
 
     rm.blockstate('firepit', variants={
         'lit=true,facing=north': {'model': 'tfc:block/firepit_lit'},
@@ -689,7 +689,7 @@ def generate(rm: ResourceManager):
         'lit=false,facing=west': {'model': 'tfc:block/firepit_unlit', 'y': 270},
         'lit=false,facing=south': {'model': 'tfc:block/firepit_unlit', 'y': 180},
         'lit=false,facing=east': {'model': 'tfc:block/firepit_unlit', 'y': 90},
-    }).with_lang(lang('Firepit')).with_block_loot('tfc:powder/wood_ash')
+    }).with_lang(lang('Campfire')).with_block_loot('tfc:powder/wood_ash')
     rm.item_model('firepit', 'tfc:item/firepit')
 
     rm.blockstate_multipart('stove',
@@ -705,8 +705,12 @@ def generate(rm: ResourceManager):
         ({'lit': False, 'facing': 'south'}, {'model': 'tfc:block/stove_unlit', 'y': 90}),
         ({'lit': False, 'facing': 'east'}, {'model': 'tfc:block/stove_unlit'}),
         ({'lit': False, 'facing': 'west'}, {'model': 'tfc:block/stove_unlit', 'y': 180}),
-        ).with_lang(lang('Stove')).with_block_loot('tfc:stove')
+        ).with_lang(lang('Stove'))
     rm.item_model('stove', 'tfc:item/stove')
+    rm.block_loot('stove',
+        {'name': 'tfc:stove'},
+        {'name': 'tfc:metal/sheet/cast_iron', 'conditions': [loot_tables.block_state_property('tfc:stove[has_flue=true]')]},
+        )
 
     for stage in ('cold', 'dried', 'fresh', 'white', 'red'):
         for i in range(1, 5):
@@ -761,8 +765,15 @@ def generate(rm: ResourceManager):
         ({'lit': False, 'facing': 'south'}, {'model': 'tfc:block/stove_unlit', 'y': 90}),
         ({'lit': False, 'facing': 'east'}, {'model': 'tfc:block/stove_unlit'}),
         ({'lit': False, 'facing': 'west'}, {'model': 'tfc:block/stove_unlit', 'y': 180}),
-        ).with_lang(lang('Pot')).with_block_loot('tfc:stove', 'tfc:ceramic/pot')
+        ).with_lang(lang('Stove Pot'))
     rm.item_model('stove_pot', 'tfc:item/stove_pot')
+    rm.block_loot('stove_pot',
+        {'name': 'tfc:ceramic_pot'},
+        {'name': 'tfc:stove'},
+        {'name': 'tfc:metal/sheet/cast_iron', 'conditions': [loot_tables.block_state_property('tfc:stove_pot[has_flue=true]')]},
+        )
+
+
     # easier to just use a loop since 0 - 15 power needs to be mapped to 0 - 10 models
     thermometer_states = {}
     for p in range (0, 16):
@@ -2112,7 +2123,7 @@ def generate(rm: ResourceManager):
                     'leaves': 'tfc:block/wood/leaves/dense_leaves/%s' % wood,
                     'overlay': 'tfc:block/wood/leaves/blooming/%s_%s' % (wood, i)
                 }, parent='tfc:block/side_blooming_leaves')
-        
+
         block.with_item_model()
 
         block.with_block_loot(
