@@ -13,20 +13,26 @@
       "multiblock": {
         "pattern": [
           [
+            "123",
             "   ",
-            " C ",
-            "   "
+            "456"
           ],
           [
             "XXX",
             "X0X",
-            "XXX"
+            "XXW"
           ]
         ],
         "mapping": {
           "0": "tfc:clay_grass/aridisol",
           "X": "tfc:clay_grass/aridisol",
-          "C": "#tfc:clay_indicators"
+          "W": "minecraft:water",
+          "1": "tfc:plant/athyrium_fern",
+          "2": "tfc:plant/canna",
+          "3": "tfc:plant/goldenrod",
+          "4": "tfc:plant/pampas_grass",
+          "5": "tfc:plant/perovskia",
+          "6": "tfc:plant/water_canna"
         }
       },
       "name": "黏土指示植物",
