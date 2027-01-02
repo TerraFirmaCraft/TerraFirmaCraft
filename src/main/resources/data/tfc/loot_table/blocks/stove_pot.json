@@ -8,7 +8,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "tfc:ceramic_pot"
+          "name": "tfc:ceramic/pot"
         }
       ],
       "conditions": [

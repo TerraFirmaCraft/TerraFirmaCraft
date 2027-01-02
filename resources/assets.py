@@ -765,10 +765,10 @@ def generate(rm: ResourceManager):
         ({'lit': False, 'facing': 'south'}, {'model': 'tfc:block/stove_unlit', 'y': 90}),
         ({'lit': False, 'facing': 'east'}, {'model': 'tfc:block/stove_unlit'}),
         ({'lit': False, 'facing': 'west'}, {'model': 'tfc:block/stove_unlit', 'y': 180}),
-        ).with_lang(lang('Stove Pot'))
+        ).with_lang(lang('Stove Pot')).with_block_loot('tfc:stove')
     rm.item_model('stove_pot', 'tfc:item/stove_pot')
     rm.block_loot('stove_pot',
-        {'name': 'tfc:ceramic_pot'},
+        {'name': 'tfc:ceramic/pot'},
         {'name': 'tfc:stove'},
         {'name': 'tfc:metal/sheet/cast_iron', 'conditions': [loot_tables.block_state_property('tfc:stove_pot[has_flue=true]')]},
         )
