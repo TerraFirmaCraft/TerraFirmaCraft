@@ -427,7 +427,7 @@ def generate(rm: ResourceManager):
         {'name': 'tfc:torch', 'conditions': [{'condition': 'minecraft:inverted', 'term': {'condition': 'tfc:is_burnt_out'}}]},
     )).with_lang(lang('Torch'))
     rm.blockstate('dead_torch', 'tfc:block/dead_torch').with_block_loot({'name': 'minecraft:stick', 'conditions': [loot_tables.random_chance(0.5)]}).with_lang(lang('Burnt Out Torch'))
-    
+
     for wattle in ('woven_wattle', 'unstained_wattle'):
         rm.block_model('tfc:wattle/%s' % wattle, {
             'all': 'tfc:block/wattle/%s' % wattle if wattle != 'wattle' else 'tfc:block/empty',
@@ -595,7 +595,7 @@ def generate(rm: ResourceManager):
     # Uses a custom block model
     rots = {'north': 270, 'east': 0, 'south': 90, 'west': 180}
     rm.blockstate_multipart(
-        'tfc:crucible', 
+        'tfc:crucible',
         {'model': 'tfc:block/crucible'},
         *[
             (({rot_name: True}, {'model': 'tfc:block/crucible_connection', 'y': rot_val}))
@@ -607,22 +607,22 @@ def generate(rm: ResourceManager):
     })
 
     rm.blockstate_multipart(
-        'channel', 
-        ({'model': 'tfc:block/channel_base'}), 
+        'channel',
+        ({'model': 'tfc:block/channel_base'}),
         (({'down': False}, {'model': 'tfc:block/channel_bottom'})),
         *[
             ({rot_name: True}, {'model': 'tfc:block/channel_connection', 'y': rot_val})
-            for rot_name, rot_val in rots.items() 
+            for rot_name, rot_val in rots.items()
         ],
         *[
             ({rot_name: False}, {'model': 'tfc:block/channel_stop', 'y': rot_val})
-            for rot_name, rot_val in rots.items() 
+            for rot_name, rot_val in rots.items()
         ]
     ).with_lang(lang('casting channel')).with_block_loot('tfc:channel')
 
     # Mold
     rm.blockstate_multipart(
-        'mold_table', 
+        'mold_table',
         ({'model': 'tfc:block/mold_table_base'}),
         *[
             ({rot_name: False}, {'model': 'tfc:block/mold_table_stop', 'y': rot_val})
@@ -645,51 +645,114 @@ def generate(rm: ResourceManager):
         block.with_lang(lang('%s bell', bell)).with_block_loot('tfc:%s' % bell_name)
         rm.item_model('tfc:%s' % bell_name, 'tfc:item/%s' % bell_name)
 
+    rm.blockstate_multipart('firepit_starter',
+        ({'axis': 'x'}, {'model': 'tfc:block/log_pile/log_pile_1', 'y': 90}),
+        ({'axis': 'z'}, {'model': 'tfc:block/log_pile/log_pile_1'}),
+        ({'count': 1, 'facing': 'north'}, {'model': 'tfc:block/firepit_starter_stones_1'}),
+        ({'count': 1, 'facing': 'west'}, {'model': 'tfc:block/firepit_starter_stones_1', 'y': 270}),
+        ({'count': 1, 'facing': 'south'}, {'model': 'tfc:block/firepit_starter_stones_1', 'y': 180}),
+        ({'count': 1, 'facing': 'east'}, {'model': 'tfc:block/firepit_starter_stones_1', 'y': 90}),
+        ({'count': 2, 'facing': 'north'}, {'model': 'tfc:block/firepit_starter_stones_2'}),
+        ({'count': 2, 'facing': 'west'}, {'model': 'tfc:block/firepit_starter_stones_2', 'y': 270}),
+        ({'count': 2, 'facing': 'south'}, {'model': 'tfc:block/firepit_starter_stones_2', 'y': 180}),
+        ({'count': 2, 'facing': 'east'}, {'model': 'tfc:block/firepit_starter_stones_2', 'y': 90}),
+        ({'count': 3, 'facing': 'north'}, {'model': 'tfc:block/firepit_starter_stones_3'}),
+        ({'count': 3, 'facing': 'west'}, {'model': 'tfc:block/firepit_starter_stones_3', 'y': 270}),
+        ({'count': 3, 'facing': 'south'}, {'model': 'tfc:block/firepit_starter_stones_3', 'y': 180}),
+        ({'count': 3, 'facing': 'east'}, {'model': 'tfc:block/firepit_starter_stones_3', 'y': 90}),
+        ({'count': 4, 'facing': 'north'}, {'model': 'tfc:block/firepit_starter_stones_3'}),
+        ({'count': 4, 'facing': 'west'}, {'model': 'tfc:block/firepit_starter_stones_3', 'y': 270}),
+        ({'count': 4, 'facing': 'south'}, {'model': 'tfc:block/firepit_starter_stones_3', 'y': 180}),
+        ({'count': 4, 'facing': 'east'}, {'model': 'tfc:block/firepit_starter_stones_3', 'y': 90}),
+        ({'count': 5, 'facing': 'north'}, {'model': 'tfc:block/firepit_starter_stones_3'}),
+        ({'count': 5, 'facing': 'west'}, {'model': 'tfc:block/firepit_starter_stones_3', 'y': 270}),
+        ({'count': 5, 'facing': 'south'}, {'model': 'tfc:block/firepit_starter_stones_3', 'y': 180}),
+        ({'count': 5, 'facing': 'east'}, {'model': 'tfc:block/firepit_starter_stones_3', 'y': 90}),
+        ({'count': 6, 'facing': 'north'}, {'model': 'tfc:block/firepit_starter_stones_3'}),
+        ({'count': 6, 'facing': 'west'}, {'model': 'tfc:block/firepit_starter_stones_3', 'y': 270}),
+        ({'count': 6, 'facing': 'south'}, {'model': 'tfc:block/firepit_starter_stones_3', 'y': 180}),
+        ({'count': 6, 'facing': 'east'}, {'model': 'tfc:block/firepit_starter_stones_3', 'y': 90}),
+        ({'count': 4, 'axis': 'x'}, {'model': 'tfc:block/firepit_starter_sticks_1', 'y': 90}),
+        ({'count': 4, 'axis': 'z'}, {'model': 'tfc:block/firepit_starter_sticks_1'}),
+        ({'count': 5, 'axis': 'x'}, {'model': 'tfc:block/firepit_starter_sticks_2', 'y': 90}),
+        ({'count': 5, 'axis': 'z'}, {'model': 'tfc:block/firepit_starter_sticks_2'}),
+        ({'count': 6, 'axis': 'x'}, {'model': 'tfc:block/firepit_starter_sticks_3', 'y': 90}),
+        ({'count': 6, 'axis': 'z'}, {'model': 'tfc:block/firepit_starter_sticks_3'}),
+        ).with_lang(lang('Campfire Starter')).with_block_loot('minecraft:air')
+
     rm.blockstate('firepit', variants={
-        'lit=true,axis=x': {'model': 'tfc:block/firepit_lit'},
-        'lit=true,axis=z': {'model': 'tfc:block/firepit_lit', 'y': 90},
-        'lit=false,axis=x': {'model': 'tfc:block/firepit_unlit'},
-        'lit=false,axis=z': {'model': 'tfc:block/firepit_unlit', 'y': 90}
-    }).with_lang(lang('Firepit')).with_block_loot('tfc:powder/wood_ash')
+        'lit=true,facing=north': {'model': 'tfc:block/firepit_lit'},
+        'lit=true,facing=west': {'model': 'tfc:block/firepit_lit', 'y': 270},
+        'lit=true,facing=south': {'model': 'tfc:block/firepit_lit', 'y': 180},
+        'lit=true,facing=east': {'model': 'tfc:block/firepit_lit', 'y': 90},
+        'lit=false,facing=north': {'model': 'tfc:block/firepit_unlit'},
+        'lit=false,facing=west': {'model': 'tfc:block/firepit_unlit', 'y': 270},
+        'lit=false,facing=south': {'model': 'tfc:block/firepit_unlit', 'y': 180},
+        'lit=false,facing=east': {'model': 'tfc:block/firepit_unlit', 'y': 90},
+    }).with_lang(lang('Campfire')).with_block_loot('tfc:powder/wood_ash')
     rm.item_model('firepit', 'tfc:item/firepit')
 
-    rm.blockstate('stove', variants={
-        'lit=true,facing=north': {'model': 'tfc:block/stove_lit', 'y' : 270},
-        'lit=true,facing=south': {'model': 'tfc:block/stove_lit', 'y': 90},
-        'lit=true,facing=east': {'model': 'tfc:block/stove_lit'},
-        'lit=true,facing=west': {'model': 'tfc:block/stove_lit', 'y': 180},
-        'lit=false,facing=north': {'model': 'tfc:block/stove_unlit', 'y' : 270},
-        'lit=false,facing=south': {'model': 'tfc:block/stove_unlit', 'y': 90},
-        'lit=false,facing=east': {'model': 'tfc:block/stove_unlit'},
-        'lit=false,facing=west': {'model': 'tfc:block/stove_unlit', 'y': 180},
-    }).with_lang(lang('Stove')).with_block_loot('tfc:stove')
+    rm.blockstate_multipart('stove',
+        ({'has_flue': True, 'facing': 'north'}, {'model': 'tfc:block/flue', 'y' : 270}),
+        ({'has_flue': True, 'facing': 'south'}, {'model': 'tfc:block/flue', 'y': 90}),
+        ({'has_flue': True, 'facing': 'east'}, {'model': 'tfc:block/flue'}),
+        ({'has_flue': True, 'facing': 'west'}, {'model': 'tfc:block/flue', 'y': 180}),
+        ({'lit': True, 'facing': 'north'}, {'model': 'tfc:block/stove_lit', 'y' : 270}),
+        ({'lit': True, 'facing': 'south'}, {'model': 'tfc:block/stove_lit', 'y': 90}),
+        ({'lit': True, 'facing': 'east'}, {'model': 'tfc:block/stove_lit'}),
+        ({'lit': True, 'facing': 'west'}, {'model': 'tfc:block/stove_lit', 'y': 180}),
+        ({'lit': False, 'facing': 'north'}, {'model': 'tfc:block/stove_unlit', 'y' : 270}),
+        ({'lit': False, 'facing': 'south'}, {'model': 'tfc:block/stove_unlit', 'y': 90}),
+        ({'lit': False, 'facing': 'east'}, {'model': 'tfc:block/stove_unlit'}),
+        ({'lit': False, 'facing': 'west'}, {'model': 'tfc:block/stove_unlit', 'y': 180}),
+        ).with_lang(lang('Stove'))
     rm.item_model('stove', 'tfc:item/stove')
+    rm.block_loot('stove',
+        {'name': 'tfc:stove'},
+        {'name': 'tfc:metal/sheet/cast_iron', 'conditions': [loot_tables.block_state_property('tfc:stove[has_flue=true]')]},
+        )
 
     for stage in ('cold', 'dried', 'fresh', 'white', 'red'):
         for i in range(1, 5):
             rm.block_model('firepit_log_%s_%s' % (i, stage), {'all': 'tfc:block/devices/firepit/log_%s' % stage}, parent='tfc:block/firepit_log_%s' % i)
 
     rm.blockstate_multipart('grill',
-        ({'axis': 'x'}, {'model': 'tfc:block/firepit_grill'}),
-        ({'axis': 'z'}, {'model': 'tfc:block/firepit_grill', 'y': 90}),
-        ({'lit': True, 'axis': 'x'}, {'model': 'tfc:block/firepit_lit_low'}),
-        ({'lit': True, 'axis': 'z'}, {'model': 'tfc:block/firepit_lit_low', 'y': 90}),
-        ({'lit': False, 'axis': 'x'}, {'model': 'tfc:block/firepit_unlit'}),
-        ({'lit': False, 'axis': 'z'}, {'model': 'tfc:block/firepit_unlit', 'y': 90})
+        ({'facing': 'north'}, {'model': 'tfc:block/firepit_grill'}),
+        ({'facing': 'west'}, {'model': 'tfc:block/firepit_grill', 'y': 270}),
+        ({'facing': 'south'}, {'model': 'tfc:block/firepit_grill', 'y': 180}),
+        ({'facing': 'east'}, {'model': 'tfc:block/firepit_grill', 'y': 90}),
+        ({'lit': True, 'facing': 'north'}, {'model': 'tfc:block/firepit_lit_low'}),
+        ({'lit': True, 'facing': 'west'}, {'model': 'tfc:block/firepit_lit_low', 'y': 270}),
+        ({'lit': True, 'facing': 'south'}, {'model': 'tfc:block/firepit_lit_low', 'y': 180}),
+        ({'lit': True, 'facing': 'east'}, {'model': 'tfc:block/firepit_lit_low', 'y': 90}),
+        ({'lit': False, 'facing': 'north'}, {'model': 'tfc:block/firepit_unlit'}),
+        ({'lit': False, 'facing': 'west'}, {'model': 'tfc:block/firepit_unlit', 'y': 270}),
+        ({'lit': False, 'facing': 'south'}, {'model': 'tfc:block/firepit_unlit', 'y': 180}),
+        ({'lit': False, 'facing': 'east'}, {'model': 'tfc:block/firepit_unlit', 'y': 90}),
     ).with_lang(lang('Grill')).with_block_loot('tfc:powder/wood_ash', 'tfc:wrought_iron_grill')
     rm.item_model('grill', 'tfc:item/firepit_grill')
 
     rm.blockstate_multipart('pot',
-        ({'axis': 'x'}, {'model': 'tfc:block/firepit_pot'}),
-        ({'axis': 'z'}, {'model': 'tfc:block/firepit_pot', 'y': 90}),
-        ({'lit': True, 'axis': 'x'}, {'model': 'tfc:block/firepit_lit_low'}),
-        ({'lit': True, 'axis': 'z'}, {'model': 'tfc:block/firepit_lit_low', 'y': 90}),
-        ({'lit': False, 'axis': 'x'}, {'model': 'tfc:block/firepit_unlit'}),
-        ({'lit': False, 'axis': 'z'}, {'model': 'tfc:block/firepit_unlit', 'y': 90})
+        ({'facing': 'north'}, {'model': 'tfc:block/firepit_pot'}),
+        ({'facing': 'west'}, {'model': 'tfc:block/firepit_pot', 'y': 270}),
+        ({'facing': 'south'}, {'model': 'tfc:block/firepit_pot', 'y': 180}),
+        ({'facing': 'east'}, {'model': 'tfc:block/firepit_pot', 'y': 90}),
+        ({'lit': True, 'facing': 'north'}, {'model': 'tfc:block/firepit_lit_low'}),
+        ({'lit': True, 'facing': 'west'}, {'model': 'tfc:block/firepit_lit_low', 'y': 270}),
+        ({'lit': True, 'facing': 'south'}, {'model': 'tfc:block/firepit_lit_low', 'y': 180}),
+        ({'lit': True, 'facing': 'east'}, {'model': 'tfc:block/firepit_lit_low', 'y': 90}),
+        ({'lit': False, 'facing': 'north'}, {'model': 'tfc:block/firepit_unlit'}),
+        ({'lit': False, 'facing': 'west'}, {'model': 'tfc:block/firepit_unlit', 'y': 270}),
+        ({'lit': False, 'facing': 'south'}, {'model': 'tfc:block/firepit_unlit', 'y': 180}),
+        ({'lit': False, 'facing': 'east'}, {'model': 'tfc:block/firepit_unlit', 'y': 90}),
     ).with_lang(lang('Pot')).with_block_loot('tfc:powder/wood_ash', 'tfc:ceramic/pot')
     rm.item_model('pot', 'tfc:item/firepit_pot')
 
     rm.blockstate_multipart('stove_pot',
+        ({'has_flue': True, 'facing': 'north'}, {'model': 'tfc:block/flue', 'y' : 270}),
+        ({'has_flue': True, 'facing': 'south'}, {'model': 'tfc:block/flue', 'y': 90}),
+        ({'has_flue': True, 'facing': 'east'}, {'model': 'tfc:block/flue'}),
+        ({'has_flue': True, 'facing': 'west'}, {'model': 'tfc:block/flue', 'y': 180}),
         ({'facing': 'north'}, {'model': 'tfc:block/pot_stove', 'y' : 270}),
         ({'facing': 'south'}, {'model': 'tfc:block/pot_stove', 'y': 90}),
         ({'facing': 'east'}, {'model': 'tfc:block/pot_stove'}),
@@ -702,8 +765,15 @@ def generate(rm: ResourceManager):
         ({'lit': False, 'facing': 'south'}, {'model': 'tfc:block/stove_unlit', 'y': 90}),
         ({'lit': False, 'facing': 'east'}, {'model': 'tfc:block/stove_unlit'}),
         ({'lit': False, 'facing': 'west'}, {'model': 'tfc:block/stove_unlit', 'y': 180}),
-        ).with_lang(lang('Pot')).with_block_loot('tfc:stove', 'tfc:ceramic/pot')
+        ).with_lang(lang('Stove Pot')).with_block_loot('tfc:stove')
     rm.item_model('stove_pot', 'tfc:item/stove_pot')
+    rm.block_loot('stove_pot',
+        {'name': 'tfc:ceramic/pot'},
+        {'name': 'tfc:stove'},
+        {'name': 'tfc:metal/sheet/cast_iron', 'conditions': [loot_tables.block_state_property('tfc:stove_pot[has_flue=true]')]},
+        )
+
+
     # easier to just use a loop since 0 - 15 power needs to be mapped to 0 - 10 models
     thermometer_states = {}
     for p in range (0, 16):
@@ -2097,7 +2167,7 @@ def generate(rm: ResourceManager):
                     'leaves': 'tfc:block/wood/leaves/dense_leaves/%s' % wood,
                     'overlay': 'tfc:block/wood/leaves/blooming/%s_%s' % (wood, i)
                 }, parent='tfc:block/side_blooming_leaves')
-        
+
         block.with_item_model()
 
         block.with_block_loot(

@@ -22,7 +22,7 @@ public class EmiFirepitHandler implements StandardRecipeHandler<FirepitContainer
     public List<Slot> getInputSources(FirepitContainer handler)
     {
         List<Slot> slots = new ArrayList<>();
-        int offset = FirepitBlockEntity.SLOT_OUTPUT_2 + 1;
+        int offset = FirepitBlockEntity.SLOT_OUTPUT_1 + 1;
         for (int i = offset; i < 36 + offset; i++)
         {
             slots.add(handler.getSlot(i));

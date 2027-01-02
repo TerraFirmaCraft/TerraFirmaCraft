@@ -1,16 +1,17 @@
 {
+	"format_version": "26.3",
 	"credit": "Made with Blockbench",
 	"parent": "block/block",
 	"textures": {
-      "particle": "#all",
-      "all": "tfc:block/devices/firepit/coals"
-    },
+		"particle": "tfc:block/devices/firepit/coals",
+		"all": "tfc:block/devices/firepit/coals"
+	},
 	"elements": [
 		{
 			"name": "Log4",
-			"from": [4, 3, 10],
-			"to": [12, 6, 13],
-			"rotation": {"angle": -22.5, "axis": "y", "origin": [8, 8, 8]},
+			"from": [4, 3, 8.25],
+			"to": [12, 6, 11.25],
+			"rotation": {"angle": -22.5, "axis": "y", "origin": [8, 8, 6.25]},
 			"faces": {
 				"north": {"uv": [3, 12, 11, 15], "texture": "#all"},
 				"east": {"uv": [5, 12, 8, 15], "texture": "#all"},

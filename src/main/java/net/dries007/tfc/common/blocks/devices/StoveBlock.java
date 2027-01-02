@@ -20,31 +20,38 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
 
+import net.dries007.tfc.common.TFCTags;
 import net.dries007.tfc.common.blockentities.AbstractFirepitBlockEntity;
 import net.dries007.tfc.common.blockentities.FirepitBlockEntity;
+import net.dries007.tfc.common.blockentities.InventoryBlockEntity;
 import net.dries007.tfc.common.blocks.ExtendedProperties;
+import net.dries007.tfc.common.blocks.TFCBlockStateProperties;
 import net.dries007.tfc.common.blocks.TFCBlocks;
 import net.dries007.tfc.common.items.TFCItems;
 import net.dries007.tfc.util.Helpers;
+import net.dries007.tfc.util.Metal;
+import net.dries007.tfc.util.MetalItem;
 import net.dries007.tfc.util.advancements.TFCAdvancements;
 
 public class StoveBlock extends FirepitBlock
 {
-    public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
     public static final VoxelShape BASE_SHAPE = box(1, 0, 1, 15, 12, 15);
+    public static final BooleanProperty HAS_FLUE = TFCBlockStateProperties.HAS_FLUE;
 
     public StoveBlock(ExtendedProperties properties)
     {
         super(properties, BASE_SHAPE);
-        registerDefaultState(getStateDefinition().any().setValue(LIT, false).setValue(SMOKE_LEVEL, 0).setValue(AXIS, Direction.Axis.X).setValue(FACING, Direction.NORTH));
+        registerDefaultState(getStateDefinition().any().setValue(HAS_FLUE, false).setValue(LIT, false).setValue(SMOKE_LEVEL, 0).setValue(FACING, Direction.NORTH));
     }
 
     @Nullable
@@ -53,7 +60,7 @@ public class StoveBlock extends FirepitBlock
         final BlockState state = super.getStateForPlacement(context);
         if (state != null)
         {
-            return this.defaultBlockState().setValue(FACING, context.getHorizontalDirection().getOpposite()).setValue(AXIS, context.getHorizontalDirection().getAxis());
+            return this.defaultBlockState().setValue(FACING, context.getHorizontalDirection().getOpposite());
         }
         return null;
     }
@@ -61,8 +68,7 @@ public class StoveBlock extends FirepitBlock
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder)
     {
-        builder.add(FACING);
-        super.createBlockStateDefinition(builder);
+        super.createBlockStateDefinition(builder.add(TFCBlockStateProperties.HAS_FLUE));
     }
 
     @Override
@@ -90,8 +96,7 @@ public class StoveBlock extends FirepitBlock
         {
             return ItemInteractionResult.FAIL;
         }
-        // intercept pot placement
-        if (level.getBlockEntity(pos) instanceof FirepitBlockEntity firepit)
+        else if (level.getBlockEntity(pos) instanceof FirepitBlockEntity firepit)
         {
             if (stack.getItem() == TFCItems.POT.get())
             {
@@ -108,7 +113,16 @@ public class StoveBlock extends FirepitBlock
                 }
                 return ItemInteractionResult.sidedSuccess(level.isClientSide);
             }
+            // add a flue
+            else if (Helpers.isItem(stack, TFCTags.Items.STOVE_FLUES))
+            {
+                level.setBlock(pos, state.setValue(TFCBlockStateProperties.HAS_FLUE, true), 3);
+                if (!player.isCreative())
+                    stack.shrink(1);
+                return ItemInteractionResult.sidedSuccess(level.isClientSide);
+            }
         }
+
         // everything else should be the same
         return super.useItemOn(stack, state, level, pos, player, hand, hitResult);
     }

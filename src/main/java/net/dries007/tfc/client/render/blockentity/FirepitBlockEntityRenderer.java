@@ -20,11 +20,13 @@ import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.client.model.data.ModelData;
 
 import net.dries007.tfc.client.RenderHelpers;
 import net.dries007.tfc.common.blockentities.AbstractFirepitBlockEntity;
+import net.dries007.tfc.common.blockentities.FirepitBlockEntity;
 import net.dries007.tfc.common.blocks.TFCBlocks;
 import net.dries007.tfc.common.blocks.devices.FirepitBlock;
 import net.dries007.tfc.util.Helpers;
@@ -51,22 +53,64 @@ public class FirepitBlockEntityRenderer<T extends AbstractFirepitBlockEntity<?>>
 
         final Minecraft mc = Minecraft.getInstance();
         final RandomSource random = RandomSource.create();
+
+        final ItemStack cookables = firepit.getInventory().getStackInSlot(FirepitBlockEntity.SLOT_ITEM_INPUT);
+        final Direction direction = firepit.getBlockState().getValue(FirepitBlock.FACING);
+        poseStack.pushPose();
+        switch (direction)
+        {
+            case SOUTH ->
+            {
+                poseStack.mulPose(Axis.YP.rotationDegrees(180f));
+                poseStack.translate(-1, 0, -1);
+            }
+            case EAST ->
+            {
+                poseStack.mulPose(Axis.YP.rotationDegrees(-90f));
+                poseStack.translate(0, 0, -1);
+            }
+            case WEST ->
+            {
+                poseStack.mulPose(Axis.YP.rotationDegrees(90f));
+                poseStack.translate(-1, 0, 0);
+            }
+        }
+
+        if (!cookables.isEmpty() && firepit instanceof FirepitBlockEntity)
+        {
+            poseStack.pushPose();
+            poseStack.mulPose(Axis.XP.rotationDegrees(90));
+
+            if (firepit.getBlockState().is(TFCBlocks.STOVE.get()) || firepit.getBlockState().is(TFCBlocks.STOVE_POT.get()))
+            {
+                poseStack.translate(0.5, 0.4, -0.765);
+            }
+            else
+            {
+                poseStack.translate(0.5, 0.1, -0.08);
+            }
+            poseStack.scale(0.4f, 0.4f, 0.4f);
+
+
+            Minecraft.getInstance().getItemRenderer().renderStatic(cookables, ItemDisplayContext.FIXED, combinedLight, combinedOverlay, poseStack, bufferSource, firepit.getLevel(), 0);
+            poseStack.popPose();
+        }
+
         for (int i = AbstractFirepitBlockEntity.SLOT_FUEL_CONSUME; i <= AbstractFirepitBlockEntity.SLOT_FUEL_INPUT; i++)
         {
-            final ItemStack stack = firepit.getInventory().getStackInSlot(i);
-            if (!stack.isEmpty())
+            final ItemStack logs = firepit.getInventory().getStackInSlot(i);
+
+            if (!logs.isEmpty())
             {
                 poseStack.pushPose();
-                if (firepit.getBlockState().getValue(FirepitBlock.AXIS) == Direction.Axis.Z)
-                {
-                    poseStack.translate(0.5f, 0.5f, 0.5f);
-                    poseStack.mulPose(Axis.YP.rotationDegrees(90f));
-                    poseStack.translate(-0.5f, -0.5f, -0.5f);
-                }
 
                 if (firepit.getBlockState().is(TFCBlocks.STOVE.get()) || firepit.getBlockState().is(TFCBlocks.STOVE_POT.get()))
                 {
                     poseStack.translate(0, 0.1875d, 0);
+                }
+                else
+                {
+                    poseStack.translate(0, 0, 0.125);
                 }
 
                 AbstractFirepitBlockEntity.BurnStage stage = firepit.getBurnStage(i);
@@ -77,5 +121,6 @@ public class FirepitBlockEntityRenderer<T extends AbstractFirepitBlockEntity<?>>
                 poseStack.popPose();
             }
         }
+        poseStack.popPose();
     }
 }

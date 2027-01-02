@@ -18,10 +18,12 @@ import net.minecraft.nbt.Tag;
 import net.minecraft.world.Containers;
 import net.minecraft.world.entity.EntitySelector;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.fluids.FluidStack;
 import org.jetbrains.annotations.Nullable;
@@ -41,7 +43,7 @@ import net.dries007.tfc.util.calendar.CalendarTransaction;
 import net.dries007.tfc.util.calendar.Calendars;
 import net.dries007.tfc.util.calendar.ICalendarTickable;
 
-public class BloomeryBlockEntity extends TickableBlockEntity implements ICalendarTickable, IRecipeTimer
+public class BloomeryBlockEntity extends TickableBlockEntity implements ICalendarTickable, IRecipeTimer, ILightable
 {
     public static void serverTick(Level level, BlockPos pos, BlockState state, BloomeryBlockEntity bloomery)
     {
@@ -185,6 +187,7 @@ public class BloomeryBlockEntity extends TickableBlockEntity implements ICalenda
     /**
      * @return {@code true} if the lighting was successful.
      */
+    @Override
     public boolean light(BlockState state)
     {
         assert level != null;
@@ -204,6 +207,24 @@ public class BloomeryBlockEntity extends TickableBlockEntity implements ICalenda
             return true;
         }
         return false;
+    }
+
+    @Override
+    public boolean light(BlockState state, @Nullable Player player)
+    {
+        return light(state);
+    }
+
+    @Override
+    public boolean extinguish(BlockState state, @Nullable Player player)
+    {
+        return extinguish(state);
+    }
+
+    @Override
+    public boolean lit()
+    {
+        return getBlockState().getValue(BlockStateProperties.LIT);
     }
 
     public int getInputCount()

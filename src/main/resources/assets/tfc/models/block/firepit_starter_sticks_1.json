@@ -1,0 +1,23 @@
+{
+	"format_version": "1.21.6",
+	"credit": "Made with Blockbench",
+	"textures": {
+		"3": "tfc:block/devices/firepit/stick",
+		"particle": "tfc:block/log_pile_front"
+	},
+	"elements": [
+		{
+			"from": [10.25, 0, 10.81],
+			"to": [11.25, 12, 11.81],
+			"rotation": {"angle": -22.5, "axis": "x", "origin": [10.25, -1, 11.81]},
+			"faces": {
+				"north": {"uv": [1, 1, 2, 13], "rotation": 180, "texture": "#3"},
+				"east": {"uv": [1, 2, 2, 14], "rotation": 180, "texture": "#3"},
+				"south": {"uv": [1, 0, 2, 12], "texture": "#3"},
+				"west": {"uv": [1, 1, 2, 13], "rotation": 180, "texture": "#3"},
+				"up": {"uv": [0, 1, 1, 2], "texture": "#3"},
+				"down": {"uv": [1, 1, 2, 2], "rotation": 180, "texture": "#3"}
+			}
+		}
+	]
+}

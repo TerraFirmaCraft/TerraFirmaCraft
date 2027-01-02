@@ -28,7 +28,7 @@ import net.dries007.tfc.util.Helpers;
 import net.dries007.tfc.util.events.StartFireEvent;
 import net.dries007.tfc.util.loot.TFCLoot;
 
-public class TorchItem extends StandingAndWallBlockItem
+public class TorchItem extends StandingAndWallBlockItem implements StartsFires
 {
     public TorchItem(Block floorBlock, Block wallBlockIn, Properties propertiesIn)
     {
@@ -99,5 +99,11 @@ public class TorchItem extends StandingAndWallBlockItem
             }
         }
         return false;
+    }
+
+    @Override
+    public double startChance(boolean raining)
+    {
+        return -1;
     }
 }

@@ -47,6 +47,7 @@ public final class TFCBlockEntities
 
     public static final Id<FarmlandBlockEntity> FARMLAND = register("farmland", FarmlandBlockEntity::new, TFCBlocks.SOIL.get(SoilBlockType.FARMLAND).values().stream());
     public static final Id<PileBlockEntity> PILE = register("pile", PileBlockEntity::new, Stream.of(TFCBlocks.ICE_PILE, TFCBlocks.SNOW_PILE));
+    public static final Id<FirepitStarterBlockEntity> FIREPIT_STARTER = register("firepit_starter", FirepitStarterBlockEntity::new, TFCBlocks.FIREPIT_STARTER);
     public static final Id<FirepitBlockEntity> FIREPIT = register("firepit", FirepitBlockEntity::new, Stream.of(TFCBlocks.FIREPIT, TFCBlocks.STOVE));
     public static final Id<GrillBlockEntity> GRILL = register("grill", GrillBlockEntity::new, TFCBlocks.GRILL);
     public static final Id<PotBlockEntity> POT = register("pot", PotBlockEntity::new, Stream.of(TFCBlocks.POT, TFCBlocks.STOVE_POT));

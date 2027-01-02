@@ -11,6 +11,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.ItemInteractionResult;
@@ -26,12 +27,14 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
 
 import net.dries007.tfc.common.TFCTags;
@@ -122,6 +125,7 @@ public class PitKilnBlock extends DeviceBlock
                 level.setBlock(pos, state.setValue(STAGE, stage + strawValue), 10);
                 kiln.addStraw(held.split(1), stage + strawValue);
                 Helpers.playPlaceSound(null, level, pos, SoundType.GRASS);
+                player.swing(hand);
                 return ItemInteractionResult.SUCCESS;
             }
             else if (stage >= STRAW_END && Helpers.isItem(item, TFCTags.Items.PIT_KILN_LOGS))
@@ -133,7 +137,13 @@ public class PitKilnBlock extends DeviceBlock
                 level.setBlock(pos, state.setValue(STAGE, stage + 1), 10);
                 kiln.addLog(held.split(1), stage - LOG_START + 1);
                 Helpers.playPlaceSound(null, level, pos, SoundType.WOOD);
+                player.swing(hand);
                 return ItemInteractionResult.SUCCESS;
+            }
+            // intercept igniters
+            else if (Helpers.isItem(stack, Tags.Items.TOOLS_IGNITER))
+            {
+                return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
             }
             else if (held.isEmpty())
             {
@@ -167,6 +177,7 @@ public class PitKilnBlock extends DeviceBlock
                     {
                         level.setBlock(pos, state.setValue(STAGE, stage - stagesToRemove), 10);
                     }
+                    player.swing(hand);
                     return ItemInteractionResult.SUCCESS;
                 }
             }

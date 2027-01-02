@@ -418,7 +418,7 @@ public class BuiltinItemTags extends TagsProvider<Item> implements Accessors
             .add(TFCItems.ROCK_TOOLS, RockCategory.ItemType.JAVELIN)
             .add(TFCItems.OBSIDIAN_JAVELIN);
         tag(Tags.Items.TOOLS_SHEAR).add(TFCItems.METAL_ITEMS, Metal.ItemType.SHEARS);
-        tag(Tags.Items.TOOLS_IGNITER).add(TFCItems.FIRESTARTER);
+        tag(Tags.Items.TOOLS_IGNITER).add(TFCItems.FIRESTARTER).add(TFCItems.FLINT_AND_PYRITE);
         tag(Tags.Items.TOOLS_MACE).add(TFCItems.METAL_ITEMS, Metal.ItemType.MACE);
         tag(Tags.Items.MINING_TOOL_TOOLS).add(TFCItems.METAL_ITEMS, Metal.ItemType.PICKAXE);
         tag(Tags.Items.RANGED_WEAPON_TOOLS).add(TFCItems.METAL_ITEMS, Metal.ItemType.JAVELIN).add(TFCItems.ROCK_TOOLS, RockCategory.ItemType.JAVELIN).add(TFCItems.OBSIDIAN_JAVELIN);
@@ -709,6 +709,7 @@ public class BuiltinItemTags extends TagsProvider<Item> implements Accessors
             .add(TFCItems.STRAW, Items.PAPER);
         tag(FIREPIT_STICKS).addTag(Tags.Items.RODS_WOODEN);
         tag(FIREPIT_LOGS).addTag(ItemTags.LOGS_THAT_BURN);
+        tag(STOVE_FLUES).add(TFCItems.METAL_ITEMS.get(Metal.CAST_IRON).get(Metal.ItemType.SHEET));
         tag(LOG_PILE_LOGS).addTag(ItemTags.LOGS).add(TFCItems.STICK_BUNDLE, TFCItems.DRIED_CACTUS_WOOD, TFCItems.CACTUS_WOOD);
         tag(PIT_KILN_STRAW).add(TFCItems.STRAW);
         tag(PIT_KILN_4_STRAW).add(TFCBlocks.THATCH);

@@ -12,6 +12,7 @@ import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
@@ -42,6 +43,8 @@ import net.dries007.tfc.common.component.TFCComponents;
 import net.dries007.tfc.common.component.item.ItemListComponent;
 import net.dries007.tfc.config.TFCConfig;
 import net.dries007.tfc.util.Helpers;
+
+import net.neoforged.neoforge.common.Tags;
 import org.jetbrains.annotations.Nullable;
 
 public class PowderkegBlock extends SealableDeviceBlock
@@ -85,6 +88,11 @@ public class PowderkegBlock extends SealableDeviceBlock
         final PowderkegBlockEntity powderkeg = level.getBlockEntity(pos, TFCBlockEntities.POWDERKEG.get()).orElse(null);
         if (powderkeg != null)
         {
+            // intercept igniters
+            if (Helpers.isItem(stack, Tags.Items.TOOLS_IGNITER) && !state.getValue(LIT))
+            {
+                return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+            }
             if (stack.isEmpty() && player.isShiftKeyDown())
             {
                 if (state.getValue(LIT))

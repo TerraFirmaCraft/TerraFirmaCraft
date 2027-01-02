@@ -10,8 +10,11 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
@@ -22,9 +25,10 @@ import net.dries007.tfc.common.capabilities.FluidTankCallback;
 import net.dries007.tfc.common.capabilities.InventoryFluidTank;
 import net.dries007.tfc.common.capabilities.SidedHandler;
 import net.dries007.tfc.config.TFCConfig;
+import net.dries007.tfc.util.Helpers;
 import net.dries007.tfc.util.data.LampFuel;
 
-public class LampBlockEntity extends TickCounterBlockEntity implements FluidTankCallback
+public class LampBlockEntity extends TickCounterBlockEntity implements FluidTankCallback, ILightable
 {
     protected FluidTank tank;
     private final SidedHandler<IFluidHandler> sidedFluidInventory;
@@ -123,6 +127,40 @@ public class LampBlockEntity extends TickCounterBlockEntity implements FluidTank
                 level.setBlockAndUpdate(worldPosition, state.setValue(LampBlock.LIT, false));
             }
         }
+    }
+
+    @Override
+    public boolean light(BlockState state, @Nullable Player player)
+    {
+        if (getFuel() != null && !state.getValue(LampBlock.LIT))
+        {
+            assert level != null;
+            level.setBlock(getBlockPos(), state.setValue(LampBlock.LIT, true), 3);
+            resetCounter();
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public boolean extinguish(BlockState state, @Nullable Player player)
+    {
+        return extinguish();
+    }
+
+    public boolean extinguish()
+    {
+        assert level != null;
+        Helpers.playSound(level, getBlockPos(), SoundEvents.FIRE_EXTINGUISH);
+        level.setBlockAndUpdate(getBlockPos(), getBlockState().setValue(LampBlock.LIT, false));
+        resetCounter();
+        return true;
+    }
+
+    @Override
+    public boolean lit()
+    {
+        return this.getBlockState().getValue(BlockStateProperties.LIT);
     }
 
     private void lightAfterFilling()

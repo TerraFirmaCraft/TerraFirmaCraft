@@ -6,10 +6,18 @@
 
 package net.dries007.tfc.util.events;
 
+import net.dries007.tfc.common.TFCTags;
+import net.dries007.tfc.common.blockentities.TFCBlockEntities;
+import net.dries007.tfc.common.blocks.TFCBlocks;
+import net.dries007.tfc.common.blocks.devices.FirepitBlock;
+import net.dries007.tfc.config.TFCConfig;
+import net.dries007.tfc.util.Helpers;
+
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -29,11 +37,6 @@ import net.neoforged.bus.api.ICancellableEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import org.jetbrains.annotations.Nullable;
 
-import net.dries007.tfc.common.TFCTags;
-import net.dries007.tfc.common.blockentities.TFCBlockEntities;
-import net.dries007.tfc.common.blocks.TFCBlocks;
-import net.dries007.tfc.common.blocks.devices.FirepitBlock;
-import net.dries007.tfc.util.Helpers;
 import net.dries007.tfc.util.InteractionManager;
 import net.dries007.tfc.util.advancements.TFCAdvancements;
 
@@ -127,19 +130,26 @@ public final class StartFireEvent extends Event implements ICancellableEvent
                 }
                 if (sticks >= 3 && !initialLogs.isEmpty())
                 {
+                    // only allow this method of firepit creation if legacy creation is true
+                    // late termination so we can stop and send the legacy message only at the appropriate time
                     final float kindlingModifier = Math.min(0.1F * (float) kindling, 0.5F);
-                    if (level.random.nextFloat() < firepitBaseChance + kindlingModifier)
+                    if (!TFCConfig.SERVER.firePitEnableLegacyCreation.get())
+                    {
+                        assert player != null;
+                        player.displayClientMessage(Component.translatable("tfc.firepit.legacy_creation"), false);
+                    }
+                    else if (level.random.nextFloat() < firepitBaseChance + kindlingModifier)
                     {
                         usableItems.forEach(Entity::kill);
 
                         final BlockState firepitState;
                         if (player != null)
                         {
-                            firepitState = TFCBlocks.FIREPIT.get().defaultBlockState().setValue(FirepitBlock.AXIS, player.getDirection().getAxis());
+                            firepitState = TFCBlocks.FIREPIT.get().defaultBlockState().setValue(FirepitBlock.FACING, player.getDirection());
                         }
                         else
                         {
-                            firepitState = TFCBlocks.FIREPIT.get().defaultBlockState().setValue(FirepitBlock.AXIS, Direction.Axis.X);
+                            firepitState = TFCBlocks.FIREPIT.get().defaultBlockState().setValue(FirepitBlock.FACING, Direction.NORTH);
                         }
                         level.setBlock(relativePos, firepitState, 3);
                         level.getBlockEntity(relativePos, TFCBlockEntities.FIREPIT.get()).ifPresent(firepit -> {

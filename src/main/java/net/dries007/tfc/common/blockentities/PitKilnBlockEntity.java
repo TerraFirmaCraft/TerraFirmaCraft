@@ -16,12 +16,14 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
 import net.minecraft.world.ContainerHelper;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseFireBlock;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.BlockHitResult;
 import org.jetbrains.annotations.Nullable;
 import org.jetbrains.annotations.VisibleForTesting;
@@ -35,7 +37,7 @@ import net.dries007.tfc.config.TFCConfig;
 import net.dries007.tfc.util.Helpers;
 import net.dries007.tfc.util.calendar.Calendars;
 
-public class PitKilnBlockEntity extends PlacedItemBlockEntity
+public class PitKilnBlockEntity extends PlacedItemBlockEntity implements ILightable
 {
     public static final Vec3i[] DIAGONALS = new Vec3i[] {new Vec3i(1, 0, 1), new Vec3i(-1, 0, 1), new Vec3i(1, 0, -1), new Vec3i(-1, 0, -1)};
     public static final int STRAW_NEEDED = 8;
@@ -258,6 +260,24 @@ public class PitKilnBlockEntity extends PlacedItemBlockEntity
             }
         }
         return false;
+    }
+
+    @Override
+    public boolean light(BlockState state, @Nullable Player player)
+    {
+        return tryLight();
+    }
+
+    @Override
+    public boolean extinguish(BlockState state, @Nullable Player player)
+    {
+        return false;
+    }
+
+    @Override
+    public boolean lit()
+    {
+        return this.getBlockState().getValue(BlockStateProperties.LIT);
     }
 
     private void light()

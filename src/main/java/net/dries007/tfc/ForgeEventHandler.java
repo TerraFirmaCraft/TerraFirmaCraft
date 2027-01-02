@@ -6,6 +6,8 @@
 
 package net.dries007.tfc;
 
+import java.util.ArrayList;
+import java.util.List;
 import com.mojang.logging.LogUtils;
 import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.core.BlockPos;
@@ -74,6 +76,7 @@ import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.XoroshiroRandomSource;
 import net.minecraft.world.level.storage.ServerLevelData;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
@@ -119,33 +122,19 @@ import org.slf4j.Logger;
 import net.dries007.tfc.client.TFCSounds;
 import net.dries007.tfc.common.TFCTags;
 import net.dries007.tfc.common.blockentities.AbstractFirepitBlockEntity;
-import net.dries007.tfc.common.blockentities.BlastFurnaceBlockEntity;
-import net.dries007.tfc.common.blockentities.BloomeryBlockEntity;
 import net.dries007.tfc.common.blockentities.BowlBlockEntity;
 import net.dries007.tfc.common.blockentities.CharcoalForgeBlockEntity;
-import net.dries007.tfc.common.blockentities.CrucibleBlockEntity;
-import net.dries007.tfc.common.blockentities.FireboxBlockEntity;
-import net.dries007.tfc.common.blockentities.LampBlockEntity;
-import net.dries007.tfc.common.blockentities.PitKilnBlockEntity;
-import net.dries007.tfc.common.blockentities.PowderkegBlockEntity;
+import net.dries007.tfc.common.blockentities.FirepitStarterBlockEntity;
+import net.dries007.tfc.common.blockentities.ILightable;
 import net.dries007.tfc.common.blockentities.TFCBlockEntities;
 import net.dries007.tfc.common.blockentities.TickCounterBlockEntity;
-import net.dries007.tfc.common.blocks.CharcoalPileBlock;
-import net.dries007.tfc.common.blocks.FireboxBlock;
 import net.dries007.tfc.common.blocks.TFCBlocks;
 import net.dries007.tfc.common.blocks.TFCBubbleColumnBlock;
 import net.dries007.tfc.common.blocks.TFCCandleBlock;
 import net.dries007.tfc.common.blocks.TFCCandleCakeBlock;
 import net.dries007.tfc.common.blocks.devices.AnvilBlock;
 import net.dries007.tfc.common.blocks.devices.BarrelBlock;
-import net.dries007.tfc.common.blocks.devices.BlastFurnaceBlock;
-import net.dries007.tfc.common.blocks.devices.BloomeryBlock;
-import net.dries007.tfc.common.blocks.devices.BurningLogPileBlock;
-import net.dries007.tfc.common.blocks.devices.CharcoalForgeBlock;
 import net.dries007.tfc.common.blocks.devices.JackOLanternBlock;
-import net.dries007.tfc.common.blocks.devices.LampBlock;
-import net.dries007.tfc.common.blocks.devices.PitKilnBlock;
-import net.dries007.tfc.common.blocks.devices.PowderkegBlock;
 import net.dries007.tfc.common.blocks.devices.SluiceBlock;
 import net.dries007.tfc.common.blocks.rock.AqueductBlock;
 import net.dries007.tfc.common.blocks.rock.Rock;
@@ -169,6 +158,7 @@ import net.dries007.tfc.common.entities.misc.ThrownJavelin;
 import net.dries007.tfc.common.entities.predator.Predator;
 import net.dries007.tfc.common.fluids.FluidHelpers;
 import net.dries007.tfc.common.items.BlowpipeItem;
+import net.dries007.tfc.common.items.StartsFires;
 import net.dries007.tfc.common.items.TFCShieldItem;
 import net.dries007.tfc.common.player.IPlayerInfo;
 import net.dries007.tfc.common.recipes.CollapseRecipe;
@@ -182,6 +172,7 @@ import net.dries007.tfc.util.Helpers;
 import net.dries007.tfc.util.InteractionManager;
 import net.dries007.tfc.util.PhysicalDamageType;
 import net.dries007.tfc.util.SelfTests;
+import net.dries007.tfc.util.advancements.TFCAdvancements;
 import net.dries007.tfc.util.climate.Climate;
 import net.dries007.tfc.util.climate.ClimateModel;
 import net.dries007.tfc.util.climate.OverworldClimateModel;
@@ -516,123 +507,24 @@ public final class ForgeEventHandler
 
     public static void onFireStart(StartFireEvent event)
     {
-        Level level = event.getLevel();
-        BlockPos pos = event.getPos();
-        BlockState state = event.getState();
-        Block block = state.getBlock();
+        final Level level = event.getLevel();
+        final BlockPos pos = event.getPos();
+        final BlockState state = event.getState();
+        final Block block = state.getBlock();
+        final ItemStack item = event.getItemStack();
 
-        if ((block == TFCBlocks.FIREPIT.get() || block == TFCBlocks.POT.get() || block == TFCBlocks.GRILL.get() || block == TFCBlocks.STOVE.get() || block == TFCBlocks.STOVE_POT.get()) && event.isStrong())
+        final BlockEntity blockEntity = level.getBlockEntity(pos);
+
+        // covers firepits/campfires and their variants, log piles, pit kilns, charcoal forges, crucibles, bloomeries, powderkegs, and fireboxes
+        if (blockEntity instanceof ILightable lightable)
         {
-            final BlockEntity entity = level.getBlockEntity(pos);
-            if (entity instanceof AbstractFirepitBlockEntity<?> firepit && firepit.light(state))
-            {
-                event.setCanceled(true);
-            }
-        }
-        else if (block == TFCBlocks.TORCH.get() || block == TFCBlocks.WALL_TORCH.get())
-        {
-            level.getBlockEntity(pos, TFCBlockEntities.TICK_COUNTER.get()).ifPresent(TickCounterBlockEntity::resetCounter);
+            lightable.light(state, event.getPlayer());
             event.setCanceled(true);
         }
-        else if (block == TFCBlocks.DEAD_TORCH.get())
-        {
-            level.setBlockAndUpdate(pos, TFCBlocks.TORCH.get().defaultBlockState());
-            level.getBlockEntity(pos, TFCBlockEntities.TICK_COUNTER.get()).ifPresent(TickCounterBlockEntity::resetCounter);
-            event.setCanceled(true);
-        }
-        else if (block == TFCBlocks.DEAD_WALL_TORCH.get())
-        {
-            level.setBlockAndUpdate(pos, TFCBlocks.WALL_TORCH.get().withPropertiesOf(state));
-            level.getBlockEntity(pos, TFCBlockEntities.TICK_COUNTER.get()).ifPresent(TickCounterBlockEntity::resetCounter);
-            event.setCanceled(true);
-        }
-        else if (block == TFCBlocks.LOG_PILE.get() && event.isStrong())
-        {
-            BurningLogPileBlock.lightLogPile(level, pos);
-            event.setCanceled(true);
-        }
-        else if (block == TFCBlocks.PIT_KILN.get() && state.getValue(PitKilnBlock.STAGE) == 15 && event.isStrong())
-        {
-            if (level.getBlockEntity(pos) instanceof PitKilnBlockEntity kiln && kiln.tryLight())
-            {
-                event.setCanceled(true);
-            }
-        }
-        else if (block == TFCBlocks.CHARCOAL_PILE.get() && state.getValue(CharcoalPileBlock.LAYERS) >= 7 && CharcoalForgeBlock.isValid(level, pos) && event.isStrong())
-        {
-            CharcoalForgeBlockEntity.createFromCharcoalPile(level, pos);
-            event.setCanceled(true);
-        }
-        else if (block == TFCBlocks.CHARCOAL_FORGE.get() && CharcoalForgeBlock.isValid(level, pos) && event.isStrong())
-        {
-            final BlockEntity entity = level.getBlockEntity(pos);
-            if (entity instanceof CharcoalForgeBlockEntity forge && forge.light(state))
-            {
-                event.setCanceled(true);
-            }
-        }
-        else if (block == TFCBlocks.CRUCIBLE.get() && CharcoalForgeBlock.isValid(level, pos.below()) && event.isStrong())
-        {
-            final BlockEntity entity = level.getBlockEntity(pos.below());
-            if (entity instanceof CharcoalForgeBlockEntity forge && forge.light(level.getBlockState(pos.below())))
-            {
-                event.setCanceled(true);
-            }
-        }
-        else if (block == TFCBlocks.BLOOMERY.get() && !state.getValue(BloomeryBlock.LIT) && event.isStrong())
-        {
-            final BlockEntity entity = level.getBlockEntity(pos);
-            if (entity instanceof BloomeryBlockEntity bloomery && bloomery.light(state))
-            {
-                event.setCanceled(true);
-            }
-        }
-        else if (block == TFCBlocks.POWDERKEG.get() && state.getValue(PowderkegBlock.SEALED) && event.isStrong())
-        {
-            level.getBlockEntity(pos, TFCBlockEntities.POWDERKEG.get()).ifPresent(entity -> {
-                entity.setLit(true, event.getPlayer());
-                event.setCanceled(true);
-            });
-        }
-        else if (block == TFCBlocks.BLAST_FURNACE.get() && !state.getValue(BlastFurnaceBlock.LIT) && event.isStrong())
-        {
-            level.getBlockEntity(pos, TFCBlockEntities.BLAST_FURNACE.get()).ifPresent(blastFurnace -> {
-                if (blastFurnace.light(level, pos, state))
-                {
-                    event.setCanceled(true);
-                }
-            });
-        }
-        else if (block == TFCBlocks.FIREBOX.get() && !state.getValue(FireboxBlock.LIT) && event.isStrong())
-        {
-            if (level.getBlockEntity(pos) instanceof FireboxBlockEntity box && box.light(state))
-            {
-                event.setCanceled(true);
-            }
-        }
-        else if (block instanceof LampBlock)
-        {
-            if (!state.getValue(LampBlock.LIT))
-            {
-                level.getBlockEntity(pos, TFCBlockEntities.LAMP.get()).ifPresent(lamp -> {
-                    if (lamp.getFuel() != null && !state.getValue(LampBlock.LIT))
-                    {
-                        level.setBlock(pos, state.setValue(LampBlock.LIT, true), 3);
-                        lamp.resetCounter();
-                    }
-                });
-                event.setCanceled(true);
-            }
-        }
+        // all other cases with funky BEs
         else if ((block instanceof TFCCandleBlock || block instanceof TFCCandleCakeBlock) && state.getFluidState().isEmpty())
         {
             level.setBlock(pos, state.setValue(TFCCandleBlock.LIT, true), Block.UPDATE_ALL_IMMEDIATE);
-            TickCounterBlockEntity.reset(level, pos);
-            event.setCanceled(true);
-        }
-        else if (block == Blocks.CARVED_PUMPKIN || block == TFCBlocks.JACK_O_LANTERN.get())
-        {
-            level.setBlockAndUpdate(pos, Helpers.copyProperty(TFCBlocks.JACK_O_LANTERN.get().defaultBlockState(), state, HorizontalDirectionalBlock.FACING));
             TickCounterBlockEntity.reset(level, pos);
             event.setCanceled(true);
         }
@@ -655,6 +547,99 @@ public final class ForgeEventHandler
                 }
             }
         }
+        // anything that doesn't start with a block entity
+        else if (block == TFCBlocks.CHARCOAL_PILE.get() && event.isStrong())
+        {
+            CharcoalForgeBlockEntity.tryCreateFromCharcoalPile(level, pos);
+            event.setCanceled(true);
+        }
+        // torches and torch-likes
+        else if (block == TFCBlocks.TORCH.get() || block == TFCBlocks.WALL_TORCH.get())
+        {
+            level.getBlockEntity(pos, TFCBlockEntities.TICK_COUNTER.get()).ifPresent(TickCounterBlockEntity::resetCounter);
+            event.setCanceled(true);
+        }
+        else if (block == TFCBlocks.DEAD_TORCH.get())
+        {
+            level.setBlockAndUpdate(pos, TFCBlocks.TORCH.get().defaultBlockState());
+            level.getBlockEntity(pos, TFCBlockEntities.TICK_COUNTER.get()).ifPresent(TickCounterBlockEntity::resetCounter);
+            event.setCanceled(true);
+        }
+        else if (block == TFCBlocks.DEAD_WALL_TORCH.get())
+        {
+            level.setBlockAndUpdate(pos, TFCBlocks.WALL_TORCH.get().withPropertiesOf(state));
+            level.getBlockEntity(pos, TFCBlockEntities.TICK_COUNTER.get()).ifPresent(TickCounterBlockEntity::resetCounter);
+            event.setCanceled(true);
+        }
+        else if (block == Blocks.CARVED_PUMPKIN || block == TFCBlocks.JACK_O_LANTERN.get())
+        {
+            level.setBlockAndUpdate(pos, Helpers.copyProperty(TFCBlocks.JACK_O_LANTERN.get().defaultBlockState(), state, HorizontalDirectionalBlock.FACING));
+            TickCounterBlockEntity.reset(level, pos);
+            event.setCanceled(true);
+        }
+
+        if ((block == TFCBlocks.FIREPIT_STARTER.get()) && event.isStrong())
+        {
+            final BlockEntity entity = level.getBlockEntity(pos);
+            if (entity instanceof AbstractFirepitBlockEntity<?> firepit && firepit.light(state))
+            {
+                event.setCanceled(true);
+            }
+            if (state.is(TFCBlocks.FIREPIT_STARTER.get()))
+            {
+                if (level.getBlockEntity(pos) instanceof FirepitStarterBlockEntity fireStarter)
+                {
+                    final List<ItemEntity> items = level.getEntitiesOfClass(ItemEntity.class, new AABB(pos).inflate(0.5f));
+                    final List<ItemEntity> usableItems = new ArrayList<>();
+
+                    int kindling = 0;
+                    for (ItemEntity itemEntity : items)
+                    {
+                        ItemStack foundStack = itemEntity.getItem();
+                        Item foundItem = foundStack.getItem();
+                        int itemCount = foundStack.getCount();
+                        if (Helpers.isItem(foundItem, TFCTags.Items.FIREPIT_KINDLING))
+                        {
+                            kindling += itemCount;
+                            usableItems.add(itemEntity);
+                        }
+                    }
+                    double chance = 1;
+                    if (item.getItem() instanceof StartsFires firestarterItem)
+                    {
+                        chance = firestarterItem.startChance(level.isRainingAt(pos.above()));
+                    }
+                    final float kindlingModifier = Math.min(0.1F * (float) kindling, 0.5F);
+                    if (level.random.nextFloat() < chance + kindlingModifier)
+                    {
+                        usableItems.forEach(Entity::kill);
+
+                        ItemStack initialLog = fireStarter.getInventory().extractItem(0, 1, false);
+                        for (int i = 1; i < 7; i++)
+                        {
+                            fireStarter.getInventory().extractItem(i, 1, false);
+                        }
+
+                        initialLog.setCount(1);
+
+                        final BlockState firepitState = Helpers.copyProperties(TFCBlocks.FIREPIT.get().defaultBlockState(), state);
+
+                        level.setBlock(pos, firepitState, 3);
+                        level.getBlockEntity(pos, TFCBlockEntities.FIREPIT.get()).ifPresent(firepit -> {
+                            firepit.getInventory().setStackInSlot(AbstractFirepitBlockEntity.SLOT_FUEL_CONSUME, initialLog);
+                            firepit.light(firepitState);
+                        });
+
+                        if (event.getPlayer() instanceof ServerPlayer serverPlayer)
+                        {
+                            TFCAdvancements.FIREPIT_CREATED.trigger(serverPlayer, firepitState);
+                        }
+
+                        event.setCanceled(true);
+                    }
+                }
+            }
+        }
     }
 
     public static void onFireStop(DouseFireEvent event)
@@ -665,12 +650,23 @@ public final class ForgeEventHandler
         final Block block = state.getBlock();
         final Player player = event.getPlayer();
 
+        final BlockEntity blockEntity = level.getBlockEntity(pos);
+
+
         if (state.isAir())
+        {
             return;
-        if (Helpers.isBlock(state, BlockTags.FIRE))
+        }
+        else if (Helpers.isBlock(state, BlockTags.FIRE))
         {
             level.removeBlock(pos, false);
             Helpers.playSound(level, pos, SoundEvents.FIRE_EXTINGUISH);
+            event.setCanceled(true);
+        }
+        // covers firepits/campfires and their variants, log piles, pit kilns, charcoal forges, crucibles, bloomeries, powderkegs, and fireboxes
+        else if (blockEntity instanceof ILightable lightable)
+        {
+            lightable.extinguish(state, player);
             event.setCanceled(true);
         }
         else if (AbstractCandleBlock.isLit(state))
@@ -703,46 +699,6 @@ public final class ForgeEventHandler
         if (block instanceof JackOLanternBlock lantern)
         {
             lantern.extinguish(level, pos, state);
-            event.setCanceled(true);
-        }
-
-        if (event.isCanceled())
-            return;
-        final BlockEntity blockEntity = level.getBlockEntity(pos);
-        if (blockEntity instanceof LampBlockEntity lamp && state.getValue(LampBlock.LIT))
-        {
-            Helpers.playSound(level, pos, SoundEvents.FIRE_EXTINGUISH);
-            level.setBlockAndUpdate(pos, state.setValue(LampBlock.LIT, false));
-            lamp.resetCounter();
-            event.setCanceled(true);
-        }
-        else if (blockEntity instanceof AbstractFirepitBlockEntity<?> firepit && firepit.getTemperature() > 0f)
-        {
-            firepit.extinguish(state);
-            event.setCanceled(true);
-        }
-        else if (blockEntity instanceof CharcoalForgeBlockEntity forge && forge.getTemperature() > 0f)
-        {
-            forge.extinguish(state);
-            event.setCanceled(true);
-        }
-        else if (blockEntity instanceof PowderkegBlockEntity keg && keg.isLit())
-        {
-            keg.setLit(false, player);
-            event.setCanceled(true);
-        }
-        else if (blockEntity instanceof BlastFurnaceBlockEntity furnace && furnace.getTemperature() > 0f)
-        {
-            furnace.extinguish(state);
-            event.setCanceled(true);
-        }
-        else if (blockEntity instanceof CrucibleBlockEntity crucible)
-        {
-            crucible.getInventory().setTemperature(0f);
-        }
-        else if (blockEntity instanceof FireboxBlockEntity firebox)
-        {
-            firebox.extinguish(state);
             event.setCanceled(true);
         }
     }

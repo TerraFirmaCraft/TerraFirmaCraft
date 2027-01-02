@@ -18,7 +18,9 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.material.Fluid;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.common.util.INBTSerializable;
@@ -27,6 +29,7 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.items.IItemHandlerModifiable;
 import org.jetbrains.annotations.Nullable;
 
+import net.dries007.tfc.common.blocks.TFCBlocks;
 import net.dries007.tfc.common.capabilities.DelegateItemHandler;
 import net.dries007.tfc.common.capabilities.InventoryItemHandler;
 import net.dries007.tfc.common.capabilities.PartialFluidHandler;
@@ -53,7 +56,7 @@ import net.dries007.tfc.util.SyncableContainerData;
 import net.dries007.tfc.util.calendar.ICalendarTickable;
 import net.dries007.tfc.util.data.FluidHeat;
 
-public class CrucibleBlockEntity extends TickableInventoryBlockEntity<CrucibleBlockEntity.CrucibleInventory> implements ICalendarTickable, IHeatable
+public class CrucibleBlockEntity extends TickableInventoryBlockEntity<CrucibleBlockEntity.CrucibleInventory> implements ICalendarTickable, IHeatable, ILightable
 {
     public static final int SLOTS = 10;
     public static final int SLOT_INPUT_START = 0;
@@ -287,6 +290,39 @@ public class CrucibleBlockEntity extends TickableInventoryBlockEntity<CrucibleBl
     }
 
     @Override
+    public boolean light(BlockState state, @Nullable Player player)
+    {
+        assert level != null;
+        final BlockPos forgePos = worldPosition.below();
+        final BlockState forgeState = level.getBlockState(forgePos);
+
+        if (Helpers.isBlock(forgeState, TFCBlocks.CHARCOAL_PILE.get()))
+        {
+            CharcoalForgeBlockEntity.tryCreateFromCharcoalPile(level, forgePos);
+            return true;
+        }
+        final BlockEntity entity = level.getBlockEntity(forgePos);
+        return entity instanceof CharcoalForgeBlockEntity forge && forge.light(forgeState);
+    }
+
+    @Override
+    public boolean extinguish(BlockState state, @Nullable Player player)
+    {
+        assert level != null;
+        final BlockPos forgePos = worldPosition.below();
+        final BlockState forgeState = level.getBlockState(forgePos);
+        final BlockEntity entity = level.getBlockEntity(forgePos);
+        return entity instanceof CharcoalForgeBlockEntity forge && forge.extinguish(forgeState);
+    }
+
+    @Override
+    public boolean lit()
+    {
+        assert level != null;
+        return level.getBlockState(worldPosition.below()).getValue(BlockStateProperties.LIT);
+    }
+
+    @Override
     protected void applyImplicitComponents(DataComponentInput components)
     {
         final CrucibleComponent crucible = components.getOrDefault(TFCComponents.CRUCIBLE, CrucibleComponent.EMPTY);
@@ -360,7 +396,8 @@ public class CrucibleBlockEntity extends TickableInventoryBlockEntity<CrucibleBl
 
     public static class CrucibleInventory implements DelegateItemHandler, FluidContainer, IHeatConsumer, INBTSerializable<CompoundTag>
     {
-        private static final FluidContainerInfo INFO = new FluidContainerInfo() {
+        private static final FluidContainerInfo INFO = new FluidContainerInfo()
+        {
             @Override
             public boolean canContainFluid(Fluid input)
             {

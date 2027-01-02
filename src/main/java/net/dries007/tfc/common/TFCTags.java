@@ -702,6 +702,7 @@ public class TFCTags
         public static final TagKey<Item> FIREPIT_KINDLING = tag("firepit_kindling");
         public static final TagKey<Item> FIREPIT_STICKS = tag("firepit_sticks");
         public static final TagKey<Item> FIREPIT_LOGS = tag("firepit_logs");
+        public static final TagKey<Item> STOVE_FLUES = tag("stove_flues");
         public static final TagKey<Item> LOG_PILE_LOGS = tag("log_pile_logs");
         public static final TagKey<Item> PIT_KILN_STRAW = tag("pit_kiln_straw");
         public static final TagKey<Item> PIT_KILN_4_STRAW = tag("pit_kiln_4_straw");

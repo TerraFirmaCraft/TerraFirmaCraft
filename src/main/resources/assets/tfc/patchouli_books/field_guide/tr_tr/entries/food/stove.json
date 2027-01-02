@@ -11,23 +11,62 @@
       "text": "$(thing)Ocak$(), yakındaki blokları tutuşturma korkusu olmadan kullanılabilen bir $(thing)Ateş Çukuru$() varyantıdır. Ateş çukuru ile aynı işlevselliğe sahiptir ve ayrıca bir tencere eklenebilir. Ancak, Ocağa ızgara eklenemez."
     },
     {
-      "type": "patchouli:multiblock",
-      "multiblock": {
-        "pattern": [
-          [
-            "X"
+      "type": "tfc:multimultiblock",
+      "text": "You can extend the flue by using a $(thing)Cast Iron Sheet$() on the stove.",
+      "multiblocks": [
+        {
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
           ],
-          [
-            "0"
-          ]
-        ],
-        "mapping": {
-          "X": "tfc:stove"
+          "mapping": {
+            "X": "tfc:stove[lit=true]"
+          }
+        },
+        {
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ],
+          "mapping": {
+            "X": "tfc:stove_pot[lit=true]"
+          }
+        },
+        {
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ],
+          "mapping": {
+            "X": "tfc:stove[has_flue=true,lit=true]"
+          }
+        },
+        {
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ],
+          "mapping": {
+            "X": "tfc:stove_pot[has_flue=true,lit=true]"
+          }
         }
-      },
-      "name": "",
-      "text": "",
-      "enable_visualize": false
+      ]
     }
   ],
   "read_by_default": true,

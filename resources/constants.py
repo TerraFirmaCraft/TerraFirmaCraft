@@ -930,7 +930,7 @@ NUTRIENTS = ('grain', 'fruit', 'vegetables', 'protein', 'dairy')
 SPAWN_EGG_ENTITIES = ('isopod', 'lobster', 'crayfish', 'cod', 'pufferfish', 'tropical_fish', 'jellyfish', 'orca', 'dolphin', 'manatee', 'penguin', 'leopard_seal', 'frog', 'turtle', 'pond_turtle', 'horseshoe_crab', 'polar_bear', 'grizzly_bear', 'black_bear', 'cougar', 'panther', 'lion', 'sabertooth', 'squid', 'octopoteuthis', 'pig', 'cow', 'goat', 'yak', 'alpaca', 'musk_ox', 'sheep', 'chicken', 'duck', 'quail', 'rabbit', 'fox', 'boar', 'donkey', 'mule', 'horse', 'dromedary_camel', 'bactrian_camel', 'deer', 'moose', 'boar', 'rat', 'cat', 'dog', 'wolf', 'panda', 'grouse', 'pheasant', 'turkey', 'ocelot', 'direwolf', 'hyena', 'tiger', 'crocodile', 'bongo', 'caribou', 'gazelle', 'wildebeest', 'bison', 'peafowl', 'jerboa', 'lemming', 'mongoose', 'armadillo', *SIMPLE_FRESHWATER_FISH)
 BUCKETABLE_FISH = ('cod', 'pufferfish', 'tropical_fish', 'jellyfish', *SIMPLE_FRESHWATER_FISH)
 
-BLOCK_ENTITIES = ('log_pile', 'burning_log_pile', 'crate', 'placed_item', 'pit_kiln', 'charcoal_forge', 'quern', 'scraping', 'crucible', 'bellows', 'composter', 'chest', 'trapped_chest', 'barrel', 'loom', 'sluice', 'tool_rack', 'sign', 'lamp', 'berry_bush', 'crop', 'firepit', 'pot', 'grill', 'pile', 'farmland', 'tick_counter', 'nest_box', 'bloomery', 'bloom', 'anvil', 'ingot_pile', 'blast_furnace', 'large_vessel', 'powderkeg', 'bowl', 'hot_poured_glass', 'glass_basin', 'axle', 'sewing_table', 'shelf', 'thatch_bed', 'trip_hammer', 'windmill', 'firebox', 'mold_table', 'channel', 'power_loom', 'lobster_trap', 'buoy')
+BLOCK_ENTITIES = ('log_pile', 'burning_log_pile', 'crate', 'placed_item', 'pit_kiln', 'charcoal_forge', 'quern', 'scraping', 'crucible', 'bellows', 'composter', 'chest', 'trapped_chest', 'barrel', 'loom', 'sluice', 'tool_rack', 'sign', 'lamp', 'berry_bush', 'crop', 'firepit', 'firepit_starter', 'pot', 'grill', 'pile', 'farmland', 'tick_counter', 'nest_box', 'bloomery', 'bloom', 'anvil', 'ingot_pile', 'blast_furnace', 'large_vessel', 'powderkeg', 'bowl', 'hot_poured_glass', 'glass_basin', 'axle', 'sewing_table', 'shelf', 'thatch_bed', 'trip_hammer', 'windmill', 'firebox', 'mold_table', 'channel', 'power_loom', 'lobster_trap', 'buoy')
 
 ARMOR_SECTIONS = ('chestplate', 'leggings', 'boots', 'helmet')
 TFC_ARMOR_SECTIONS = ('helmet', 'chestplate', 'greaves', 'boots')
@@ -1533,7 +1533,7 @@ DEFAULT_LANG = {
     'config.jade.plugin_tfc.crop': 'Crop',
     'config.jade.plugin_tfc.crucible': 'Crucible',
     'config.jade.plugin_tfc.firebox': 'Firebox',
-    'config.jade.plugin_tfc.firepit': 'Firepit',
+    'config.jade.plugin_tfc.firepit': 'Campfire',
     'config.jade.plugin_tfc.fruit_tree_sapling': 'Fruit Tree Sapling',
     'config.jade.plugin_tfc.hoe_overlay': 'Hoe Overlay',
     'config.jade.plugin_tfc.lamp': 'Lamp',
@@ -1954,6 +1954,7 @@ DEFAULT_LANG = {
     'tfc.chisel.bad_fluid': 'The chiseled version of this block cannot contain the fluid here',
     'tfc.fishing.no_bait': 'This fishing rod needs bait!',
     'tfc.fishing.pulled_too_hard': 'You pulled too hard, and the fish got away with the bait.',
+    'tfc.firepit.legacy_creation': 'Legacy campfire creation is disabled in the server config. Find the new method in the guidebook.',
     'painting.tfc.golden_field.title': 'Golden Field',
     'painting.tfc.golden_field.author': 'EERussianguy',
     'painting.tfc.hot_spring.title': 'Spring Dream',
@@ -2062,7 +2063,7 @@ DEFAULT_LANG = {
     'tfc.configuration.duck': 'Duck',
     'tfc.configuration.farmland': 'Farmland',
     'tfc.configuration.firebox': 'Firebox',
-    'tfc.configuration.firepit': 'Firepit',
+    'tfc.configuration.firepit': 'Campfire',
     'tfc.configuration.fluids': 'Fluids',
     'tfc.configuration.foodTraits': 'Food Traits',
     'tfc.configuration.general': 'General',
@@ -2310,6 +2311,7 @@ DEFAULT_LANG = {
     'tfc.config.server.farmlandMakesTheBestRaceTracks': 'Farmland Makes the Best Race Tracks',
     'tfc.config.server.fireboxEnableAutomation': 'Enable Automation',
     'tfc.config.server.firePitEnableAutomation': 'Enable Automation',
+    'tfc.config.server.firePitEnableLegacyCreation': 'Enable Legacy Creation',
     'tfc.config.server.foodDecayModifier': 'Food Decay Modifier',
     'tfc.config.server.foodDecayStackTicks': 'Food Decay Stack Ticks',
     'tfc.config.server.fruitBranchGrowthTicks': 'Fruit Branch Growth Ticks',

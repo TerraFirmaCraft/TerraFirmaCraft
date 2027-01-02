@@ -20,6 +20,7 @@ import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -28,6 +29,7 @@ import org.jetbrains.annotations.Nullable;
 
 import net.dries007.tfc.client.TFCSounds;
 import net.dries007.tfc.common.TFCTags;
+import net.dries007.tfc.common.blocks.CharcoalPileBlock;
 import net.dries007.tfc.common.blocks.TFCBlocks;
 import net.dries007.tfc.common.blocks.devices.CharcoalForgeBlock;
 import net.dries007.tfc.common.capabilities.PartialItemHandler;
@@ -45,7 +47,7 @@ import net.dries007.tfc.util.calendar.Calendars;
 import net.dries007.tfc.util.calendar.ICalendarTickable;
 import net.dries007.tfc.util.data.Fuel;
 
-public class CharcoalForgeBlockEntity extends TickableInventoryBlockEntity<ItemStackHandler> implements ICalendarTickable, MenuProvider
+public class CharcoalForgeBlockEntity extends TickableInventoryBlockEntity<ItemStackHandler> implements ICalendarTickable, MenuProvider, ILightable
 {
     public static final int SLOT_FUEL_MIN = 0;
     public static final int SLOT_FUEL_MAX = 4;
@@ -54,10 +56,14 @@ public class CharcoalForgeBlockEntity extends TickableInventoryBlockEntity<ItemS
     public static final int SLOT_EXTRA_MIN = 10;
     public static final int SLOT_EXTRA_MAX = 13;
 
-    public static void createFromCharcoalPile(Level level, BlockPos pos)
+    public static void tryCreateFromCharcoalPile(Level level, BlockPos pos)
     {
-        level.setBlockAndUpdate(pos, TFCBlocks.CHARCOAL_FORGE.get().defaultBlockState().setValue(CharcoalForgeBlock.HEAT, 2));
-        level.getBlockEntity(pos, TFCBlockEntities.CHARCOAL_FORGE.get()).ifPresent(CharcoalForgeBlockEntity::onFirstCreation);
+        final BlockState forgeState = level.getBlockState(pos);
+        if (forgeState.getValue(CharcoalPileBlock.LAYERS) >= 7 && CharcoalForgeBlock.isValid(level, pos))
+        {
+            level.setBlockAndUpdate(pos, TFCBlocks.CHARCOAL_FORGE.get().defaultBlockState().setValue(CharcoalForgeBlock.HEAT, 2));
+            level.getBlockEntity(pos, TFCBlockEntities.CHARCOAL_FORGE.get()).ifPresent(CharcoalForgeBlockEntity::onFirstCreation);
+        }
     }
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, CharcoalForgeBlockEntity forge)
@@ -325,6 +331,7 @@ public class CharcoalForgeBlockEntity extends TickableInventoryBlockEntity<ItemS
      * @param state The current firepit block state
      * @return {@code true} if the forge was lit.
      */
+    @Override
     public boolean light(BlockState state)
     {
         assert level != null;
@@ -338,6 +345,18 @@ public class CharcoalForgeBlockEntity extends TickableInventoryBlockEntity<ItemS
             return true;
         }
         return false;
+    }
+
+    @Override
+    public boolean light(BlockState state, @Nullable Player player)
+    {
+        return light(state);
+    }
+
+    @Override
+    public boolean lit()
+    {
+        return this.getBlockState().getValue(BlockStateProperties.LIT);
     }
 
     /**
@@ -362,13 +381,20 @@ public class CharcoalForgeBlockEntity extends TickableInventoryBlockEntity<ItemS
         return burnTicks > 0;
     }
 
-    public void extinguish(BlockState state)
+    public boolean extinguish(BlockState state)
     {
         assert level != null;
         level.setBlockAndUpdate(worldPosition, state.setValue(CharcoalForgeBlock.HEAT, 0));
         burnTicks = 0;
         burnTemperature = 0;
         markForSync();
+        return true;
+    }
+
+    @Override
+    public boolean extinguish(BlockState state, @Nullable Player player)
+    {
+        return extinguish(state);
     }
 
     private void handleInputMelting(ItemStack stack, int startIndex)

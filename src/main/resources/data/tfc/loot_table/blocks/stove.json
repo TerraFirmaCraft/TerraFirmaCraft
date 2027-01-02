@@ -16,6 +16,30 @@
           "condition": "minecraft:survives_explosion"
         }
       ]
+    },
+    {
+      "name": "loot_pool",
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "tfc:metal/sheet/cast_iron",
+          "conditions": [
+            {
+              "condition": "minecraft:block_state_property",
+              "block": "tfc:stove",
+              "properties": {
+                "has_flue": "true"
+              }
+            }
+          ]
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ]
     }
   ]
 }

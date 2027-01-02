@@ -47,7 +47,6 @@ public class FirepitContainer extends BlockEntityContainer<FirepitBlockEntity>
             addSlot(new CallbackSlot(blockEntity, i, 8, 70 - 18 * i));
         }
         addSlot(new CallbackSlot(blockEntity, FirepitBlockEntity.SLOT_ITEM_INPUT, 80, 29));
-        addSlot(new CallbackSlot(blockEntity, FirepitBlockEntity.SLOT_OUTPUT_1, 71, 57));
-        addSlot(new CallbackSlot(blockEntity, FirepitBlockEntity.SLOT_OUTPUT_2, 89, 57));
+        addSlot(new CallbackSlot(blockEntity, FirepitBlockEntity.SLOT_OUTPUT_1, 80, 57));
     }
 }

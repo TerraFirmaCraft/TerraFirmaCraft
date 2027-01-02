@@ -1,17 +1,33 @@
 {
   "__comment__": "This file was automatically created by mcresources",
   "variants": {
-    "lit=true,axis=x": {
+    "lit=true,facing=north": {
       "model": "tfc:block/firepit_lit"
     },
-    "lit=true,axis=z": {
+    "lit=true,facing=west": {
+      "model": "tfc:block/firepit_lit",
+      "y": 270
+    },
+    "lit=true,facing=south": {
+      "model": "tfc:block/firepit_lit",
+      "y": 180
+    },
+    "lit=true,facing=east": {
       "model": "tfc:block/firepit_lit",
       "y": 90
     },
-    "lit=false,axis=x": {
+    "lit=false,facing=north": {
       "model": "tfc:block/firepit_unlit"
     },
-    "lit=false,axis=z": {
+    "lit=false,facing=west": {
+      "model": "tfc:block/firepit_unlit",
+      "y": 270
+    },
+    "lit=false,facing=south": {
+      "model": "tfc:block/firepit_unlit",
+      "y": 180
+    },
+    "lit=false,facing=east": {
       "model": "tfc:block/firepit_unlit",
       "y": 90
     }

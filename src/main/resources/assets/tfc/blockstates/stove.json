@@ -1,35 +1,122 @@
 {
   "__comment__": "This file was automatically created by mcresources",
-  "variants": {
-    "lit=true,facing=north": {
-      "model": "tfc:block/stove_lit",
-      "y": 270
+  "multipart": [
+    {
+      "when": {
+        "has_flue": true,
+        "facing": "north"
+      },
+      "apply": {
+        "model": "tfc:block/flue",
+        "y": 270
+      }
     },
-    "lit=true,facing=south": {
-      "model": "tfc:block/stove_lit",
-      "y": 90
+    {
+      "when": {
+        "has_flue": true,
+        "facing": "south"
+      },
+      "apply": {
+        "model": "tfc:block/flue",
+        "y": 90
+      }
     },
-    "lit=true,facing=east": {
-      "model": "tfc:block/stove_lit"
+    {
+      "when": {
+        "has_flue": true,
+        "facing": "east"
+      },
+      "apply": {
+        "model": "tfc:block/flue"
+      }
     },
-    "lit=true,facing=west": {
-      "model": "tfc:block/stove_lit",
-      "y": 180
+    {
+      "when": {
+        "has_flue": true,
+        "facing": "west"
+      },
+      "apply": {
+        "model": "tfc:block/flue",
+        "y": 180
+      }
     },
-    "lit=false,facing=north": {
-      "model": "tfc:block/stove_unlit",
-      "y": 270
+    {
+      "when": {
+        "lit": true,
+        "facing": "north"
+      },
+      "apply": {
+        "model": "tfc:block/stove_lit",
+        "y": 270
+      }
     },
-    "lit=false,facing=south": {
-      "model": "tfc:block/stove_unlit",
-      "y": 90
+    {
+      "when": {
+        "lit": true,
+        "facing": "south"
+      },
+      "apply": {
+        "model": "tfc:block/stove_lit",
+        "y": 90
+      }
     },
-    "lit=false,facing=east": {
-      "model": "tfc:block/stove_unlit"
+    {
+      "when": {
+        "lit": true,
+        "facing": "east"
+      },
+      "apply": {
+        "model": "tfc:block/stove_lit"
+      }
     },
-    "lit=false,facing=west": {
-      "model": "tfc:block/stove_unlit",
-      "y": 180
+    {
+      "when": {
+        "lit": true,
+        "facing": "west"
+      },
+      "apply": {
+        "model": "tfc:block/stove_lit",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "lit": false,
+        "facing": "north"
+      },
+      "apply": {
+        "model": "tfc:block/stove_unlit",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "lit": false,
+        "facing": "south"
+      },
+      "apply": {
+        "model": "tfc:block/stove_unlit",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "lit": false,
+        "facing": "east"
+      },
+      "apply": {
+        "model": "tfc:block/stove_unlit"
+      }
+    },
+    {
+      "when": {
+        "lit": false,
+        "facing": "west"
+      },
+      "apply": {
+        "model": "tfc:block/stove_unlit",
+        "y": 180
+      }
     }
-  }
+  ]
 }

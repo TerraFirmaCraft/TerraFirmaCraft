@@ -11,6 +11,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 
+import net.dries007.tfc.TerraFirmaCraft;
 import net.dries007.tfc.client.RenderHelpers;
 import net.dries007.tfc.common.blockentities.FirepitBlockEntity;
 import net.dries007.tfc.common.component.heat.Heat;
@@ -33,6 +34,12 @@ public class FirepitScreen extends BlockEntityScreen<FirepitBlockEntity, Firepit
     protected void renderBg(GuiGraphics graphics, float partialTicks, int mouseX, int mouseY)
     {
         super.renderBg(graphics, partialTicks, mouseX, mouseY);
+
+        if (TerraFirmaCraft.JEI)
+        {
+            graphics.blit(texture, getGuiLeft() + 84, getGuiTop() + 12, 247, 0, 9, 14);
+        }
+
         int temp = Heat.scaleTemperatureForGui(blockEntity.getTemperature());
         if (temp > 0)
         {

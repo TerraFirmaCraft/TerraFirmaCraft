@@ -144,6 +144,7 @@ public class ServerConfig extends BaseConfig
     public final Supplier<Boolean> charcoalForgeEnableAutomation;
     // Blocks - Fire Pit
     public final Supplier<Boolean> firePitEnableAutomation;
+    public final Supplier<Boolean> firePitEnableLegacyCreation;
     // Blocks - Nest Box
     public final Supplier<Boolean> nestBoxEnableAutomation;
     // Blocks - Powder Keg
@@ -495,6 +496,8 @@ public class ServerConfig extends BaseConfig
         builder.swap("firepit");
 
         firePitEnableAutomation = builder.comment("If true, fire pits will interact with in-world automation such as hoppers on a side-specific basis.").define("firePitEnableAutomation", true);
+        // todo: remove with next major version
+        firePitEnableLegacyCreation = builder.comment("If true, you can create fire pits using the legacy method of throwing the ingredients on the ground. This method does not require stones.").define("firePitEnableLegacyCreation", true);
 
         builder.swap("nestBox");
 

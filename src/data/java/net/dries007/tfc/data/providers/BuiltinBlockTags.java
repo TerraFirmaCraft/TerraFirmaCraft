@@ -202,7 +202,8 @@ public class BuiltinBlockTags extends TagsProvider<Block> implements Accessors
                 TFCBlocks.PUMPKIN,
                 TFCBlocks.ROTTEN_MELON,
                 TFCBlocks.ROTTEN_PUMPKIN,
-                TFCBlocks.JACK_O_LANTERN
+                TFCBlocks.JACK_O_LANTERN,
+                TFCBlocks.FIREPIT_STARTER
             );
         // Note, our hoes do not use this tag, but instead we co-opt the values as a 'sharp tool'
         tag(BlockTags.MINEABLE_WITH_HOE)
