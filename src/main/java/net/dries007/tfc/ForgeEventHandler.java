@@ -706,6 +706,7 @@ public final class ForgeEventHandler
         if (blockEntity instanceof ILightable lightable)
         {
             lightable.extinguish(state, player);
+            event.setCanceled(true);
         }
     }
 
