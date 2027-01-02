@@ -122,27 +122,19 @@ import org.slf4j.Logger;
 import net.dries007.tfc.client.TFCSounds;
 import net.dries007.tfc.common.TFCTags;
 import net.dries007.tfc.common.blockentities.AbstractFirepitBlockEntity;
-import net.dries007.tfc.common.blockentities.BlastFurnaceBlockEntity;
 import net.dries007.tfc.common.blockentities.BowlBlockEntity;
 import net.dries007.tfc.common.blockentities.CharcoalForgeBlockEntity;
-import net.dries007.tfc.common.blockentities.CrucibleBlockEntity;
-import net.dries007.tfc.common.blockentities.FireboxBlockEntity;
 import net.dries007.tfc.common.blockentities.FirepitStarterBlockEntity;
 import net.dries007.tfc.common.blockentities.ILightable;
-import net.dries007.tfc.common.blockentities.LampBlockEntity;
-import net.dries007.tfc.common.blockentities.PowderkegBlockEntity;
 import net.dries007.tfc.common.blockentities.TFCBlockEntities;
 import net.dries007.tfc.common.blockentities.TickCounterBlockEntity;
-import net.dries007.tfc.common.blocks.CharcoalPileBlock;
 import net.dries007.tfc.common.blocks.TFCBlocks;
 import net.dries007.tfc.common.blocks.TFCBubbleColumnBlock;
 import net.dries007.tfc.common.blocks.TFCCandleBlock;
 import net.dries007.tfc.common.blocks.TFCCandleCakeBlock;
 import net.dries007.tfc.common.blocks.devices.AnvilBlock;
 import net.dries007.tfc.common.blocks.devices.BarrelBlock;
-import net.dries007.tfc.common.blocks.devices.CharcoalForgeBlock;
 import net.dries007.tfc.common.blocks.devices.JackOLanternBlock;
-import net.dries007.tfc.common.blocks.devices.LampBlock;
 import net.dries007.tfc.common.blocks.devices.SluiceBlock;
 import net.dries007.tfc.common.blocks.rock.AqueductBlock;
 import net.dries007.tfc.common.blocks.rock.Rock;
@@ -658,12 +650,23 @@ public final class ForgeEventHandler
         final Block block = state.getBlock();
         final Player player = event.getPlayer();
 
+        final BlockEntity blockEntity = level.getBlockEntity(pos);
+
+
         if (state.isAir())
+        {
             return;
-        if (Helpers.isBlock(state, BlockTags.FIRE))
+        }
+        else if (Helpers.isBlock(state, BlockTags.FIRE))
         {
             level.removeBlock(pos, false);
             Helpers.playSound(level, pos, SoundEvents.FIRE_EXTINGUISH);
+            event.setCanceled(true);
+        }
+        // covers firepits/campfires and their variants, log piles, pit kilns, charcoal forges, crucibles, bloomeries, powderkegs, and fireboxes
+        else if (blockEntity instanceof ILightable lightable)
+        {
+            lightable.extinguish(state, player);
             event.setCanceled(true);
         }
         else if (AbstractCandleBlock.isLit(state))
@@ -696,16 +699,6 @@ public final class ForgeEventHandler
         if (block instanceof JackOLanternBlock lantern)
         {
             lantern.extinguish(level, pos, state);
-            event.setCanceled(true);
-        }
-
-        if (event.isCanceled())
-            return;
-        final BlockEntity blockEntity = level.getBlockEntity(pos);
-
-        if (blockEntity instanceof ILightable lightable)
-        {
-            lightable.extinguish(state, player);
             event.setCanceled(true);
         }
     }
