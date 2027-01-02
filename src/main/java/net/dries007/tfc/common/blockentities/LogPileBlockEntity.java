@@ -6,21 +6,25 @@
 
 package net.dries007.tfc.common.blockentities;
 
+import java.util.Objects;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.items.ItemStackHandler;
+import org.jetbrains.annotations.Nullable;
 
 import net.dries007.tfc.common.TFCTags;
+import net.dries007.tfc.common.blocks.devices.BurningLogPileBlock;
 import net.dries007.tfc.util.Helpers;
 import net.dries007.tfc.util.calendar.Calendars;
 
 import static net.dries007.tfc.common.blocks.devices.LogPileBlock.*;
 
-public class LogPileBlockEntity extends InventoryBlockEntity<ItemStackHandler>
+public class LogPileBlockEntity extends InventoryBlockEntity<ItemStackHandler> implements ILightable
 {
     public static final int SLOTS = 16;
 
@@ -80,6 +84,19 @@ public class LogPileBlockEntity extends InventoryBlockEntity<ItemStackHandler>
 
         }
         return count;
+    }
+
+    @Override
+    public boolean light(BlockState state, @Nullable Player player)
+    {
+        BurningLogPileBlock.lightLogPile(Objects.requireNonNull(this.getLevel()), this.getBlockPos());
+        return true;
+    }
+
+    @Override
+    public boolean lit()
+    {
+        return false;
     }
 
     private void suckLogsFromAbove()

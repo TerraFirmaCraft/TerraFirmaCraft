@@ -28,6 +28,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemStackHandler;
 
@@ -44,7 +45,7 @@ import net.dries007.tfc.util.calendar.ICalendar;
 import net.dries007.tfc.util.calendar.ICalendarTickable;
 import net.dries007.tfc.util.data.Fuel;
 
-public class FireboxBlockEntity extends TickableInventoryBlockEntity<ItemStackHandler> implements ICalendarTickable, IHeatable, IRecipeTimer
+public class FireboxBlockEntity extends TickableInventoryBlockEntity<ItemStackHandler> implements ICalendarTickable, IHeatable, IRecipeTimer, ILightable
 {
     public static void serverTick(Level level, BlockPos pos, BlockState state, FireboxBlockEntity box)
     {
@@ -412,6 +413,18 @@ public class FireboxBlockEntity extends TickableInventoryBlockEntity<ItemStackHa
             return true;
         }
         return false;
+    }
+
+    @Override
+    public boolean light(BlockState state, @org.jetbrains.annotations.Nullable Player player)
+    {
+        return light(state);
+    }
+
+    @Override
+    public boolean lit()
+    {
+        return this.getBlockState().getValue(BlockStateProperties.LIT);
     }
 
 

@@ -44,7 +44,7 @@ public class FirestarterItem extends Item implements StartsFires
 
             final BlockPos pos = result.getBlockPos();
             final BlockPos abovePos = pos.above();
-            double chance = TFCConfig.SERVER.fireStarterChance.get() * (level.isRainingAt(abovePos) ? 0.3 : 1);
+            double chance = startChance(level.isRainingAt(abovePos));
             if (level.isClientSide())
             {
                 Vec3 location = result.getLocation();

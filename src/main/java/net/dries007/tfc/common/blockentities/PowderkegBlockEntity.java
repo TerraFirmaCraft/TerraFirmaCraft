@@ -39,7 +39,7 @@ import net.dries007.tfc.util.Helpers;
 import net.dries007.tfc.util.PowderKegExplosion;
 import net.dries007.tfc.util.advancements.TFCAdvancements;
 
-public class PowderkegBlockEntity extends TickableInventoryBlockEntity<PowderkegBlockEntity.PowderkegInventory>
+public class PowderkegBlockEntity extends TickableInventoryBlockEntity<PowderkegBlockEntity.PowderkegInventory> implements ILightable
 {
     public static final int SLOTS = 12;
     public static final int MAX_STRENGTH = 64;
@@ -114,6 +114,22 @@ public class PowderkegBlockEntity extends TickableInventoryBlockEntity<Powderkeg
         {
             sidedInventory.on(new PartialItemHandler(inventory).insertAll(), Direction.UP);
         }
+    }
+
+    @Override
+    public boolean light(BlockState state, @Nullable Player player)
+    {
+        if (state.getValue(PowderkegBlock.SEALED)){
+            setLit(true, player);
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public boolean lit()
+    {
+        return false;
     }
 
     @Override

@@ -25,6 +25,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -54,7 +55,7 @@ import net.dries007.tfc.util.calendar.Calendars;
 import net.dries007.tfc.util.calendar.ICalendarTickable;
 import net.dries007.tfc.util.data.Fuel;
 
-public class BlastFurnaceBlockEntity extends TickableInventoryBlockEntity<BlastFurnaceBlockEntity.BlastFurnaceInventory> implements ICalendarTickable, IHeatable
+public class BlastFurnaceBlockEntity extends TickableInventoryBlockEntity<BlastFurnaceBlockEntity.BlastFurnaceInventory> implements ICalendarTickable, IHeatable, ILightable
 {
     public static void serverTick(Level level, BlockPos pos, BlockState state, BlastFurnaceBlockEntity entity)
     {
@@ -424,6 +425,18 @@ public class BlastFurnaceBlockEntity extends TickableInventoryBlockEntity<BlastF
         super.ejectInventory();
         dumpItems();
         destroyMolten();
+    }
+
+    @Override
+    public boolean light(BlockState state, @Nullable Player player)
+    {
+        return light(state);
+    }
+
+    @Override
+    public boolean lit()
+    {
+        return this.getBlockState().getValue(BlockStateProperties.LIT);
     }
 
     private void dumpItems()

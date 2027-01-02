@@ -14,6 +14,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
@@ -36,6 +37,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import net.neoforged.neoforge.common.Tags;
 
 import net.dries007.tfc.common.TFCTags;
 import net.dries007.tfc.common.blockentities.CharcoalForgeBlockEntity;
@@ -176,6 +178,11 @@ public class CharcoalForgeBlock extends DeviceBlock implements IBellowsConsumer
     {
         if (level.getBlockEntity(pos) instanceof CharcoalForgeBlockEntity forge)
         {
+            // intercept shovels and igniters
+            if (Helpers.isItem(stack, ItemTags.SHOVELS) || Helpers.isItem(stack, Tags.Items.TOOLS_IGNITER))
+            {
+                return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+            }
             if (tryInsert(forge, player, stack))
             {
                 Helpers.playPlaceSound(player, level, pos, state);

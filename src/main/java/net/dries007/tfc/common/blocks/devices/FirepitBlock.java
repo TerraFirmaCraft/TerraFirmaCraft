@@ -213,13 +213,8 @@ public class FirepitBlock extends BottomSupportedDeviceBlock implements IGhostBl
     {
         if (level.getBlockEntity(pos) instanceof FirepitBlockEntity firepit)
         {
-            // intercept shovels
-            if (Helpers.isItem(stack, ItemTags.SHOVELS))
-            {
-                return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
-            }
-            // intercept igniters
-            if (Helpers.isItem(stack, Tags.Items.TOOLS_IGNITER))
+            // intercept shovels and igniters
+            if (Helpers.isItem(stack, ItemTags.SHOVELS) || Helpers.isItem(stack, Tags.Items.TOOLS_IGNITER))
             {
                 return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
             }

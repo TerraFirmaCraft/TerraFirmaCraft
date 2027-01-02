@@ -7,6 +7,7 @@
 package net.dries007.tfc.common.blockentities;
 
 import java.util.List;
+import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -15,6 +16,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.MenuProvider;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -43,7 +45,7 @@ import net.dries007.tfc.util.calendar.Calendars;
 import net.dries007.tfc.util.calendar.ICalendarTickable;
 import net.dries007.tfc.util.data.Fuel;
 
-public abstract class AbstractFirepitBlockEntity<C extends IItemHandlerModifiable & INBTSerializable<CompoundTag>> extends TickableInventoryBlockEntity<C> implements ICalendarTickable, MenuProvider, IHeatable
+public abstract class AbstractFirepitBlockEntity<C extends IItemHandlerModifiable & INBTSerializable<CompoundTag>> extends TickableInventoryBlockEntity<C> implements ICalendarTickable, MenuProvider, IHeatable, ILightable
 {
     public static final int SLOT_FUEL_CONSUME = 0; // where fuel is taken by the firepit
     public static final int SLOT_FUEL_2 = 1;
@@ -331,6 +333,7 @@ public abstract class AbstractFirepitBlockEntity<C extends IItemHandlerModifiabl
      * @param state The current firepit block state
      * @return {@code true} if the firepit was lit.
      */
+    @Override
     public boolean light(BlockState state)
     {
         assert level != null;
@@ -344,6 +347,18 @@ public abstract class AbstractFirepitBlockEntity<C extends IItemHandlerModifiabl
             return true;
         }
         return false;
+    }
+
+    @Override
+    public boolean light(BlockState state, @Nullable Player player)
+    {
+        return light(state);
+    }
+
+    @Override
+    public boolean lit()
+    {
+        return getBlockState().getValue(BlockStateProperties.LIT);
     }
 
     public void ejectMainInventory()
@@ -388,6 +403,7 @@ public abstract class AbstractFirepitBlockEntity<C extends IItemHandlerModifiabl
         };
     }
 
+    @Override
     public float getTemperature()
     {
         return temperature;
