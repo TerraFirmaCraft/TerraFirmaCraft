@@ -313,6 +313,7 @@ public abstract class AbstractFirepitBlockEntity<C extends IItemHandlerModifiabl
         }
     }
 
+    @Override
     public boolean extinguish(BlockState state)
     {
         assert level != null;
@@ -361,6 +362,12 @@ public abstract class AbstractFirepitBlockEntity<C extends IItemHandlerModifiabl
     public boolean lit()
     {
         return getBlockState().getValue(BlockStateProperties.LIT);
+    }
+
+    @Override
+    public boolean extinguish(BlockState state, @org.jetbrains.annotations.Nullable Player player)
+    {
+        return extinguish(state);
     }
 
     public void ejectMainInventory()

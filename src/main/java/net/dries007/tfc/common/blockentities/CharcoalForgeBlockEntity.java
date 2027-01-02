@@ -391,6 +391,12 @@ public class CharcoalForgeBlockEntity extends TickableInventoryBlockEntity<ItemS
         return true;
     }
 
+    @Override
+    public boolean extinguish(BlockState state, @Nullable Player player)
+    {
+        return extinguish(state);
+    }
+
     private void handleInputMelting(ItemStack stack, int startIndex)
     {
         assert level != null;

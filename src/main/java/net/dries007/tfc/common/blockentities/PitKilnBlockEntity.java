@@ -269,6 +269,12 @@ public class PitKilnBlockEntity extends PlacedItemBlockEntity implements ILighta
     }
 
     @Override
+    public boolean extinguish(BlockState state, @Nullable Player player)
+    {
+        return false;
+    }
+
+    @Override
     public boolean lit()
     {
         return this.getBlockState().getValue(BlockStateProperties.LIT);

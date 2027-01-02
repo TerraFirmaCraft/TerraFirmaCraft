@@ -216,6 +216,12 @@ public class BloomeryBlockEntity extends TickableBlockEntity implements ICalenda
     }
 
     @Override
+    public boolean extinguish(BlockState state, @Nullable Player player)
+    {
+        return extinguish(state);
+    }
+
+    @Override
     public boolean lit()
     {
         return getBlockState().getValue(BlockStateProperties.LIT);

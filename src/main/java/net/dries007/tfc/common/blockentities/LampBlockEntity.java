@@ -143,6 +143,11 @@ public class LampBlockEntity extends TickCounterBlockEntity implements FluidTank
     }
 
     @Override
+    public boolean extinguish(BlockState state, @Nullable Player player)
+    {
+        return extinguish();
+    }
+
     public boolean extinguish()
     {
         assert level != null;

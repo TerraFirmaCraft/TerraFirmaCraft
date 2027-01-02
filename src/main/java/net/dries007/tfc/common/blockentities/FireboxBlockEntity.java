@@ -341,7 +341,8 @@ public class FireboxBlockEntity extends TickableInventoryBlockEntity<ItemStackHa
         }
     }
 
-    public void extinguish(BlockState state)
+    @Override
+    public boolean extinguish(BlockState state)
     {
         assert level != null;
         level.setBlockAndUpdate(worldPosition, state.setValue(FireboxBlock.LIT, false));
@@ -349,6 +350,13 @@ public class FireboxBlockEntity extends TickableInventoryBlockEntity<ItemStackHa
         burnTemperature = 0;
         temperature = 0;
         markForSync();
+        return true;
+    }
+
+    @Override
+    public boolean extinguish(BlockState state, @org.jetbrains.annotations.Nullable Player player)
+    {
+        return extinguish(state);
     }
 
     public int getAirTicks()

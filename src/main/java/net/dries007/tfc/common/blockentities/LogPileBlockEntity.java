@@ -94,6 +94,12 @@ public class LogPileBlockEntity extends InventoryBlockEntity<ItemStackHandler> i
     }
 
     @Override
+    public boolean extinguish(BlockState state, @Nullable Player player)
+    {
+        return false;
+    }
+
+    @Override
     public boolean lit()
     {
         return false;
