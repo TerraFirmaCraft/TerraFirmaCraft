@@ -27,6 +27,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
@@ -135,8 +136,8 @@ public class PitKilnBlock extends DeviceBlock
                     Helpers.playPlaceSound(null, level, pos, SoundType.WOOD);
                     return ItemInteractionResult.sidedSuccess(level.isClientSide);
                 }
-                // intercept shovels and igniters
-                else if (Helpers.isItem(stack, Tags.Items.TOOLS_IGNITER))
+                // intercept igniters
+                else if (Helpers.isItem(stack, Tags.Items.TOOLS_IGNITER) && !state.getValue(BlockStateProperties.LIT))
                 {
                     return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
                 }

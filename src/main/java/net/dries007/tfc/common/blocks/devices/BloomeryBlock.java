@@ -198,7 +198,7 @@ public class BloomeryBlock extends DeviceBlock implements EntityBlockExtension
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult)
     {
         // intercept igniters
-        if (Helpers.isItem(stack, Tags.Items.TOOLS_IGNITER))
+        if (Helpers.isItem(stack, Tags.Items.TOOLS_IGNITER) && !state.getValue(LIT))
         {
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }

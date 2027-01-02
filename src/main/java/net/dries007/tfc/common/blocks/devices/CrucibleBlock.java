@@ -29,6 +29,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.PipeBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -42,6 +43,7 @@ import net.dries007.tfc.common.blockentities.TFCBlockEntities;
 import net.dries007.tfc.common.blocks.DirectionPropertyBlock;
 import net.dries007.tfc.common.blocks.EntityBlockExtension;
 import net.dries007.tfc.common.blocks.ExtendedProperties;
+import net.dries007.tfc.common.blocks.TFCBlocks;
 import net.dries007.tfc.common.blocks.TooltipBlock;
 import net.dries007.tfc.common.component.TFCComponents;
 import net.dries007.tfc.common.component.block.CrucibleComponent;
@@ -56,9 +58,10 @@ public class CrucibleBlock extends DeviceBlock implements EntityBlockExtension, 
 {
 
     private static final VoxelShape[] SHAPES = new VoxelShape[16];
+
     static
     {
-        final VoxelShape base  = Shapes.or(
+        final VoxelShape base = Shapes.or(
             box(3, 0, 3, 13, 2, 13), // base
             box(1, 1, 1, 15, 16, 3), // north
             box(1, 1, 13, 15, 16, 15), // south
@@ -66,10 +69,10 @@ public class CrucibleBlock extends DeviceBlock implements EntityBlockExtension, 
             box(1, 1, 1, 3, 16, 15) // west
         );
 
-        final VoxelShape east  = box(15.0D, 0.0D, 5.0D,  16.0D, 5.0D, 11.0D);
-        final VoxelShape south = box(5.0D,  0.0D, 15.0D, 11.0D, 5.0D, 16.0D);
-        final VoxelShape west  = box(0.0D,  0.0D, 5.0D,  1.0D,  5.0D, 11.0D);
-        final VoxelShape north = box(5.0D,  0.0D, 0.0D,  11.0D, 5.0D, 1.0D);
+        final VoxelShape east = box(15.0D, 0.0D, 5.0D, 16.0D, 5.0D, 11.0D);
+        final VoxelShape south = box(5.0D, 0.0D, 15.0D, 11.0D, 5.0D, 16.0D);
+        final VoxelShape west = box(0.0D, 0.0D, 5.0D, 1.0D, 5.0D, 11.0D);
+        final VoxelShape north = box(5.0D, 0.0D, 0.0D, 11.0D, 5.0D, 1.0D);
 
         final VoxelShape[] directions = new VoxelShape[] {south, west, north, east};
 
@@ -109,8 +112,10 @@ public class CrucibleBlock extends DeviceBlock implements EntityBlockExtension, 
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult)
     {
+        final BlockState forgeState = level.getBlockState(pos.below());
         // intercept shovels and igniters
-        if (Helpers.isItem(stack, ItemTags.SHOVELS) || Helpers.isItem(stack, Tags.Items.TOOLS_IGNITER))
+        if (Helpers.isBlock(forgeState, TFCBlocks.CHARCOAL_FORGE.get()) &&
+            ((Helpers.isItem(stack, ItemTags.SHOVELS) && state.getValue(BlockStateProperties.LIT)) || (Helpers.isItem(stack, Tags.Items.TOOLS_IGNITER) && !state.getValue(BlockStateProperties.LIT))))
         {
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
@@ -170,7 +175,8 @@ public class CrucibleBlock extends DeviceBlock implements EntityBlockExtension, 
     }
 
     @Override
-    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder)
+    {
         builder.add(EAST, SOUTH, WEST, NORTH);
     }
 
@@ -219,10 +225,10 @@ public class CrucibleBlock extends DeviceBlock implements EntityBlockExtension, 
     {
         return TFCConfig.CLIENT.displayItemContentsAsImages.get()
             ? TooltipBlock.buildInventoryTooltip(
-                stack.getOrDefault(TFCComponents.CRUCIBLE, CrucibleComponent.EMPTY)
-                    .itemContent()
-                    .subList(CrucibleBlockEntity.SLOT_INPUT_START, 1 + CrucibleBlockEntity.SLOT_INPUT_END),
-                3, 3)
+            stack.getOrDefault(TFCComponents.CRUCIBLE, CrucibleComponent.EMPTY)
+                .itemContent()
+                .subList(CrucibleBlockEntity.SLOT_INPUT_START, 1 + CrucibleBlockEntity.SLOT_INPUT_END),
+            3, 3)
             : Optional.empty();
     }
 }

@@ -89,7 +89,7 @@ public class PowderkegBlock extends SealableDeviceBlock
         if (powderkeg != null)
         {
             // intercept igniters
-            if (Helpers.isItem(stack, Tags.Items.TOOLS_IGNITER))
+            if (Helpers.isItem(stack, Tags.Items.TOOLS_IGNITER) && !state.getValue(LIT))
             {
                 return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
             }

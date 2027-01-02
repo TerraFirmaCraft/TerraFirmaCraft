@@ -31,6 +31,7 @@ import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.phys.BlockHitResult;
@@ -179,7 +180,7 @@ public class CharcoalForgeBlock extends DeviceBlock implements IBellowsConsumer
         if (level.getBlockEntity(pos) instanceof CharcoalForgeBlockEntity forge)
         {
             // intercept shovels and igniters
-            if (Helpers.isItem(stack, ItemTags.SHOVELS) || Helpers.isItem(stack, Tags.Items.TOOLS_IGNITER))
+            if ((Helpers.isItem(stack, ItemTags.SHOVELS) && state.getValue(BlockStateProperties.LIT)) || (Helpers.isItem(stack, Tags.Items.TOOLS_IGNITER) && !state.getValue(BlockStateProperties.LIT)))
             {
                 return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
             }
