@@ -137,6 +137,11 @@ def validate_model_parents(model_locations):
                 parent = model_file[stage]['parent']
                 tested, errors = find_model_file(f, parent, tested, errors, 'Model file %s points to non-existent model: %s')
                 known_models.append(parent)
+        elif 'loader' in model_file and model_file['loader'] == 'tfc:krummholz':
+            for part in ('krummholz', 'xmas_tree'):
+                parent = model_file[part]['parent']
+                tested, errors = find_model_file(f, parent, tested, errors, 'Model file %s points to non-existent model: %s')
+                known_models.append(parent)
 
     print('Parent Validation: Validated %s files, found %s errors' % (tested, errors))
     return errors, known_models

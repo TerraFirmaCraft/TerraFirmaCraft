@@ -202,12 +202,17 @@ def make_book(rm: ResourceManager, i18n: I18n, local_instance: bool = False, rev
         entry('pottery', 'Pottery', 'tfc:ceramic/vessel', pages=(
             text('$(thing)Clay$() is an incredibly useful and balanced material which can be used for pottery. It can prove challenging to locate at first. Clay is usually hidden by grass, but it is often found in two locations. In areas with at least 175mm $(l:core_mechanics/climate#rainfall)Annual Rainfall$(), clay can be found in patches all over the place, usually marked by the presence of certain $(thing)Plants$().').link('minecraft:clay'),
             multiblock('Clay Indicators', 'Clay, with one of the plants that may indicate its presence.', False, pattern=(
-                ('   ', ' C ', '   '),
-                ('XXX', 'X0X', 'XXX')
+                ('123', '   ',  '456'), ('XXX', 'X0X', 'XXW')
             ), mapping={
                 '0': 'tfc:clay_grass/aridisol',
                 'X': 'tfc:clay_grass/aridisol',
-                'C': '#tfc:clay_indicators',
+                'W': 'minecraft:water',
+                '1': 'tfc:plant/athyrium_fern',
+                '2': 'tfc:plant/canna',
+                '3': 'tfc:plant/goldenrod',
+                '4': 'tfc:plant/pampas_grass',
+                '5': 'tfc:plant/perovskia',
+                '6': 'tfc:plant/water_canna',
             }),
             text('$(thing)Athyrium Fern$(), $(thing)Canna$(), $(thing)Goldenrod$(), $(thing)Pampas Grass$(), $(thing)Perovskia$(), and $(thing)Water Canna$() all indicate the presence of clay nearby. Clay can also be found in smaller deposits close to water sources, such as rivers, lakes, or ponds.$(br2)Like with rocks, clay can be knapped to form new items. It requires five clay in your hand to knap. Unlike rocks, if you make a mistake, you can simply close the knapping interface, reshape your clay, and try again.').link('#tfc:clay_indicators').anchor('knapping'),
             image('tfc:textures/gui/book/gui/clay_knapping.png', text_contents='The Knapping Interface.', border=False),

@@ -1,0 +1,10 @@
+{
+  "__comment__": "This file was automatically created by mcresources",
+  "loader": "tfc:krummholz",
+  "krummholz": {
+    "parent": "tfc:block/plant/krummholz/douglas_fir_8_snowy"
+  },
+  "xmas_tree": {
+    "parent": "tfc:block/plant/xmas_tree/douglas_fir_8_snowy"
+  }
+}

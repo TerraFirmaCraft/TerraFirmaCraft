@@ -48,6 +48,7 @@ public class ClientConfig extends BaseConfig
     public final Supplier<Boolean> enableWindParticles;
     public final Supplier<RotationDisplayStyle> rotationDisplayStyle;
     public final Supplier<Boolean> enableTabsInCreative;
+    public final Supplier<Integer> inGameDateForXmas;
 
     // Compatibility
     public final Supplier<List<String>> additionalSpecialModels;
@@ -109,7 +110,8 @@ public class ClientConfig extends BaseConfig
             "The style to display all time delta / duration tooltips in.",
             "  DAYS = Display values larger than a month as a number of days, i.e. '105 day(s)'",
             "  DAYS_MONTHS = Display values larger than a year as a number of months and days, i.e. '13 month(s), 1 day(s)'",
-            "  DAYS_MONTHS_YEARS = Display values as normal, i.e. '1 year(s), 1 month(s), 1 day(s)'"
+            "  DAYS_MONTHS_YEARS = Display values as normal, i.e. '1 year(s), 1 month(s), 1 day(s)'",
+            "  DAYS_YEARS = Display values larger than a year as a number of years and days, i.e. '1 year(s), 8 day(s)'"
         ).define("timeDeltaTooltipStyle", TimeDeltaTooltipStyle.DAYS_MONTHS_YEARS);
 
         disabledExperienceBarStyle = builder.comment(
@@ -138,6 +140,8 @@ public class ClientConfig extends BaseConfig
         showGuideBookTabInInventory = builder.comment("If a button linking to the TFC Field Guide should be added to the inventory, climate, nutrition, and calendar screens?").define("showGuideBookTabInInventory", true);
 
         enableTabsInCreative = builder.comment("If the inventory, climate, nutrition, and calendar tabs should display while in creative.").define("enableTabsInCreative", true);
+
+        inGameDateForXmas = builder.comment("Define an in-game day of December to show Christmas Tree Krummholz. The default of -1 means Christmas Tree Krummholz will only be seen on real-life Christmas. A value of -2 will turn off the easter egg entirely.").define("inGameDateForXmas", -1);
 
         displayItemContentsAsImages = builder.comment("For items like bundles, their contents inside will be rendered using Bundle Technology to show their items.").define("displayItemContentsAsImages", true);
         displayItemHeatBars = builder.comment("If true, for items that are hot, they will show a bar on the item like a durability bar").define("displayItemHeatBars", true);

@@ -121,7 +121,11 @@ public class ShelfBlock extends PlacedItemBlock
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context)
     {
-        return Helpers.getSupportedDirectionalStateForPlacement(this, context, true);
+        return updateStateValues(
+            context.getLevel(),
+            context.getClickedPos().below(), 
+            Helpers.getSupportedDirectionalStateForPlacement(this, context, true)
+        );
     }
 
     @Override

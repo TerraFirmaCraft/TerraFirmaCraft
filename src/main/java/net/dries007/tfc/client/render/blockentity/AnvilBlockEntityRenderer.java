@@ -32,7 +32,7 @@ public class AnvilBlockEntityRenderer implements BlockEntityRenderer<AnvilBlockE
 
         final BlockState state = anvil.getLevel().getBlockState(anvil.getBlockPos());
         final int rotation = state.hasProperty(BlockStateProperties.HORIZONTAL_FACING) ? state.getValue(BlockStateProperties.HORIZONTAL_FACING).get2DDataValue() : 0;
-        final float yOffset = anvil.getTier() == 0 ? 0.875f : 0.6875f;
+        final float yOffset = anvil.getItemOffset();
 
         poseStack.pushPose();
         poseStack.translate(0.5, 0.003125D + yOffset, 0.5);

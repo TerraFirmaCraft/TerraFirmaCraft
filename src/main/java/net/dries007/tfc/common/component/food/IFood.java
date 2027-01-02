@@ -162,9 +162,9 @@ public interface IFood
             final long rottenDate = getRottenDate(); // Player ticks
             final MutableComponent foodExpiry = switch (TFCConfig.CLIENT.foodExpiryTooltipStyle.get())
             {
-                case EXPIRY -> Component.translatable("tfc.tooltip.food_expiry_date", Calendars.CLIENT.getExactTimeAndDate(rottenDate));
+                case EXPIRY -> Component.translatable("tfc.tooltip.food_expiry_date", Calendars.CLIENT.getExactDate(rottenDate));
                 case TIME_LEFT -> Component.translatable("tfc.tooltip.food_expiry_left", Calendars.CLIENT.getTimeDelta(rottenDate - Calendars.CLIENT.getTicks()));
-                case BOTH -> Component.translatable("tfc.tooltip.food_expiry_date_and_left", Calendars.CLIENT.getExactTimeAndDate(rottenDate), Calendars.CLIENT.getTimeDelta(rottenDate - Calendars.CLIENT.getTicks()));
+                case BOTH -> Component.translatable("tfc.tooltip.food_expiry_date_and_left", Calendars.CLIENT.getTimeDelta(rottenDate - Calendars.CLIENT.getTicks()), Calendars.CLIENT.getExactDate(rottenDate));
                 default -> null;
             };
             if (foodExpiry != null)

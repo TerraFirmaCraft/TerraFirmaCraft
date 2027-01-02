@@ -114,27 +114,24 @@ public class PitKilnBlock extends DeviceBlock
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult)
     {
-        if (!level.isClientSide() && hand == InteractionHand.MAIN_HAND)
+        if (hand == InteractionHand.MAIN_HAND && level.getBlockEntity(pos) instanceof PitKilnBlockEntity kiln)
         {
-            if (level.getBlockEntity(pos) instanceof PitKilnBlockEntity kiln)
+            final ItemStack held = player.getItemInHand(hand);
+            final Item item = held.getItem();
+            final int stage = state.getValue(STAGE);
+            final int strawValue = strawValue(item);
+            if (stage <= STRAW_END - strawValue && (Helpers.isItem(item, TFCTags.Items.PIT_KILN_STRAW) || Helpers.isItem(item, TFCTags.Items.PIT_KILN_4_STRAW)))
             {
-                final ItemStack held = player.getItemInHand(hand);
-                final Item item = held.getItem();
-                final int stage = state.getValue(STAGE);
-                final int strawValue = strawValue(item);
-                if (stage <= STRAW_END - strawValue && (Helpers.isItem(item, TFCTags.Items.PIT_KILN_STRAW) || Helpers.isItem(item, TFCTags.Items.PIT_KILN_4_STRAW)))
+                level.setBlock(pos, state.setValue(STAGE, stage + strawValue), 10);
+                kiln.addStraw(held.split(1), stage + strawValue);
+                Helpers.playPlaceSound(null, level, pos, SoundType.GRASS);
+                return ItemInteractionResult.SUCCESS;
+            }
+            else if (stage >= STRAW_END && Helpers.isItem(item, TFCTags.Items.PIT_KILN_LOGS))
+            {
+                if (stage >= LIT - 1)
                 {
-                    level.setBlock(pos, state.setValue(STAGE, stage + strawValue), 10);
-                    kiln.addStraw(held.split(1), stage + strawValue);
-                    Helpers.playPlaceSound(null, level, pos, SoundType.GRASS);
-                    return ItemInteractionResult.sidedSuccess(level.isClientSide);
-                }
-                else if (stage >= STRAW_END && stage < LIT - 1 && Helpers.isItem(item, TFCTags.Items.PIT_KILN_LOGS))
-                {
-                    level.setBlock(pos, state.setValue(STAGE, stage + 1), 10);
-                    kiln.addLog(held.split(1), stage - LOG_START + 1);
-                    Helpers.playPlaceSound(null, level, pos, SoundType.WOOD);
-                    return ItemInteractionResult.sidedSuccess(level.isClientSide);
+                    return ItemInteractionResult.CONSUME;
                 }
                 // intercept igniters
                 else if (Helpers.isItem(stack, Tags.Items.TOOLS_IGNITER) && !state.getValue(BlockStateProperties.LIT))
@@ -142,39 +139,44 @@ public class PitKilnBlock extends DeviceBlock
                     return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
                 }
                 else if (held.isEmpty())
+                level.setBlock(pos, state.setValue(STAGE, stage + 1), 10);
+                kiln.addLog(held.split(1), stage - LOG_START + 1);
+                Helpers.playPlaceSound(null, level, pos, SoundType.WOOD);
+                return ItemInteractionResult.SUCCESS;
+            }
+            else if (held.isEmpty())
+            {
+                if (stage != LIT)
                 {
-                    if (stage != LIT)
+                    final NonNullList<ItemStack> logItems = kiln.getLogs();
+                    final NonNullList<ItemStack> strawItems = kiln.getStraws();
+                    final ItemStack dropStack;
+                    final int stagesToRemove;
+                    if (stage >= LOG_START)
                     {
-                        final NonNullList<ItemStack> logItems = kiln.getLogs();
-                        final NonNullList<ItemStack> strawItems = kiln.getStraws();
-                        final ItemStack dropStack;
-                        final int stagesToRemove;
-                        if (stage >= LOG_START)
-                        {
-                            dropStack = logItems.get(stage - LOG_START).copy();
-                            kiln.deleteLog(stage - LOG_START);
-                            stagesToRemove = 1;
-                        }
-                        else
-                        {
-                            dropStack = strawItems.get(stage).copy();
-                            kiln.deleteStraw(stage);
-                            stagesToRemove = strawValue(dropStack);
-                        }
-                        if (!dropStack.isEmpty())
-                        {
-                            ItemHandlerHelper.giveItemToPlayer(player, dropStack);
-                        }
-                        if (stage == stagesToRemove - 1)
-                        {
-                            PitKilnBlockEntity.convertPitKilnToPlacedItem(level, pos, false);
-                        }
-                        else
-                        {
-                            level.setBlock(pos, state.setValue(STAGE, stage - stagesToRemove), 10);
-                        }
-                        return ItemInteractionResult.sidedSuccess(level.isClientSide);
+                        dropStack = logItems.get(stage - LOG_START).copy();
+                        kiln.deleteLog(stage - LOG_START);
+                        stagesToRemove = 1;
                     }
+                    else
+                    {
+                        dropStack = strawItems.get(stage).copy();
+                        kiln.deleteStraw(stage);
+                        stagesToRemove = strawValue(dropStack);
+                    }
+                    if (!dropStack.isEmpty())
+                    {
+                        ItemHandlerHelper.giveItemToPlayer(player, dropStack);
+                    }
+                    if (stage == stagesToRemove - 1)
+                    {
+                        PitKilnBlockEntity.convertPitKilnToPlacedItem(level, pos, false);
+                    }
+                    else
+                    {
+                        level.setBlock(pos, state.setValue(STAGE, stage - stagesToRemove), 10);
+                    }
+                    return ItemInteractionResult.SUCCESS;
                 }
             }
         }

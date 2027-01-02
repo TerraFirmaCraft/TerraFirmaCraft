@@ -10,5 +10,6 @@ public enum TimeDeltaTooltipStyle
 {
     DAYS_MONTHS_YEARS,
     DAYS_MONTHS,
+    DAYS_YEARS,
     DAYS;
 }

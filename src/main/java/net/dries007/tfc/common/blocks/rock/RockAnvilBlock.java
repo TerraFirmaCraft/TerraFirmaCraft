@@ -21,9 +21,10 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import net.dries007.tfc.common.blocks.ExtendedProperties;
 import net.dries007.tfc.common.blocks.devices.AnvilBlock;
 import net.dries007.tfc.common.blocks.devices.DeviceBlock;
+import net.dries007.tfc.common.blocks.devices.ItemOffset;
 import net.dries007.tfc.common.blocks.devices.Tiered;
 
-public class RockAnvilBlock extends DeviceBlock implements Tiered
+public class RockAnvilBlock extends DeviceBlock implements Tiered, ItemOffset
 {
     public static final VoxelShape SHAPE = box(0, 0, 0, 16, 14, 16);
 
@@ -48,5 +49,11 @@ public class RockAnvilBlock extends DeviceBlock implements Tiered
     public int getTier()
     {
         return 0;
+    }
+
+    @Override
+    public float getItemOffset()
+    {
+        return 0.875f; // 14 / 16
     }
 }
