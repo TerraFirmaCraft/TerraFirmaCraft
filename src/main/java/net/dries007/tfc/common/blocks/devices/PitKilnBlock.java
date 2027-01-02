@@ -125,6 +125,7 @@ public class PitKilnBlock extends DeviceBlock
                 level.setBlock(pos, state.setValue(STAGE, stage + strawValue), 10);
                 kiln.addStraw(held.split(1), stage + strawValue);
                 Helpers.playPlaceSound(null, level, pos, SoundType.GRASS);
+                player.swing(hand);
                 return ItemInteractionResult.SUCCESS;
             }
             else if (stage >= STRAW_END && Helpers.isItem(item, TFCTags.Items.PIT_KILN_LOGS))
@@ -133,16 +134,16 @@ public class PitKilnBlock extends DeviceBlock
                 {
                     return ItemInteractionResult.CONSUME;
                 }
-                // intercept igniters
-                else if (Helpers.isItem(stack, Tags.Items.TOOLS_IGNITER) && !state.getValue(BlockStateProperties.LIT))
-                {
-                    return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
-                }
-                else if (held.isEmpty())
                 level.setBlock(pos, state.setValue(STAGE, stage + 1), 10);
                 kiln.addLog(held.split(1), stage - LOG_START + 1);
                 Helpers.playPlaceSound(null, level, pos, SoundType.WOOD);
+                player.swing(hand);
                 return ItemInteractionResult.SUCCESS;
+            }
+            // intercept igniters
+            else if (Helpers.isItem(stack, Tags.Items.TOOLS_IGNITER))
+            {
+                return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
             }
             else if (held.isEmpty())
             {
@@ -176,6 +177,7 @@ public class PitKilnBlock extends DeviceBlock
                     {
                         level.setBlock(pos, state.setValue(STAGE, stage - stagesToRemove), 10);
                     }
+                    player.swing(hand);
                     return ItemInteractionResult.SUCCESS;
                 }
             }
