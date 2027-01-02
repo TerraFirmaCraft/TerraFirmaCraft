@@ -313,7 +313,7 @@ public abstract class AbstractFirepitBlockEntity<C extends IItemHandlerModifiabl
         }
     }
 
-    public void extinguish(BlockState state)
+    public boolean extinguish(BlockState state)
     {
         assert level != null;
         if (state.getValue(FirepitBlock.LIT))
@@ -324,7 +324,9 @@ public abstract class AbstractFirepitBlockEntity<C extends IItemHandlerModifiabl
             airTicks = 0;
             burnTemperature = 0;
             dirtiness = 0;
+            return true;
         }
+        return false;
     }
 
     /**

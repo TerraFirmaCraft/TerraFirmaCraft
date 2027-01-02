@@ -127,6 +127,13 @@ public class PowderkegBlockEntity extends TickableInventoryBlockEntity<Powderkeg
     }
 
     @Override
+    public boolean extinguish(BlockState state, Player player)
+    {
+        setLit(false, player);
+        return true;
+    }
+
+    @Override
     public boolean lit()
     {
         return false;

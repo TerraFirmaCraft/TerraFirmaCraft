@@ -381,13 +381,14 @@ public class CharcoalForgeBlockEntity extends TickableInventoryBlockEntity<ItemS
         return burnTicks > 0;
     }
 
-    public void extinguish(BlockState state)
+    public boolean extinguish(BlockState state)
     {
         assert level != null;
         level.setBlockAndUpdate(worldPosition, state.setValue(CharcoalForgeBlock.HEAT, 0));
         burnTicks = 0;
         burnTemperature = 0;
         markForSync();
+        return true;
     }
 
     private void handleInputMelting(ItemStack stack, int startIndex)

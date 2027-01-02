@@ -306,6 +306,16 @@ public class CrucibleBlockEntity extends TickableInventoryBlockEntity<CrucibleBl
     }
 
     @Override
+    public boolean extinguish(BlockState state, @Nullable Player player)
+    {
+        assert level != null;
+        final BlockPos forgePos = worldPosition.below();
+        final BlockState forgeState = level.getBlockState(forgePos);
+        final BlockEntity entity = level.getBlockEntity(forgePos);
+        return entity instanceof CharcoalForgeBlockEntity forge && forge.extinguish(forgeState);
+    }
+
+    @Override
     public boolean lit()
     {
         assert level != null;

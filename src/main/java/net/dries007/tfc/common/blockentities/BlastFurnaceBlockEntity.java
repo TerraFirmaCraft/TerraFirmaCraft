@@ -525,13 +525,21 @@ public class BlastFurnaceBlockEntity extends TickableInventoryBlockEntity<BlastF
         return burnTicks > 0;
     }
 
-    public void extinguish(BlockState state)
+    @Override
+    public boolean extinguish(BlockState state)
     {
         assert level != null;
         level.setBlockAndUpdate(worldPosition, state.setValue(BlastFurnaceBlock.LIT, false));
         burnTicks = 0;
         burnTemperature = 0;
         markForSync();
+        return true;
+    }
+
+    @Override
+    public boolean extinguish(BlockState state, @Nullable Player player)
+    {
+        return extinguish(state);
     }
 
     /**

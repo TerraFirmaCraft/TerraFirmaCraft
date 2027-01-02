@@ -10,6 +10,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.state.BlockState;
@@ -24,6 +25,7 @@ import net.dries007.tfc.common.capabilities.FluidTankCallback;
 import net.dries007.tfc.common.capabilities.InventoryFluidTank;
 import net.dries007.tfc.common.capabilities.SidedHandler;
 import net.dries007.tfc.config.TFCConfig;
+import net.dries007.tfc.util.Helpers;
 import net.dries007.tfc.util.data.LampFuel;
 
 public class LampBlockEntity extends TickCounterBlockEntity implements FluidTankCallback, ILightable
@@ -138,6 +140,16 @@ public class LampBlockEntity extends TickCounterBlockEntity implements FluidTank
             return true;
         }
         return false;
+    }
+
+    @Override
+    public boolean extinguish()
+    {
+        assert level != null;
+        Helpers.playSound(level, getBlockPos(), SoundEvents.FIRE_EXTINGUISH);
+        level.setBlockAndUpdate(getBlockPos(), getBlockState().setValue(LampBlock.LIT, false));
+        resetCounter();
+        return true;
     }
 
     @Override

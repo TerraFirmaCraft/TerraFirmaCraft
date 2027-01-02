@@ -702,41 +702,10 @@ public final class ForgeEventHandler
         if (event.isCanceled())
             return;
         final BlockEntity blockEntity = level.getBlockEntity(pos);
-        if (blockEntity instanceof LampBlockEntity lamp && state.getValue(LampBlock.LIT))
+
+        if (blockEntity instanceof ILightable lightable)
         {
-            Helpers.playSound(level, pos, SoundEvents.FIRE_EXTINGUISH);
-            level.setBlockAndUpdate(pos, state.setValue(LampBlock.LIT, false));
-            lamp.resetCounter();
-            event.setCanceled(true);
-        }
-        else if (blockEntity instanceof AbstractFirepitBlockEntity<?> firepit && firepit.getTemperature() > 0f)
-        {
-            firepit.extinguish(state);
-            event.setCanceled(true);
-        }
-        else if (blockEntity instanceof CharcoalForgeBlockEntity forge && forge.getTemperature() > 0f)
-        {
-            forge.extinguish(state);
-            event.setCanceled(true);
-        }
-        else if (blockEntity instanceof PowderkegBlockEntity keg && keg.isLit())
-        {
-            keg.setLit(false, player);
-            event.setCanceled(true);
-        }
-        else if (blockEntity instanceof BlastFurnaceBlockEntity furnace && furnace.getTemperature() > 0f)
-        {
-            furnace.extinguish(state);
-            event.setCanceled(true);
-        }
-        else if (blockEntity instanceof CrucibleBlockEntity crucible)
-        {
-            crucible.getInventory().setTemperature(0f);
-        }
-        else if (blockEntity instanceof FireboxBlockEntity firebox)
-        {
-            firebox.extinguish(state);
-            event.setCanceled(true);
+            lightable.extinguish(state, player);
         }
     }
 

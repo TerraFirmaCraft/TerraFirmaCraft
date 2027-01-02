@@ -28,6 +28,18 @@ public interface ILightable
     boolean light(BlockState state, @Nullable Player player);
 
     /**
+     * @return {@code true} if the extinguishing was successful.
+     */
+    default boolean extinguish(BlockState state){
+        return extinguish(state, null);
+    }
+
+    /**
+     * @return {@code true} if the extinguishing was successful.
+     */
+    boolean extinguish(BlockState state, @Nullable Player player);
+
+    /**
      * @return {@code true} if the block is lit.
      */
     boolean lit();
