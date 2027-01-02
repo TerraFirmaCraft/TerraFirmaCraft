@@ -1523,6 +1523,7 @@
   "tfc.config.server.maxIntoxicationTicks": "Max Intoxication Ticks",
   "tfc.config.server.maxPlacedItemSize": "Max Placed Item Size",
   "tfc.config.server.maxPlacedLargeItemSize": "Max Placed Large Item Size",
+  "tfc.config.server.convertPlacedItemsToStorageBlock": "Convert Placed Items to Storage Blocks",
   "tfc.config.server.metalBucketCanPlaceSources": "Metal Bucket Can Place Sources",
   "tfc.config.server.metalBucketCapacity": "Metal Bucket Capacity",
   "tfc.config.server.moldAxeHeadCapacity": "Axe Head Mold Capacity",

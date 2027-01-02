@@ -175,12 +175,12 @@ public class LogPileBlock extends DeviceBlock implements IForgeBlockExtension, E
         }
     }
 
-    public static void insertAndPushUp(ItemStack stack, BlockState state, Level level, BlockPos pos, LogPileBlockEntity logPile, boolean all)
+    public static boolean insertAndPushUp(ItemStack stack, BlockState state, Level level, BlockPos pos, LogPileBlockEntity logPile, boolean all)
     {
         // Insert into the pile clicked on, and return if only adding a single log
         if (dumbInsert(stack, state, level, pos, logPile, all) && !all)
         {
-            return;
+            return true;
         }
         final BlockPos abovePos = pos.above();
         if (level.getBlockState(abovePos).isAir() && logPile.logCount() == LogPileBlockEntity.SLOTS && !stack.isEmpty())
@@ -191,7 +191,7 @@ public class LogPileBlock extends DeviceBlock implements IForgeBlockExtension, E
                 BlockState stateAbove = level.getBlockState(abovePos);
                 if (dumbInsert(stack, stateAbove, level, abovePos, pileAbove, all))
                 {
-                    return;
+                    return true;
                 }
                 else
                 {
@@ -204,6 +204,7 @@ public class LogPileBlock extends DeviceBlock implements IForgeBlockExtension, E
             BlockState stateAbove = level.getBlockState(abovePos);
             LogPileBlock.insertAndPushUp(stack, stateAbove, level, abovePos, pileAbove, all);
         }
+        return false;
     }
 
     private static boolean dumbInsert(ItemStack stack, BlockState state, Level level, BlockPos pos, LogPileBlockEntity logPile, boolean all)

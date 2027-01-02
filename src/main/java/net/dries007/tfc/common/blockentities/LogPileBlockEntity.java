@@ -26,8 +26,6 @@ public class LogPileBlockEntity extends InventoryBlockEntity<ItemStackHandler>
 
     private static final int DOUBLE_CLICK_TICKS = 10;
     private static final long NO_CLICK = Long.MIN_VALUE / 2;
-
-    private boolean needsLogDispersion = true;
     private long lastClickTick;
     private boolean isLastClickPlacement;
 
@@ -109,26 +107,6 @@ public class LogPileBlockEntity extends InventoryBlockEntity<ItemStackHandler>
         }
     }
 
-    private void disperseLogsToNewSlots()
-    {
-        for (int i = 0; i < SLOTS; i++)
-        {
-            ItemStack stack = inventory.getStackInSlot(i);
-            while (stack.getCount() > getSlotStackLimit(i))
-            {
-                // Move to an available empty slot
-                for (int j = 0; j < SLOTS; j++)
-                {
-                    ItemStack moveToStack = inventory.getStackInSlot(j);
-                    if (moveToStack.isEmpty())
-                    {
-                        inventory.setStackInSlot(j, stack.split(1));
-                    }
-                }
-            }
-        }
-    }
-
     public boolean checkDoubleClick(long gameTime)
     {
         final boolean doubleClick = gameTime - lastClickTick <= DOUBLE_CLICK_TICKS;
@@ -165,11 +143,6 @@ public class LogPileBlockEntity extends InventoryBlockEntity<ItemStackHandler>
     protected void onLoadAdditional()
     {
         super.onLoadAdditional();
-        if (needsLogDispersion)
-        {
-            disperseLogsToNewSlots();
-            needsLogDispersion = false;
-        }
     }
 
     @Override
