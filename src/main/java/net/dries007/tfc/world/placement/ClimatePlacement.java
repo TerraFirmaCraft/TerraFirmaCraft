@@ -181,9 +181,9 @@ public class ClimatePlacement extends PlacementModifier
         {
             if (fuzzy)
             {
-                float normTempDelta = Math.abs(temperature - targetTemp) / (maxTemp - minTemp);
-                float normGroundwaterDelta = Math.abs(groundwater - targetGroundwater) / (maxGroundwater - minGroundwater);
-                float normRainVarDelta = Math.abs(rainVar - targetRainVariance) / (maxRainVariance - minRainVariance);
+                float normTempDelta = normalizedDelta(temperature, targetTemp, maxTemp, minTemp, 10f);
+                float normGroundwaterDelta = normalizedDelta(groundwater, targetGroundwater, minGroundwater, maxGroundwater, 50f);
+                float normRainVarDelta = normalizedDelta(rainVar, targetRainVariance, minRainVariance, maxRainVariance, 0.5f);
                 return random.nextFloat() * random.nextFloat() > Math.max(normTempDelta, Math.max(normGroundwaterDelta, normRainVarDelta));
             }
             return true;
@@ -201,5 +201,29 @@ public class ClimatePlacement extends PlacementModifier
             return Stream.of(pos);
         }
         return Stream.empty();
+    }
+
+    /**
+     * This prevents the normalized delta of temperature, groundwater, and rain variance from being {@code NaN} when
+     * one or both of the bounds are infinite by using the non-infinite bound (if applicable) as the target if the
+     * extant target is {@code NaN} or infinite
+     */
+    private static float normalizedDelta(float value, float target, float min, float max, float fallbackRange)
+    {
+        if (Float.isFinite(target))
+        {
+            return Math.abs(value - target) / (max - min);
+        }
+        else
+        {
+            final float fallbackDifference = Math.abs(
+                Float.isFinite(min) ?
+                    value - (min + fallbackRange / 2f) :
+                    Float.isFinite(max) ?
+                        value - (max - fallbackRange / 2f) :
+                        0f // Both bounds are infinite, value is at the center of the range everywhere
+            );
+            return fallbackDifference / fallbackRange;
+        }
     }
 }
