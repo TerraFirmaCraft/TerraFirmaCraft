@@ -28,6 +28,7 @@ import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
 
 import net.dries007.tfc.common.TFCTags;
@@ -79,6 +80,11 @@ public class FirepitStarterBlock extends DeviceBlock implements IForgeBlockExten
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult)
     {
+        // intercept igniters
+        if (Helpers.isItem(stack, Tags.Items.TOOLS_IGNITER))
+        {
+            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        }
         if (level.getBlockEntity(pos) instanceof FirepitStarterBlockEntity firepitStarter)
         {
             if (Helpers.isItem(stack.getItem(), TFCTags.Items.STONES_LOOSE) && state.getValue(COUNT) < 3)
